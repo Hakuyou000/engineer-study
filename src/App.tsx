@@ -318,12 +318,17 @@ export function App() {
     <div className="shell">
       <header className="appbar">
         <div className="appbar-top">
-          {depth > 0 && (
-            <button className="back" onClick={() => history.back()} aria-label="前の画面に戻る">
-              <span aria-hidden="true">‹</span>
-              <span className="back-label">戻る</span>
-            </button>
-          )}
+          {/* 戻る先がないときも場所を取っておき、ロゴと試験の切り替えの位置を変えない */}
+          <button
+            className={depth > 0 ? 'back' : 'back hidden'}
+            onClick={() => history.back()}
+            aria-label="前の画面に戻る"
+            aria-hidden={depth > 0 ? undefined : true}
+            tabIndex={depth > 0 ? undefined : -1}
+            disabled={depth === 0}>
+            <span aria-hidden="true">‹</span>
+            <span className="back-label">戻る</span>
+          </button>
           <h1 className="brand">engineer-study</h1>
           <ExamSwitch
             groups={allGroups}

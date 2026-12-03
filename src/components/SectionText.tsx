@@ -96,7 +96,7 @@ export function SectionText({ q }: { q: Question }) {
           {loaded?.sub && (
             <p>
               <button
-                className="link"
+                className="link solo"
                 onClick={() => {
                   setWhole(false)
                   top()

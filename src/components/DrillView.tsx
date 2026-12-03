@@ -39,14 +39,35 @@ export function DrillView({ exam, onRecord }: Props) {
   }
 
   const groups = [...new Set(DRILLS.map((d) => d.group))]
+  const kind = drill ? DRILLS.find((d) => d.type === drill.type) : undefined
+
+  // 計算ドリルのない試験(ITパスポートなど)では、選ぶ欄を出さずに案内する
+  if (DRILLS.length === 0) {
+    return (
+      <section className="page">
+        <div className="page-head">
+          <h2>計算ドリル</h2>
+        </div>
+        <div className="empty">
+          <p>{exam === null ? '計算ドリルはまだありません。' : `${examLabel(exam)} には計算ドリルがありません。`}</p>
+          <p className="meta">
+            計算ドリルは、パーミッションの数値や IPv4 のアドレスのように、手で計算して身に付ける種類だけを用意しています。
+            上の帯で試験を「すべての試験」か、計算ドリルのある試験(LinuC、CCNA など)に切り替えると使えます。
+          </p>
+        </div>
+      </section>
+    )
+  }
 
   return (
-    <section className="card">
-      <h2>計算ドリル</h2>
-      <p className="meta">
-        {exam === null ? 'すべての試験の種類から出します。' : `${examLabel(exam)} に関係する種類だけを出します。`}
-        上の「試験」で切り替えられます。
-      </p>
+    <section className="page">
+      <div className="page-head">
+        <h2>計算ドリル</h2>
+        <p className="lede">
+          {exam === null ? 'すべての試験の種類から出します。' : `${examLabel(exam)} に関係する種類だけを出します。`}
+          上の「試験」で切り替えられます。
+        </p>
+      </div>
       {/* 解いている間は種類の選択を畳み、問題を画面の上に出す */}
       <details className="kinds-box" open={!drill} key={drill ? 'on' : 'off'}>
         <summary>
@@ -96,10 +117,16 @@ export function DrillView({ exam, onRecord }: Props) {
             else check()
           }}>
           <div className="bar">
-            <span>
+            <span className="count-label">
               今回 {tally.ok} / {tally.n}
             </span>
           </div>
+          {kind && (
+            <p className="qmeta drill-kind">
+              <span className="qtag exam">{kind.group}</span>
+              <span>{kind.label}</span>
+            </p>
+          )}
           <Md text={drill.prompt} />
           {drill.fields.map((f, i) => (
             <label key={`${drill.prompt}-${i}`} className="field">
@@ -124,8 +151,12 @@ export function DrillView({ exam, onRecord }: Props) {
           ))}
           {checked && (
             <div className={`verdict ${allOk ? 'ok' : 'ng'}`}>
-              <strong>{allOk ? '正解' : '不正解'}</strong>
-              <p>{inline(drill.explain)}</p>
+              <p className="verdict-head">
+                <span className="verdict-word">{allOk ? '正解' : '不正解'}</span>
+              </p>
+              <div className="explain">
+                <p>{inline(drill.explain)}</p>
+              </div>
             </div>
           )}
           <div className="actions">
@@ -136,6 +167,7 @@ export function DrillView({ exam, onRecord }: Props) {
               終わる
             </button>
           </div>
+          <p className="key-hint meta">キーボード: Enter で{checked ? '次の問題' : '判定'}</p>
         </form>
       )}
     </section>

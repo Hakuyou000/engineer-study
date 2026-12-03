@@ -41,7 +41,7 @@ export function TermLink({ name, text }: { name: string; text: string }) {
             <div className="term-sheet" role="dialog" aria-label={t.name} onClick={(e) => e.stopPropagation()}>
               <div className="term-head">
                 <strong>{t.name}</strong>
-                <button type="button" className="link" onClick={() => setOpen(false)} aria-label="閉じる">
+                <button type="button" className="link solo" onClick={() => setOpen(false)} aria-label="閉じる">
                   閉じる
                 </button>
               </div>
@@ -52,7 +52,7 @@ export function TermLink({ name, text }: { name: string; text: string }) {
               <TermDetail term={t} />
               <button
                 type="button"
-                className="link"
+                className="link solo"
                 onClick={() => {
                   setOpen(false)
                   openGlossary(t.name)

@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { isCorrect } from '../lib/srs'
+import { examLabel } from '../lib/stats'
 import type { Question } from '../lib/types'
 import { QuestionView } from './QuestionView'
 import { useChoiceKeys } from './useChoiceKeys'
@@ -88,30 +89,38 @@ export function Exam({ questions, seconds, onFinish, onExit, onRetry, onActive }
         </button>
       </div>
     )
-    // 分野は試験と分野の番号の順に並べる(出題の順ではない)
-    const domains = [...new Set(questions.map((q) => `${q.exam} ${q.domain} ${q.domainTitle}`))].sort((x, y) =>
-      x.localeCompare(y, 'ja', { numeric: true }),
-    )
+    // 分野は試験と分野の番号の順に並べる(出題の順ではない)。表示は試験の名前(ITパスポートなど)にする
+    const keyOf = (q: Question) => `${q.exam} ${q.domain}`
+    const domains = [...new Set(questions.map(keyOf))].sort((x, y) => x.localeCompare(y, 'ja', { numeric: true }))
     return (
-      <section className="card">
-        <h2>結果</h2>
-        <p className="big">
-          {right.length} / {questions.length} 問正解({Math.round((right.length / questions.length) * 100)}%)
+      <section className="page">
+        <div className="page-head">
+          <h2>結果</h2>
+        </div>
+        <p className="result-score">
+          <strong>{right.length}</strong> / {questions.length} 問正解({Math.round((right.length / questions.length) * 100)}%)
         </p>
-        <ul className="plain">
+        <h3 className="section-title">分野ごとの正解</h3>
+        <ul className="plain result-domains">
           {domains.map((d) => {
-            const qs = questions.filter((q) => `${q.exam} ${q.domain} ${q.domainTitle}` === d)
+            const qs = questions.filter((q) => keyOf(q) === d)
+            const q0 = qs[0]
             return (
               <li key={d}>
-                {d}: {qs.filter((q) => right.includes(q)).length} / {qs.length}
+                <span>
+                  {examLabel(q0.exam)} {q0.domain} {q0.domainTitle}
+                </span>
+                <span className="count">
+                  {qs.filter((q) => right.includes(q)).length} / {qs.length}
+                </span>
               </li>
             )
           })}
         </ul>
         {actions}
-        <h3>解答と解説</h3>
+        <h3 className="section-title">解答と解説</h3>
         {questions.map((q) => (
-          <div key={q.id} className="review">
+          <div key={q.id} className="review question-page">
             <QuestionView q={q} chosen={answers.get(q.id) ?? []} onChange={() => {}} revealed />
           </div>
         ))}
@@ -125,13 +134,13 @@ export function Exam({ questions, seconds, onFinish, onExit, onRetry, onActive }
   const unanswered = questions.filter((x) => !answered(x)).length
 
   return (
-    <section className="card">
+    <section className="page question-page">
       <div className="bar">
-        <span>
-          {idx + 1} / {questions.length}
+        <span className="count-label">
+          {idx + 1} / {questions.length} 問目
         </span>
         <span className={remaining < 60 ? 'timer low' : 'timer'}>残り {mmss(remaining)}</span>
-        <button className="link" disabled={aborting} onClick={() => setAborting(true)}>
+        <button className="link solo" disabled={aborting} onClick={() => setAborting(true)}>
           中止(記録しない)
         </button>
       </div>
@@ -151,20 +160,6 @@ export function Exam({ questions, seconds, onFinish, onExit, onRetry, onActive }
         onChange={(c) => setAnswers((m) => new Map(m).set(q.id, c))}
         revealed={false}
       />
-      <div className="actions">
-        <button disabled={idx === 0} onClick={() => setIdx(idx - 1)}>
-          前へ
-        </button>
-        <button disabled={idx === questions.length - 1} onClick={() => setIdx(idx + 1)}>
-          次へ
-        </button>
-        <button
-          className="primary"
-          disabled={submitting}
-          onClick={() => (unanswered > 0 ? setSubmitting(true) : finish())}>
-          提出する(未解答 {unanswered})
-        </button>
-      </div>
       {submitting && (
         <p className="confirm">
           未解答が {unanswered} 問あります。提出しますか。
@@ -174,6 +169,21 @@ export function Exam({ questions, seconds, onFinish, onExit, onRetry, onActive }
           <button onClick={() => setSubmitting(false)}>続ける</button>
         </p>
       )}
+      <div className="actions sticky-actions">
+        <button disabled={idx === 0} onClick={() => setIdx(idx - 1)}>
+          前へ
+        </button>
+        <button disabled={idx === questions.length - 1} onClick={() => setIdx(idx + 1)}>
+          次へ
+        </button>
+        {/* 確かめている間は、確認の「提出する」だけを塗りにする(塗りは 1 画面に 1 つ) */}
+        <button
+          className={submitting ? '' : 'primary'}
+          disabled={submitting}
+          onClick={() => (unanswered > 0 ? setSubmitting(true) : finish())}>
+          提出する(未解答 {unanswered})
+        </button>
+      </div>
       <div className="grid">
         {questions.map((x, i) => (
           <button

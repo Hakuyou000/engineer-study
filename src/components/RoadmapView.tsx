@@ -42,7 +42,7 @@ export function RoadmapView({ groups, onOpen, onCert, focus }: Props) {
       <p className="meta">
         全体の進み具合: {done} / {total}
       </p>
-      <progress className="roadmap-bar" max={total} value={done} />
+      <progress className="roadmap-bar" max={total} value={done} aria-label="全体の進み具合" />
 
       {STAGES.map((s) => {
         const n = s.items.filter((i) => checked.has(i.id)).length

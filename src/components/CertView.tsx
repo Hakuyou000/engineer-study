@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import type { Cert } from '../lib/certs'
+import { drillsFor } from '../lib/drills'
 import { stageOfCert } from '../lib/roadmap'
 import { accuracy, examLabel, type ExamStat } from '../lib/stats'
 import type { Section } from './Toc'
@@ -41,15 +42,24 @@ export function CertView({ cert, stats, onOpen, onRoadmap }: Props) {
           <p className="meta">
             {stat.domains.length} 分野 ・ {stat.total} 問 ・ 着手 {stat.seen} ・ 正答率 {pct(accuracy(stat))} ・ 要復習 {stat.weak}
           </p>
-          <progress className="roadmap-bar" max={stat.total} value={stat.seen} />
+          <progress className="roadmap-bar" max={stat.total} value={stat.seen} aria-label="着手した問題の割合" />
           <div className="actions">
             {/* 塗りのボタンは 1 画面に 1 つ(DESIGN.md)。最初の試験だけ塗る */}
             <button className={i === 0 ? 'primary' : ''} onClick={() => onOpen(stat.key, 'home')}>
               問題演習
             </button>
-            <button onClick={() => onOpen(stat.key, 'text')}>テキスト</button>
-            <button onClick={() => onOpen(stat.key, 'drill')}>計算ドリル</button>
-            <button onClick={() => onOpen(stat.key, 'stats')}>成績</button>
+            {/* 目次と同じ順と形にする。計算ドリルのない試験には出さない */}
+            {drillsFor(stat.key).length > 0 && (
+              <button className="quiet" onClick={() => onOpen(stat.key, 'drill')}>
+                計算ドリル
+              </button>
+            )}
+            <button className="quiet" onClick={() => onOpen(stat.key, 'text')}>
+              テキスト
+            </button>
+            <button className="quiet" onClick={() => onOpen(stat.key, 'stats')}>
+              成績
+            </button>
           </div>
         </div>
       ))}
@@ -76,7 +86,9 @@ export function CertView({ cert, stats, onOpen, onRoadmap }: Props) {
                 {d.weight !== undefined && (
                   <>
                     <span className="cert-weight">{d.weight}%</span>
-                    <span className="cert-bar" style={{ width: `${d.weight * 2}%` }} />
+                    <span className="cert-bar" aria-hidden="true">
+                      <span style={{ width: `${Math.min(d.weight, 100)}%` }} />
+                    </span>
                   </>
                 )}
               </li>
