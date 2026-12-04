@@ -203,7 +203,7 @@ export function StatsView({ exam, stats, drills, onPractice, onExport, onImport,
       {/* インポートや消去で履歴が変わったら読み直す */}
 
       <h3 className="section-title">履歴データ</h3>
-      <p className="note">解答の履歴は、このブラウザの中(IndexedDB)にだけ保存されます。別の PC やブラウザに移すときは、エクスポートしたファイルをインポートしてください。</p>
+      <p className="note">解答の履歴は、このブラウザの中(IndexedDB)にだけ保存されます。別の PC やブラウザに移すときは、エクスポートしたファイルをインポートしてください。出題範囲や表示などの設定も一緒に移ります。</p>
       <div className="actions">
         <button onClick={onExport}>エクスポート(JSON)</button>
         <button onClick={() => file.current?.click()}>インポート(置き換え)</button>

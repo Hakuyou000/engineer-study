@@ -24,6 +24,7 @@ import { weakQuestions } from './lib/weak'
 import { loadResume, saveResume } from './lib/resume'
 import { answeredEntries, loadExamSave, remainingSeconds, saveExamSave } from './lib/exam'
 import { OPEN_GLOSSARY } from './lib/glossaryData'
+import { applyTheme, loadTheme } from './lib/theme'
 import type { Attempt, Card, DrillAttempt, Question } from './lib/types'
 
 const ALL_QUESTIONS = data as Question[]
@@ -543,6 +544,8 @@ export function App() {
             void file
               .text()
               .then((t) => db.importAll(JSON.parse(t) as db.Backup))
+              // 戻した設定のうち、表示の明るさはすぐに反映する(ほかの設定は、その画面を開いたときに読む)
+              .then(() => applyTheme(loadTheme()))
               .then(reload)
               .catch(fail)
           }

@@ -3,6 +3,7 @@ import { DRILLS, checkField } from './index'
 import { awsPrefixForHosts, awsUsable, prefixForHosts, subnetOf } from './ipv4'
 import { compress, eui64InterfaceId, expand } from './ipv6'
 import { octalToSymbolic } from './perm'
+import { genAvailabilitySystem, genMtbf, normalizeRadix, normalizeRatio } from './basic'
 import { mulberry32 } from './types'
 
 describe('IPv4', () => {
@@ -105,6 +106,36 @@ describe('ドリル生成', () => {
       const d = kind.gen(rng)
       const [, ip] = d.prompt.match(/`([\d.]+)\/\d+`/)!
       expect(d.fields.map((f) => f.answer)).not.toContain(ip)
+    }
+  })
+})
+
+describe('基数変換と稼働率(ITパスポート、基本情報)', () => {
+  it('2 進と 16 進の表記ゆれを吸収する', () => {
+    expect(normalizeRadix('0b0110 1010')).toBe(normalizeRadix('1101010'))
+    expect(normalizeRadix('0x0a')).toBe('A')
+    expect(normalizeRadix('0')).toBe('0')
+  })
+  it('小数と % を同じとみなす', () => {
+    expect(normalizeRatio('0.95')).toBe(normalizeRatio('95%'))
+    expect(normalizeRatio('.9702')).toBe(normalizeRatio('97.02％'))
+    expect(normalizeRatio('0.95')).not.toBe(normalizeRatio('0.9'))
+  })
+  it('直列は掛け算、並列は 1 − 両方が止まる確率', () => {
+    const rng = mulberry32(3)
+    for (let i = 0; i < 200; i++) {
+      const d = genAvailabilitySystem(rng)
+      const [a, b] = [...d.prompt.matchAll(/稼働率 (0\.\d+)/g)].map((m) => Number(m[1]))
+      const want = d.prompt.includes('直列') ? a * b : 1 - (1 - a) * (1 - b)
+      expect(Number(d.fields[0].answer)).toBeCloseTo(want, 9)
+    }
+  })
+  it('MTBF と MTTR から稼働率を求める', () => {
+    const rng = mulberry32(5)
+    for (let i = 0; i < 200; i++) {
+      const d = genMtbf(rng)
+      const [mtbf, mttr] = [...d.prompt.matchAll(/\*\*(\d+) 時間\*\*/g)].map((m) => Number(m[1]))
+      expect(Number(d.fields[0].answer)).toBeCloseTo(mtbf / (mtbf + mttr), 9)
     }
   })
 })
