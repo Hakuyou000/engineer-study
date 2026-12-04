@@ -170,6 +170,14 @@ main { max-width: var(--content); margin: 0 auto; padding: var(--sp-6) var(--gut
 .appbar-top, .sections { max-width: var(--content); margin: 0 auto; padding: 0 var(--gutter); }
 .appbar-top { display: flex; align-items: center; gap: var(--sp-3); min-height: 52px; }
 .brand { font: 700 var(--fs-base) / 1 var(--mono); letter-spacing: 0.02em; margin: 0; color: var(--console-ink); white-space: nowrap; flex-shrink: 0; }
+.brand-link {
+  background: none; border: 0; border-radius: var(--r-md); color: inherit; font: inherit; letter-spacing: inherit;
+  padding: var(--sp-1) var(--sp-1); min-height: 36px; display: inline-flex; align-items: center; position: relative;
+}
+.brand-link:hover { color: var(--console-strong); }
+/* 押せる範囲を --tap まで広げる */
+.brand-link::after { content: ''; position: absolute; inset: calc((36px - var(--tap)) / 2) -2px; }
+.brand-short { display: none; border: 1px solid currentColor; border-radius: var(--r-sm); padding: 2px var(--sp-1); line-height: 1.1; }
 .appbar .back {
   background: none; border: 0; color: var(--console-ink); padding: var(--sp-1) var(--sp-2) var(--sp-1) 2px; min-height: 36px;
   font-size: var(--fs-ui); display: inline-flex; align-items: center; gap: 2px; white-space: nowrap;
@@ -250,7 +258,9 @@ main { max-width: var(--content); margin: 0 auto; padding: var(--sp-6) var(--gut
 .exam-switch { position: relative; }
 .exam-switch::after { content: ''; position: absolute; inset: calc((32px - var(--tap)) / 2) 0; }
 @media (max-width: 480px) {
-  .brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  /* 狭い画面では、名前の代わりに短い印を出す(押せば目次に戻る) */
+  .brand-full { display: none; }
+  .brand-short { display: inline-block; }
   .appbar .back .back-label { display: none; }
   .appbar .back { padding-right: 2px; position: relative; }
   /* 「‹」だけになるので、押せる範囲を左の余白と上下に広げる */
