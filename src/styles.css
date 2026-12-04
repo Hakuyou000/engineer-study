@@ -453,6 +453,8 @@ ul.scope { list-style: none; padding: 0; margin: 0; }
 .md ul { margin: var(--sp-3) 0; padding-left: 1.5em; }
 .md li + li { margin-top: var(--sp-1); }
 ul.plain, ul.choices { list-style: none; padding: 0; margin: var(--sp-4) 0; }
+/* 使い方の手順。番号は見出しに書くので、リストの番号は出さない */
+ol.guide-steps { list-style: none; padding: 0; margin: var(--sp-4) 0 0; }
 .choices li { margin: var(--sp-3) 0; }
 .choice {
   display: flex; align-items: flex-start; gap: var(--sp-3); width: 100%; text-align: left;
