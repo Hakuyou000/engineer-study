@@ -9,3 +9,19 @@ describe('Markdown', () => {
     expect(html).not.toContain('**')
   })
 })
+
+describe('Md', () => {
+  it('「- 」で始まる行の並びを箇条書きにする', async () => {
+    const { Md } = await import('./Md')
+    const html = renderToStaticMarkup(<Md text={'正解の理由です。\n\n- A. 一つ目です。\n- B. **二つ目**です。\n\n最後の段落です。'} />)
+    expect(html).toContain('<ul><li>A. 一つ目です。</li><li>B. <strong>二つ目</strong>です。</li></ul>')
+    expect(html).not.toContain('- A.')
+    expect(html).toContain('<p>最後の段落です。</p>')
+  })
+  it('コードブロックの中の「- 」は箇条書きにしない', async () => {
+    const { Md } = await import('./Md')
+    const html = renderToStaticMarkup(<Md text={'```\n- name: x\n```'} />)
+    expect(html).toContain('<pre>- name: x</pre>')
+    expect(html).not.toContain('<ul>')
+  })
+})

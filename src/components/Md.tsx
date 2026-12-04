@@ -9,7 +9,8 @@ export interface LinkCtx {
 }
 
 /**
- * 問題文に出てくる範囲だけを扱う最小の Markdown 描画(コードブロック、表、インラインコード、太字)。
+ * 問題文に出てくる範囲だけを扱う最小の Markdown 描画(コードブロック、表、箇条書き、インラインコード、太字)。
+ * 箇条書きは「- 」で始まる行が続く間を 1 つのリストにする(解説の選択肢ごとの説明「- A. …」など)。
  * link を付けると、用語集の用語に印を付ける(exam を渡すと、その試験の用語だけ)。
  */
 export function Md({ text, link }: { text: string; link?: { exam?: string | null } }) {
@@ -49,6 +50,18 @@ export function Md({ text, link }: { text: string; link?: { exam?: string | null
             ))}
           </tbody>
         </table>,
+      )
+    } else if (l.startsWith('- ')) {
+      flush()
+      const items: string[] = []
+      for (; i < lines.length && lines[i].startsWith('- '); i++) items.push(lines[i].slice(2))
+      i--
+      blocks.push(
+        <ul key={blocks.length}>
+          {items.map((it, k) => (
+            <li key={k}>{inl(it)}</li>
+          ))}
+        </ul>,
       )
     } else if (l.trim() === '') {
       flush()
