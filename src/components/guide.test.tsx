@@ -5,7 +5,8 @@ import { review } from '../lib/srs'
 import { GuideView } from './GuideView'
 
 const html = renderToStaticMarkup(<GuideView onOpen={() => {}} />)
-const text = html.replace(/<[^>]+>/g, '')
+// renderToStaticMarkup は文の間に印を入れないので、HTML のまま探す
+const text = html
 
 describe('使い方の画面', () => {
   it('5 つの手順を番号付きで出す', () => {
