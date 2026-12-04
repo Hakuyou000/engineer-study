@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { isCorrect } from '../lib/srs'
+import { remainingSeconds } from '../lib/exam'
 import { examLabel } from '../lib/stats'
 import type { Question } from '../lib/types'
 import { QuestionView } from './QuestionView'
@@ -22,6 +23,10 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, 
 export function Exam({ questions, seconds, onFinish, onExit, onRetry, onActive }: Props) {
   const [idx, setIdx] = useState(0)
   const [answers, setAnswers] = useState<Map<string, string[]>>(new Map())
+  // 残り時間は、締切の時刻と今の時刻の差で数える。画面を消したり別のタブに移ったりして
+  // タイマーが止まっても、戻ったときに正しい残りを出す
+  const [startedAt] = useState(() => Date.now())
+  const deadline = startedAt + seconds * 1000
   const [remaining, setRemaining] = useState(seconds)
   const [done, setDone] = useState(false)
   const [aborting, setAborting] = useState(false)
@@ -41,22 +46,23 @@ export function Exam({ questions, seconds, onFinish, onExit, onRetry, onActive }
   const finish = () => {
     if (done) return
     setDone(true)
-    onFinish(answers, (seconds - remaining) * 1000)
+    onFinish(answers, Math.min(seconds * 1000, Date.now() - startedAt))
   }
 
-  // 毎秒の更新。0 になったら自動で提出する
+  // 毎秒と、画面に戻ったときに更新する。0 になったら自動で提出する
   const tick = useEffectEvent(() => {
-    if (remaining <= 1) {
-      setRemaining(0)
-      finish()
-    } else {
-      setRemaining(remaining - 1)
-    }
+    const r = remainingSeconds(deadline, Date.now())
+    setRemaining(r)
+    if (r === 0) finish()
   })
   useEffect(() => {
     if (done) return
     const t = setInterval(tick, 1000)
-    return () => clearInterval(t)
+    document.addEventListener('visibilitychange', tick)
+    return () => {
+      clearInterval(t)
+      document.removeEventListener('visibilitychange', tick)
+    }
   }, [done])
 
   // 問題を移ったら、問題文の先頭から読めるようにする。提出したら結果の先頭を出す
@@ -77,6 +83,7 @@ export function Exam({ questions, seconds, onFinish, onExit, onRetry, onActive }
   if (done) {
     const right = questions.filter((q) => isCorrect(q, answers.get(q.id) ?? []))
     const wrong = questions.filter((q) => !right.includes(q))
+    const unansweredCount = questions.filter((q) => (answers.get(q.id)?.length ?? 0) === 0).length
     const actions = (
       <div className="actions">
         {wrong.length > 0 && (
@@ -100,6 +107,9 @@ export function Exam({ questions, seconds, onFinish, onExit, onRetry, onActive }
         <p className="result-score">
           <strong>{right.length}</strong> / {questions.length} 問正解({Math.round((right.length / questions.length) * 100)}%)
         </p>
+        {unansweredCount > 0 && (
+          <p className="note">未解答の {unansweredCount} 問は不正解として採点しますが、履歴と復習の予定には入れません。</p>
+        )}
         <h3 className="section-title">分野ごとの正解</h3>
         <ul className="plain result-domains">
           {domains.map((d) => {

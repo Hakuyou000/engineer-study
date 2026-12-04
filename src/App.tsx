@@ -22,6 +22,7 @@ import { TEXTS } from './lib/texts'
 import { certById } from './lib/certs'
 import { weakQuestions } from './lib/weak'
 import { loadResume, saveResume } from './lib/resume'
+import { answeredEntries } from './lib/exam'
 import { OPEN_GLOSSARY } from './lib/glossaryData'
 import type { Attempt, Card, DrillAttempt, Question } from './lib/types'
 
@@ -442,16 +443,7 @@ export function App() {
           key={depth}
           questions={session.questions}
           seconds={session.questions.length * 90}
-          onFinish={(answers, elapsedMs) =>
-            record(
-              session.questions.map((q) => ({
-                q,
-                chosen: answers.get(q.id) ?? [],
-                ms: Math.round(elapsedMs / session.questions.length),
-              })),
-              'exam',
-            )
-          }
+          onFinish={(answers, elapsedMs) => record(answeredEntries(session.questions, answers, elapsedMs), 'exam')}
           onExit={home}
           onRetry={(qs) => setView({ name: 'study', questions: prepare(qs) })}
           onActive={setExamActive}
