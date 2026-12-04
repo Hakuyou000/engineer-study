@@ -22,6 +22,10 @@ interface Props {
   onPickExam: (exam: string) => void
   /** 途中で離れた問題演習を、続きから解く */
   onResume: () => void
+  /** 途中で離れた模擬試験。なければ null */
+  examSave: { group: string | null; total: number; answered: number; remaining: number } | null
+  /** 途中で離れた模擬試験を、続きから解く */
+  onResumeExam: () => void
   /** 問題 ID を指定して 1 問だけ解く。見つからなければ false */
   onOpenCode: (code: string) => boolean
 }
@@ -41,7 +45,7 @@ function loadScope(key: string, all: string[]): string[] {
   return all
 }
 
-export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPickExam, onResume, onOpenCode }: Props) {
+export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPickExam, onResume, examSave, onResumeExam, onOpenCode }: Props) {
   const [saved] = useState(loadResume)
   const resume = saved && { done: saved.results.length, total: saved.items.length, group: saved.group }
   const key = `${KEY}:${scopeKey}`
@@ -125,6 +129,17 @@ export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPick
             前回の続きから解く
             <span className="sub">
               {resume.group === null ? 'すべての試験' : examLabel(resume.group)} の {resume.total} 問のうち {resume.done} 問まで解答済み。{resume.done + 1} 問目から
+            </span>
+          </button>
+        )}
+        {examSave && (
+          <button className="resume" onClick={onResumeExam}>
+            模擬試験の続きから解く
+            <span className="sub">
+              {examSave.group === null ? 'すべての試験' : examLabel(examSave.group)} の {examSave.total} 問のうち {examSave.answered} 問に解答済み。
+              {examSave.remaining > 0
+                ? `残り ${Math.floor(examSave.remaining / 60)}:${String(examSave.remaining % 60).padStart(2, '0')}`
+                : '時間が切れているので、開くと採点します'}
             </span>
           </button>
         )}

@@ -48,6 +48,27 @@ export function relabel(text: string, toNew: ReadonlyMap<string, string>): strin
   return out.join('\n')
 }
 
+/**
+ * 保存しておいた keyMap(表示上の記号 → 元の記号)から、同じ並びの問題を作り直す。
+ * 模擬試験を途中から再開するときに、前と同じ選択肢の並びで出すために使う。
+ * keyMap が元の問題の選択肢と合わなければ、並べ替えずに返す。
+ */
+export function applyKeyMap(q: Question, keyMap: Record<string, string> | undefined): Question {
+  if (q.kind === 'input' || !keyMap) return q
+  const shown = Object.keys(keyMap).sort()
+  const byKey = new Map(q.choices.map((c) => [c.key, c]))
+  const origs = shown.map((k) => keyMap[k])
+  if (shown.length !== q.choices.length || new Set(origs).size !== origs.length || origs.some((o) => !byKey.has(o))) return q
+  const toNew = new Map(shown.map((k) => [keyMap[k], k]))
+  return {
+    ...q,
+    explanation: relabel(q.explanation, toNew),
+    choices: shown.map((k) => ({ key: k, text: byKey.get(keyMap[k])!.text })),
+    answer: q.answer.map((k) => toNew.get(k)!).sort(),
+    keyMap: { ...keyMap },
+  }
+}
+
 /** 表示上の記号を、元の記号に戻す。 */
 export function originalKeys(q: Question, chosen: readonly string[]): string[] {
   if (q.kind === 'input') return [...chosen]
