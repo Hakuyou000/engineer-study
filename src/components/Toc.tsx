@@ -1,4 +1,5 @@
 import { CERTS } from '../lib/certs'
+import { drillsFor } from '../lib/drills'
 import { lampOf, LAMP_LABEL } from '../lib/lamp'
 import { accuracy, examLabel, type ExamStat } from '../lib/stats'
 import { LampLegend, Lamps } from './Lamps'
@@ -32,9 +33,12 @@ export function Toc({ groups, textCount, current, onOpen, onCert, onRoadmap }: P
         <button className={exam === current ? 'primary' : ''} onClick={() => onOpen(exam, 'home')}>
           問題演習
         </button>
-        <button className="quiet" onClick={() => onOpen(exam, 'drill')}>
-          計算ドリル
-        </button>
+        {/* 計算ドリルのない試験(ITパスポートなど)には出さない */}
+        {drillsFor(exam).length > 0 && (
+          <button className="quiet" onClick={() => onOpen(exam, 'drill')}>
+            計算ドリル
+          </button>
+        )}
         <button className="quiet" onClick={() => onOpen(exam, 'text')}>
           テキスト
         </button>
@@ -51,7 +55,7 @@ export function Toc({ groups, textCount, current, onOpen, onCert, onRoadmap }: P
         <h3>{examLabel(g.key)}</h3>
         {g.key === current && <span className="badge">選択中</span>}
         {certOf(g.key) && (
-          <button className="link head-link" onClick={() => onCert(certOf(g.key)!.id)}>
+          <button className="link solo head-link" onClick={() => onCert(certOf(g.key)!.id)}>
             資格の表紙
           </button>
         )}

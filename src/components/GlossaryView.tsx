@@ -89,7 +89,8 @@ export function GlossaryView({ exam, focus }: { exam: string | null; focus?: str
       </div>
 
       {sections.length > 0 && (
-        <details className="glossary-index" open>
+        // 索引は畳んでおく(開いたままだと、索引だけで画面の何枚分も取る)。検索で絞ったときは開く
+        <details className="glossary-index" open={query.trim() !== '' ? true : undefined}>
           <summary>索引({list.length} 語)</summary>
           <ul>
             {sections.map((s) => (
@@ -148,23 +149,28 @@ export function GlossaryView({ exam, focus }: { exam: string | null; focus?: str
                       <Md text={t.summary} />
                     </span>
                   </summary>
-                  <TermDetail term={t} />
-                  <p className="meta term-foot">
-                    {t.exams.length > 0 && <span>{t.exams.map(examLabel).join('、')}</span>}
-                    {t.related.length > 0 && (
-                      <span>
-                        関連:{' '}
-                        {t.related.map((r, i) => (
-                          <span key={r}>
-                            {i > 0 && '、'}
-                            <button className="link" onClick={() => jump(r)}>
-                              {r}
-                            </button>
+                  {/* 説明は開いたときだけ描く。2,000 語を超えるので、全部を先に描くと最初の表示が重い */}
+                  {open.has(t.name) && (
+                    <>
+                      <TermDetail term={t} />
+                      <p className="meta term-foot">
+                        {t.exams.length > 0 && <span>{t.exams.map(examLabel).join('、')}</span>}
+                        {t.related.length > 0 && (
+                          <span>
+                            関連:{' '}
+                            {t.related.map((r, i) => (
+                              <span key={r}>
+                                {i > 0 && '、'}
+                                <button className="link" onClick={() => jump(r)}>
+                                  {r}
+                                </button>
+                              </span>
+                            ))}
                           </span>
-                        ))}
-                      </span>
-                    )}
-                  </p>
+                        )}
+                      </p>
+                    </>
+                  )}
                 </details>
               ))}
             </div>

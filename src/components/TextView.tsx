@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import data from '../data/questions.json'
+import { examLabel } from '../lib/stats'
 import type { Question } from '../lib/types'
 import { TEXTS as ALL_TEXTS, loadText, splitPages, type Page, type TextInfo } from '../lib/texts'
 
@@ -107,7 +108,7 @@ export function TextView({ exam, onPractice, onOpenHome }: Props) {
     if (page === 'last' && pages.length > 0) savePage(id, pageIndex)
   }, [page, pages, id, pageIndex])
 
-  if (TEXTS.length === 0) return <section className="card">テキストがありません。`texts/` に Markdown のファイルを置いてください。</section>
+  if (TEXTS.length === 0) return <section className="page">テキストがありません。`texts/` に Markdown のファイルを置いてください。</section>
 
   const exams = [...new Set(TEXTS.map((t) => t.exam))]
   const info = ALL_TEXTS.find((t) => t.id === id)
@@ -139,12 +140,15 @@ export function TextView({ exam, onPractice, onOpenHome }: Props) {
   )
 
   return (
-    <section className="card">
+    <section className="page">
+      <div className="page-head">
+        <h2>テキスト</h2>
+      </div>
       <label className="text-head">
-        <span className="text-head-label">テキスト</span>
+        <span className="text-head-label">開くテキスト</span>
         <select value={id} onChange={(e) => open(e.target.value, readPages()[e.target.value] ?? 0)}>
           {exams.map((exam) => (
-            <optgroup key={exam} label={exam}>
+            <optgroup key={exam} label={examLabel(exam)}>
               {TEXTS.filter((t) => t.exam === exam).map((t) => (
                 <option key={t.id} value={t.id}>
                   {textLabel(t)}
@@ -180,6 +184,18 @@ export function TextView({ exam, onPractice, onOpenHome }: Props) {
                 ))}
               </ol>
             </details>
+          )}
+
+          {/* 長いページでも、先頭から前後のページへ移れるようにする */}
+          {(hasPrevPage || prevText || hasNextPage || nextText) && (
+            <nav className="text-top-pager" aria-label="前後のページ">
+              <button className="quiet" disabled={!hasPrevPage && !prevText} onClick={goPrev}>
+                {hasPrevPage || !prevText ? '‹ 前のページ' : '‹ 前のテキスト'}
+              </button>
+              <button className="quiet" disabled={!hasNextPage && !nextText} onClick={goNext}>
+                {hasNextPage || !nextText ? '次のページ ›' : '次のテキスト ›'}
+              </button>
+            </nav>
           )}
 
           {continued && <p className="text-crumb">{continued}</p>}
