@@ -4,6 +4,7 @@ import { CertView } from './components/CertView'
 import { Exam } from './components/Exam'
 import { ExamSwitch } from './components/ExamSwitch'
 import { GlossaryView } from './components/GlossaryView'
+import { GuideView } from './components/GuideView'
 import { Home, type StartOptions } from './components/Home'
 import { Quit } from './components/Quit'
 import { RoadmapView } from './components/RoadmapView'
@@ -22,7 +23,7 @@ import { TEXTS } from './lib/texts'
 import { certById } from './lib/certs'
 import { weakQuestions } from './lib/weak'
 import { loadResume, saveResume } from './lib/resume'
-import { answeredEntries, loadExamSave, remainingSeconds, saveExamSave } from './lib/exam'
+import { answeredEntries, EXAM_SECONDS_PER_QUESTION, loadExamSave, remainingSeconds, saveExamSave } from './lib/exam'
 import { OPEN_GLOSSARY } from './lib/glossaryData'
 import { applyTheme, loadTheme } from './lib/theme'
 import type { Attempt, Card, DrillAttempt, Question } from './lib/types'
@@ -32,7 +33,7 @@ const BY_ID = new Map(ALL_QUESTIONS.map((q) => [q.id, q]))
 const EXAMS = examList([...ALL_QUESTIONS.map((q) => q.exam), ...TEXTS.map((t) => t.exam)])
 
 type View =
-  | { name: 'toc' | Section }
+  | { name: 'toc' | 'guide' | Section }
   | { name: 'roadmap'; focus?: string | null }
   | { name: 'glossary'; focus?: string | null }
   | { name: 'cert'; id: string }
@@ -404,8 +405,11 @@ export function App() {
           onOpen={openGroup}
           onCert={(id) => setView({ name: 'cert', id })}
           onRoadmap={() => setView({ name: 'roadmap' })}
+          onGuide={() => setView({ name: 'guide' })}
         />
       )}
+
+      {view.name === 'guide' && <GuideView onOpen={(to) => (to === 'home' ? home() : setView({ name: to }))} />}
 
       {view.name === 'roadmap' && (
         <RoadmapView
@@ -485,14 +489,14 @@ export function App() {
         <Exam
           key={depth}
           questions={session.questions}
-          seconds={session.questions.length * 90}
+          seconds={session.questions.length * EXAM_SECONDS_PER_QUESTION}
           resumed={session.examResumed}
           onSave={(startedAt, answers, idx) =>
             saveExamSave({
               items: session.questions.map((q) => ({ id: q.id, keyMap: q.keyMap })),
               answers: Object.fromEntries(answers),
               startedAt,
-              seconds: session.questions.length * 90,
+              seconds: session.questions.length * EXAM_SECONDS_PER_QUESTION,
               idx,
               group,
             })

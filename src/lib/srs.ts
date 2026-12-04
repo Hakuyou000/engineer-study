@@ -7,6 +7,8 @@ const HOUR = 3_600_000
 const MIN_EASE = 1.3
 /** 1 日の切り替わりの時刻(地方時の午前 4 時)。夜遅くに解いた問題も、翌朝からは「次の日」として扱う */
 export const DAY_START_HOUR = 4
+/** 誤答と、初めての「自信なし」をもう一度出すまでの分 */
+export const RETRY_MINUTES = 10
 
 /**
  * now の属する学習日から days 日後の、学習日の始まり(午前 4 時)の時刻。
@@ -38,7 +40,7 @@ export function review(prev: Card | undefined, questionId: string, grade: Grade,
     c.lapses += 1
     c.intervalDays = 0
     c.ease = Math.max(MIN_EASE, c.ease - 0.2)
-    c.due = now + 10 * 60_000
+    c.due = now + RETRY_MINUTES * 60_000
     return c
   }
 
@@ -53,7 +55,7 @@ export function review(prev: Card | undefined, questionId: string, grade: Grade,
     if (c.reps === 0) {
       // 初めて(または間違えた後に初めて)正解したが自信がない。同じ日のうちにもう一度出す
       c.intervalDays = 0
-      c.due = now + 10 * 60_000
+      c.due = now + RETRY_MINUTES * 60_000
       return c
     }
     c.intervalDays = Math.max(1, Math.round(c.intervalDays * 1.2))

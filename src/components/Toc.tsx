@@ -13,12 +13,13 @@ interface Props {
   onOpen: (exam: string | null, section: Section) => void
   onCert: (id: string) => void
   onRoadmap: () => void
+  onGuide: () => void
 }
 
 const pct = (v: number | null) => (v === null ? '—' : `${Math.round(v * 100)}%`)
 
 /** 目次。試験を選び、問題演習・計算ドリル・テキスト・成績のどれを開くかを決める。 */
-export function Toc({ groups, textCount, current, onOpen, onCert, onRoadmap }: Props) {
+export function Toc({ groups, textCount, current, onOpen, onCert, onRoadmap, onGuide }: Props) {
   // 選んでいる試験と、着手した試験を上に出す。まだ何も解いていなければ、元の並びのまま
   const started = groups
     .filter((g) => g.key === current || g.seen > 0)
@@ -107,6 +108,13 @@ export function Toc({ groups, textCount, current, onOpen, onCert, onRoadmap }: P
       <div className="page-head">
         <h2>目次</h2>
         <p className="lede">試験を選ぶと、問題演習、計算ドリル、テキスト、成績がその試験に絞られます。</p>
+        <p className="lede">
+          参考書と並べた毎日の進め方は、
+          <button className="link" onClick={onGuide}>
+            使い方
+          </button>
+          にまとめています。
+        </p>
         {fresh && (
           <p className="lede">
             初めてなら、まず 1 つの試験を選んでください。どれから始めるか迷ったら、

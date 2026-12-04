@@ -1,5 +1,8 @@
 import type { Question } from './types'
 
+/** 模擬試験の、1 問あたりの制限時間(秒) */
+export const EXAM_SECONDS_PER_QUESTION = 90
+
 /** 模擬試験の残り時間(秒)。締切の時刻と今の時刻の差で数える(タイマーが止まっていても正しく出す) */
 export function remainingSeconds(deadline: number, now: number): number {
   return Math.max(0, Math.ceil((deadline - now) / 1000))
