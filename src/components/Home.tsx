@@ -22,6 +22,10 @@ interface Props {
   onPickExam: (exam: string) => void
   /** 途中で離れた問題演習を、続きから解く */
   onResume: () => void
+  /** 途中で離れた模擬試験。なければ null */
+  examSave: { group: string | null; total: number; answered: number; remaining: number } | null
+  /** 途中で離れた模擬試験を、続きから解く */
+  onResumeExam: () => void
   /** 問題 ID を指定して 1 問だけ解く。見つからなければ false */
   onOpenCode: (code: string) => boolean
 }
@@ -41,7 +45,7 @@ function loadScope(key: string, all: string[]): string[] {
   return all
 }
 
-export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPickExam, onResume, onOpenCode }: Props) {
+export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPickExam, onResume, examSave, onResumeExam, onOpenCode }: Props) {
   const [saved] = useState(loadResume)
   const resume = saved && { done: saved.results.length, total: saved.items.length, group: saved.group }
   const key = `${KEY}:${scopeKey}`
@@ -69,7 +73,7 @@ export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPick
   const none = domains.length === 0
 
   const modes: { kind: StartOptions['kind']; title: string; desc: string; count: number | null; disabled: boolean }[] = [
-    { kind: 'weak', title: '間違えた問題', desc: '最後に間違えた問題と、正答率が 70% 未満の問題', count: weak, disabled: none || weak === 0 },
+    { kind: 'weak', title: '間違えた問題', desc: '直近 2 回のうちに間違えたことがある問題', count: weak, disabled: none || weak === 0 },
     { kind: 'input', title: '入力で解く', desc: '答えが 1 語の問題を、選択肢を見ずに入力して答える', count: inputCount(domains), disabled: none || inputCount(domains) === 0 },
     { kind: 'random', title: 'ランダム', desc: '復習の予定に関係なく、範囲から無作為に出す', count: null, disabled: none },
     { kind: 'exam', title: '模擬試験', desc: '1 問 90 秒の制限時間で解き、最後にまとめて採点する', count: null, disabled: none },
@@ -98,7 +102,7 @@ export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPick
           </div>
         </dl>
         <p className="note">
-          復習待ちは、前に解いた問題のうち、もう一度解く日が来たもの。要復習は、最後に間違えた問題と、2 回以上解いて正答率が 7 割に届かない問題です。
+          復習待ちは、前に解いた問題のうち、もう一度解く日が来たもの。要復習は、直近 2 回のうちに間違えたことがある問題です。間違えた後に 2 回続けて正解すると外れます。
         </p>
       </div>
 
@@ -125,6 +129,17 @@ export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPick
             前回の続きから解く
             <span className="sub">
               {resume.group === null ? 'すべての試験' : examLabel(resume.group)} の {resume.total} 問のうち {resume.done} 問まで解答済み。{resume.done + 1} 問目から
+            </span>
+          </button>
+        )}
+        {examSave && (
+          <button className="resume" onClick={onResumeExam}>
+            模擬試験の続きから解く
+            <span className="sub">
+              {examSave.group === null ? 'すべての試験' : examLabel(examSave.group)} の {examSave.total} 問のうち {examSave.answered} 問に解答済み。
+              {examSave.remaining > 0
+                ? `残り ${Math.floor(examSave.remaining / 60)}:${String(examSave.remaining % 60).padStart(2, '0')}`
+                : '時間が切れているので、開くと採点します'}
             </span>
           </button>
         )}

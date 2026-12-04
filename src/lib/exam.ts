@@ -20,3 +20,45 @@ export function answeredEntries(
     return chosen.length > 0 ? [{ q, chosen, ms }] : []
   })
 }
+
+/**
+ * 途中の模擬試験の記録。答えを変えるたびに保存し、提出か中止で消す。
+ * タブが閉じられたり再読み込みしたりしても、続きから解ける。保存するのは問題 ID と並びと答えだけ。
+ */
+export interface ExamSave {
+  /** 出題した問題の ID と、選択肢の並び(表示上の記号 → 元の記号) */
+  items: { id: string; keyMap?: Record<string, string> }[]
+  /** 問題 ID → 選んだ記号(表示上の記号) */
+  answers: Record<string, string[]>
+  /** 始めた時刻。残り時間は、ここからの経過で数える */
+  startedAt: number
+  /** 制限時間(秒) */
+  seconds: number
+  /** 開いていた問題の位置 */
+  idx: number
+  /** 出題したときに選んでいた試験。null は「すべての試験」 */
+  group: string | null
+}
+
+const EXAM_KEY = 'sre-drill:exam'
+
+export function loadExamSave(): ExamSave | null {
+  try {
+    const s = JSON.parse(localStorage.getItem(EXAM_KEY) ?? 'null') as ExamSave | null
+    if (!s || !Array.isArray(s.items) || s.items.length === 0 || typeof s.answers !== 'object' || s.answers === null) return null
+    if (typeof s.startedAt !== 'number' || typeof s.seconds !== 'number') return null
+    if (s.items.some((it) => typeof it?.id !== 'string')) return null
+    return { ...s, idx: typeof s.idx === 'number' ? s.idx : 0, group: s.group ?? null }
+  } catch {
+    return null
+  }
+}
+
+export function saveExamSave(s: ExamSave | null) {
+  try {
+    if (s === null) localStorage.removeItem(EXAM_KEY)
+    else localStorage.setItem(EXAM_KEY, JSON.stringify(s))
+  } catch {
+    // 保存できなくても、模擬試験は続けられる
+  }
+}

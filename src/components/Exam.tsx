@@ -16,18 +16,22 @@ interface Props {
   onRetry: (questions: Question[]) => void
   /** 解いている間は true。画面を離れる前に確かめるために使う */
   onActive: (active: boolean) => void
+  /** 途中から再開するとき: 始めた時刻、答え、開いていた問題の位置 */
+  resumed?: { startedAt: number; answers: Map<string, string[]>; idx: number }
+  /** 答えや開いている問題が変わるたびに呼ぶ(途中で離れても再開できるように保存する) */
+  onSave?: (startedAt: number, answers: Map<string, string[]>, idx: number) => void
 }
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
-export function Exam({ questions, seconds, onFinish, onExit, onRetry, onActive }: Props) {
-  const [idx, setIdx] = useState(0)
-  const [answers, setAnswers] = useState<Map<string, string[]>>(new Map())
+export function Exam({ questions, seconds, onFinish, onExit, onRetry, onActive, resumed, onSave }: Props) {
+  const [idx, setIdx] = useState(() => Math.min(resumed?.idx ?? 0, questions.length - 1))
+  const [answers, setAnswers] = useState<Map<string, string[]>>(() => resumed?.answers ?? new Map())
   // 残り時間は、締切の時刻と今の時刻の差で数える。画面を消したり別のタブに移ったりして
   // タイマーが止まっても、戻ったときに正しい残りを出す
-  const [startedAt] = useState(() => Date.now())
+  const [startedAt] = useState(() => resumed?.startedAt ?? Date.now())
   const deadline = startedAt + seconds * 1000
-  const [remaining, setRemaining] = useState(seconds)
+  const [remaining, setRemaining] = useState(() => remainingSeconds(deadline, Date.now()))
   const [done, setDone] = useState(false)
   const [aborting, setAborting] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -57,13 +61,23 @@ export function Exam({ questions, seconds, onFinish, onExit, onRetry, onActive }
   })
   useEffect(() => {
     if (done) return
+    // 再開したときに時間が切れていれば、すぐに採点する
+    const first = setTimeout(tick, 0)
     const t = setInterval(tick, 1000)
     document.addEventListener('visibilitychange', tick)
     return () => {
+      clearTimeout(first)
       clearInterval(t)
       document.removeEventListener('visibilitychange', tick)
     }
   }, [done])
+
+  // 答えや開いている問題が変わったら保存する(提出した後は保存しない)
+  useEffect(() => {
+    if (!done) onSave?.(startedAt, answers, idx)
+    // onSave は App が保存するだけなので、答えと位置の変化だけを見る
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answers, idx, done])
 
   // 問題を移ったら、問題文の先頭から読めるようにする。提出したら結果の先頭を出す
   useEffect(() => {

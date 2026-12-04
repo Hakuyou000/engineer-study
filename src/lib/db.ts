@@ -1,4 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
+import { exportSettings, importSettings } from './settings'
 import type { Attempt, Card, DrillAttempt } from './types'
 
 interface Schema extends DBSchema {
@@ -17,6 +18,8 @@ export interface Backup {
   drills: DrillAttempt[]
   /** 以前のバックアップにある、問題への指摘。今は読まずに無視する */
   flags?: unknown
+  /** 画面の設定(出題範囲、表示など)。以前のバックアップにはない */
+  settings?: Record<string, string>
 }
 
 let dbp: Promise<IDBPDatabase<Schema>> | null = null
@@ -56,10 +59,10 @@ export async function saveDrill(a: DrillAttempt) {
 }
 
 export async function exportAll(): Promise<Backup> {
-  return { version: 1, exportedAt: new Date().toISOString(), ...(await loadAll()) }
+  return { version: 1, exportedAt: new Date().toISOString(), ...(await loadAll()), settings: exportSettings() }
 }
 
-/** 既存の履歴をすべて置き換える。以前のバックアップの指摘(flags)は無視する。 */
+/** 既存の履歴をすべて置き換え、設定を戻す。以前のバックアップの指摘(flags)は無視する。 */
 export async function importAll(b: Backup) {
   if (b.version !== 1 || !Array.isArray(b.attempts) || !Array.isArray(b.cards) || !Array.isArray(b.drills)) {
     throw new Error('このファイルは、このアプリのバックアップの形式ではありません')
@@ -75,6 +78,8 @@ export async function importAll(b: Backup) {
   for (const c of b.cards) await tx.objectStore('cards').put(c)
   for (const x of b.drills) await tx.objectStore('drills').add({ ...x, id: undefined })
   await tx.done
+  // 履歴を入れ終えてから設定を戻す(履歴の読み込みに失敗したときは、設定も変えない)
+  importSettings(b.settings)
 }
 
 export async function clearAll() {

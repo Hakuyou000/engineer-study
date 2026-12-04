@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { checkField, drillsFor, type Drill } from '../lib/drills'
+import { loadDrillKinds, saveDrillKinds } from '../lib/settings'
 import { examLabel } from '../lib/stats'
 import { inline, Md } from './Md'
 
@@ -11,7 +12,12 @@ interface Props {
 
 export function DrillView({ exam, onRecord }: Props) {
   const DRILLS = drillsFor(exam)
-  const [enabled, setEnabled] = useState<string[]>(() => DRILLS.map((d) => d.type))
+  // 選んだ種類は試験ごとに覚えておく
+  const [enabled, setEnabledRaw] = useState<string[]>(() => loadDrillKinds(exam, DRILLS.map((d) => d.type)))
+  const setEnabled = (kinds: string[]) => {
+    setEnabledRaw(kinds)
+    saveDrillKinds(exam, kinds)
+  }
   const [drill, setDrill] = useState<Drill | null>(null)
   const [inputs, setInputs] = useState<string[]>([])
   const [checked, setChecked] = useState(false)
@@ -51,8 +57,8 @@ export function DrillView({ exam, onRecord }: Props) {
         <div className="empty">
           <p>{exam === null ? '計算ドリルはまだありません。' : `${examLabel(exam)} には計算ドリルがありません。`}</p>
           <p className="meta">
-            計算ドリルは、パーミッションの数値や IPv4 のアドレスのように、手で計算して身に付ける種類だけを用意しています。
-            上の帯で試験を「すべての試験」か、計算ドリルのある試験(LinuC、CCNA など)に切り替えると使えます。
+            計算ドリルは、基数変換、稼働率、パーミッションの数値、IPv4 のアドレスのように、手で計算して身に付ける種類だけを用意しています。
+            上の帯で試験を「すべての試験」か、計算ドリルのある試験(ITパスポート、基本情報、LinuC、CCNA など)に切り替えると使えます。
           </p>
         </div>
       </section>

@@ -14,7 +14,7 @@ import { Toc, type Section } from './components/Toc'
 import data from './data/questions.json'
 import * as db from './lib/db'
 import { buildStudySession, isCorrect, review, shuffle } from './lib/srs'
-import { loadShufflePref, originalKeys, shuffleChoices } from './lib/shuffle'
+import { applyKeyMap, loadShufflePref, originalKeys, shuffleChoices } from './lib/shuffle'
 import { examList, loadGroup, saveGroup } from './lib/groups'
 import { canInput, toInput } from './lib/input'
 import { computeStats, examLabel, groupByExam } from './lib/stats'
@@ -22,8 +22,9 @@ import { TEXTS } from './lib/texts'
 import { certById } from './lib/certs'
 import { weakQuestions } from './lib/weak'
 import { loadResume, saveResume } from './lib/resume'
-import { answeredEntries } from './lib/exam'
+import { answeredEntries, loadExamSave, remainingSeconds, saveExamSave } from './lib/exam'
 import { OPEN_GLOSSARY } from './lib/glossaryData'
+import { applyTheme, loadTheme } from './lib/theme'
 import type { Attempt, Card, DrillAttempt, Question } from './lib/types'
 
 const ALL_QUESTIONS = data as Question[]
@@ -35,7 +36,13 @@ type View =
   | { name: 'roadmap'; focus?: string | null }
   | { name: 'glossary'; focus?: string | null }
   | { name: 'cert'; id: string }
-  | { name: 'study' | 'exam'; questions: Question[]; resumed?: ('ok' | 'ng')[] }
+  | {
+      name: 'study' | 'exam'
+      questions: Question[]
+      resumed?: ('ok' | 'ng')[]
+      /** 模擬試験を途中から再開するとき */
+      examResumed?: { startedAt: number; answers: Map<string, string[]>; idx: number }
+    }
 
 /** 履歴に積む画面の記録。問題の一覧は大きいので入れない */
 type ViewEntry = Exclude<View, { questions: Question[] }> | { name: 'study' | 'exam' }
@@ -58,6 +65,8 @@ const LEAVE_EXAM = '模擬試験を中止しますか。答えは記録されま
 /** 模擬試験の途中なら確かめる。離れてよければ true */
 function mayLeave(): boolean {
   if (guard.examActive && !window.confirm(LEAVE_EXAM)) return false
+  // 中止を選んだので、途中の記録も消す
+  if (guard.examActive) saveExamSave(null)
   guard.examActive = false
   return true
 }
@@ -279,6 +288,30 @@ export function App() {
     navigate({ name: 'study', questions: prepare(qs as Question[]), resumed: r.results }, r.group)
   }
 
+  /** 途中で離れた模擬試験を、続きから再開する。時間が切れていれば、開いたときに採点する */
+  const resumeExam = () => {
+    const s = loadExamSave()
+    if (!s) return
+    const qs = s.items.map((it) => {
+      const o = BY_ID.get(it.id)
+      return o && applyKeyMap(o, it.keyMap)
+    })
+    if (qs.some((x) => x === undefined)) {
+      // 問題が見つからない(教材から消えた)ときは、再開できない
+      saveExamSave(null)
+      setStore({ ...store, now: Date.now() })
+      return
+    }
+    navigate(
+      {
+        name: 'exam',
+        questions: qs as Question[],
+        examResumed: { startedAt: s.startedAt, answers: new Map(Object.entries(s.answers)), idx: s.idx },
+      },
+      s.group,
+    )
+  }
+
   const home = () => {
     setStore({ ...store, now: Date.now() })
     setView({ name: 'home' })
@@ -400,6 +433,16 @@ export function App() {
           inputCount={(domains) => QUESTIONS.filter((q) => domains.includes(`${q.exam} ${q.domain}`) && canInput(q)).length}
           onStart={start}
           onResume={resume}
+          examSave={(() => {
+            const s = loadExamSave()
+            return s && {
+              group: s.group,
+              total: s.items.length,
+              answered: Object.values(s.answers).filter((a) => a.length > 0).length,
+              remaining: remainingSeconds(s.startedAt + s.seconds * 1000, store.now),
+            }
+          })()}
+          onResumeExam={resumeExam}
           examChoices={group === null ? allGroups.map((g) => ({ key: g.key, label: examLabel(g.key) })) : null}
           onPickExam={(exam) => navigate({ name: 'home' }, exam)}
           onOpenCode={(code) => {
@@ -443,8 +486,25 @@ export function App() {
           key={depth}
           questions={session.questions}
           seconds={session.questions.length * 90}
-          onFinish={(answers, elapsedMs) => record(answeredEntries(session.questions, answers, elapsedMs), 'exam')}
-          onExit={home}
+          resumed={session.examResumed}
+          onSave={(startedAt, answers, idx) =>
+            saveExamSave({
+              items: session.questions.map((q) => ({ id: q.id, keyMap: q.keyMap })),
+              answers: Object.fromEntries(answers),
+              startedAt,
+              seconds: session.questions.length * 90,
+              idx,
+              group,
+            })
+          }
+          onFinish={(answers, elapsedMs) => {
+            saveExamSave(null)
+            record(answeredEntries(session.questions, answers, elapsedMs), 'exam')
+          }}
+          onExit={() => {
+            saveExamSave(null)
+            home()
+          }}
           onRetry={(qs) => setView({ name: 'study', questions: prepare(qs) })}
           onActive={setExamActive}
         />
@@ -484,6 +544,8 @@ export function App() {
             void file
               .text()
               .then((t) => db.importAll(JSON.parse(t) as db.Backup))
+              // 戻した設定のうち、表示の明るさはすぐに反映する(ほかの設定は、その画面を開いたときに読む)
+              .then(() => applyTheme(loadTheme()))
               .then(reload)
               .catch(fail)
           }

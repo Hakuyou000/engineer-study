@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest'
-import { answeredEntries, remainingSeconds } from './exam'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { answeredEntries, loadExamSave, remainingSeconds, saveExamSave, type ExamSave } from './exam'
+import { applyKeyMap, shuffleChoices } from './shuffle'
 import type { Question } from './types'
 
 const q = (id: string): Question => ({
@@ -43,5 +44,59 @@ describe('answeredEntries', () => {
     const out = answeredEntries(qs, answers, 30_000)
     expect(out.map((e) => e.q.id)).toEqual(['a'])
     expect(out[0]).toMatchObject({ chosen: ['A'], ms: 10_000 })
+  })
+})
+
+describe('ExamSave', () => {
+  beforeEach(() => {
+    const m = new Map<string, string>()
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => void m.set(k, v),
+      removeItem: (k: string) => void m.delete(k),
+    })
+  })
+  const save: ExamSave = {
+    items: [{ id: 'a', keyMap: { A: 'B', B: 'A' } }, { id: 'b' }],
+    answers: { a: ['A'] },
+    startedAt: 1000,
+    seconds: 180,
+    idx: 1,
+    group: 'X',
+  }
+  it('保存したものを読み戻せる。消せば null', () => {
+    saveExamSave(save)
+    expect(loadExamSave()).toEqual(save)
+    saveExamSave(null)
+    expect(loadExamSave()).toBeNull()
+  })
+  it('壊れた記録は null', () => {
+    localStorage.setItem('sre-drill:exam', '{')
+    expect(loadExamSave()).toBeNull()
+    localStorage.setItem('sre-drill:exam', JSON.stringify({ ...save, items: [] }))
+    expect(loadExamSave()).toBeNull()
+  })
+})
+
+describe('applyKeyMap', () => {
+  it('shuffleChoices と同じ並びを作り直す', () => {
+    const base: Question = {
+      ...q('a'),
+      choices: [
+        { key: 'A', text: 'a' },
+        { key: 'B', text: 'b' },
+        { key: 'C', text: 'c' },
+      ],
+      answer: ['B'],
+      explanation: '理由です。\n\n- A. a の説明\n- C. c の説明',
+    }
+    const shuffled = shuffleChoices(base, () => 0.1)
+    const rebuilt = applyKeyMap(base, shuffled.keyMap)
+    expect(rebuilt.choices).toEqual(shuffled.choices)
+    expect(rebuilt.answer).toEqual(shuffled.answer)
+    expect(rebuilt.explanation).toBe(shuffled.explanation)
+  })
+  it('合わない keyMap では並べ替えない', () => {
+    expect(applyKeyMap(q('a'), { A: 'Z', B: 'A' })).toEqual(q('a'))
   })
 })
