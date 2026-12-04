@@ -69,7 +69,7 @@ export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPick
   const none = domains.length === 0
 
   const modes: { kind: StartOptions['kind']; title: string; desc: string; count: number | null; disabled: boolean }[] = [
-    { kind: 'weak', title: '間違えた問題', desc: '最後に間違えた問題と、正答率が 70% 未満の問題', count: weak, disabled: none || weak === 0 },
+    { kind: 'weak', title: '間違えた問題', desc: '直近 2 回のうちに間違えたことがある問題', count: weak, disabled: none || weak === 0 },
     { kind: 'input', title: '入力で解く', desc: '答えが 1 語の問題を、選択肢を見ずに入力して答える', count: inputCount(domains), disabled: none || inputCount(domains) === 0 },
     { kind: 'random', title: 'ランダム', desc: '復習の予定に関係なく、範囲から無作為に出す', count: null, disabled: none },
     { kind: 'exam', title: '模擬試験', desc: '1 問 90 秒の制限時間で解き、最後にまとめて採点する', count: null, disabled: none },
@@ -98,7 +98,7 @@ export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPick
           </div>
         </dl>
         <p className="note">
-          復習待ちは、前に解いた問題のうち、もう一度解く日が来たもの。要復習は、最後に間違えた問題と、2 回以上解いて正答率が 7 割に届かない問題です。
+          復習待ちは、前に解いた問題のうち、もう一度解く日が来たもの。要復習は、直近 2 回のうちに間違えたことがある問題です。間違えた後に 2 回続けて正解すると外れます。
         </p>
       </div>
 

@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { buildStudySession, isCorrect, review } from './srs'
+import { buildStudySession, dayStartAfter, isCorrect, review } from './srs'
 import type { Card, Question } from './types'
 
-const DAY = 86_400_000
 const q = (id: string, answer = ['A']): Question => ({
   id,
   code: id,
@@ -18,14 +17,50 @@ const q = (id: string, answer = ['A']): Question => ({
 })
 
 describe('review', () => {
-  it('正答が続くと 1 日 → 3 日 → 間隔×ease に伸びる', () => {
-    let c = review(undefined, 'q', 'good', 0)
+  it('正答が続くと 1 日 → 3 日 → 間隔×ease に伸びる。期限は学習日の始まり(午前 4 時)にそろえる', () => {
+    const t0 = new Date(2026, 0, 10, 12, 0).getTime()
+    let c = review(undefined, 'q', 'good', t0)
     expect(c.intervalDays).toBe(1)
+    expect(c.due).toBe(new Date(2026, 0, 11, 4, 0).getTime())
     c = review(c, 'q', 'good', c.due)
     expect(c.intervalDays).toBe(3)
     c = review(c, 'q', 'good', c.due)
     expect(c.intervalDays).toBe(8) // round(3 × 2.5)
-    expect(c.due).toBe(DAY * (1 + 3 + 8))
+    expect(c.due).toBe(new Date(2026, 0, 11 + 3 + 8, 4, 0).getTime())
+  })
+
+  it('夜遅くに解いた問題も、翌朝には復習待ちになる', () => {
+    const night = new Date(2026, 0, 10, 22, 30).getTime()
+    const c = review(undefined, 'q', 'good', night)
+    expect(c.due).toBe(new Date(2026, 0, 11, 4, 0).getTime())
+    expect(c.due).toBeLessThan(new Date(2026, 0, 11, 7, 0).getTime())
+  })
+
+  it('午前 4 時より前は、前の日の続きとして扱う', () => {
+    const lateNight = new Date(2026, 0, 11, 2, 0).getTime()
+    expect(dayStartAfter(lateNight, 1)).toBe(new Date(2026, 0, 11, 4, 0).getTime())
+    expect(dayStartAfter(new Date(2026, 0, 11, 5, 0).getTime(), 1)).toBe(new Date(2026, 0, 12, 4, 0).getTime())
+  })
+
+  it('初めて解いた問題の「自信なし」は、10 分後にもう一度出す', () => {
+    const c = review(undefined, 'q', 'hard', 1000)
+    expect(c).toMatchObject({ reps: 0, lapses: 0, intervalDays: 0, due: 1000 + 600_000 })
+    expect(c.due).toBeLessThan(review(undefined, 'q', 'good', 1000).due)
+    // その後に正答すれば、通常どおり 1 日後
+    expect(review(c, 'q', 'good', c.due).intervalDays).toBe(1)
+  })
+
+  it('期限より前の正答では、間隔を伸ばさない', () => {
+    const t0 = new Date(2026, 0, 10, 12, 0).getTime()
+    const c = review(review(undefined, 'q', 'good', t0), 'q', 'good', new Date(2026, 0, 11, 12, 0).getTime())
+    expect(c.intervalDays).toBe(3)
+    const early = review(c, 'q', 'good', new Date(2026, 0, 12, 12, 0).getTime())
+    expect(early).toMatchObject({ intervalDays: 3, reps: c.reps, due: c.due })
+    const earlyHard = review(c, 'q', 'hard', new Date(2026, 0, 12, 12, 0).getTime())
+    expect(earlyHard.due).toBe(c.due)
+    expect(earlyHard.ease).toBeLessThan(c.ease)
+    // 期限前でも、誤答はやり直しにする
+    expect(review(c, 'q', 'again', new Date(2026, 0, 12, 12, 0).getTime()).reps).toBe(0)
   })
 
   it('誤答で 10 分後に戻し、ease を下げる(下限 1.3)', () => {
@@ -38,8 +73,9 @@ describe('review', () => {
   })
 
   it('hard は good より間隔が短い', () => {
-    const base = review(review(undefined, 'q', 'good', 0), 'q', 'good', 0)
-    expect(review(base, 'q', 'hard', 0).intervalDays).toBeLessThan(review(base, 'q', 'good', 0).intervalDays)
+    const first = review(undefined, 'q', 'good', 0)
+    const base = review(first, 'q', 'good', first.due)
+    expect(review(base, 'q', 'hard', base.due).intervalDays).toBeLessThan(review(base, 'q', 'good', base.due).intervalDays)
   })
 
   it('元のカードを書き換えない', () => {
