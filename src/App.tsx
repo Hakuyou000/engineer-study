@@ -62,12 +62,11 @@ const guard = {
   /** 今の画面の履歴の記録。「戻る」を取り消したときに積み直す */
   current: null as HistoryEntry | null,
 }
-const LEAVE_EXAM = '模擬試験を中止しますか。答えは記録されません。'
-/** 模擬試験の途中なら確かめる。離れてよければ true */
+const LEAVE_EXAM =
+  '模擬試験を離れますか。答えは保存され、問題演習の画面の「模擬試験の続きから解く」で再開できます。制限時間は離れている間も進みます。'
+/** 模擬試験の途中なら確かめる。離れてよければ true。途中の答えは消さない(捨てるのは模擬試験の画面の「中止」だけ) */
 function mayLeave(): boolean {
   if (guard.examActive && !window.confirm(LEAVE_EXAM)) return false
-  // 中止を選んだので、途中の記録も消す
-  if (guard.examActive) saveExamSave(null)
   guard.examActive = false
   return true
 }
@@ -313,6 +312,16 @@ export function App() {
     )
   }
 
+  /** 左上のロゴから、トップ(目次)に戻る。目次にいるときは先頭まで上げるだけ */
+  const top = () => {
+    if (view.name === 'toc') {
+      window.scrollTo(0, 0)
+      return
+    }
+    setStore({ ...store, now: Date.now() })
+    setView({ name: 'toc' })
+  }
+
   const home = () => {
     setStore({ ...store, now: Date.now() })
     setView({ name: 'home' })
@@ -364,7 +373,13 @@ export function App() {
             <span aria-hidden="true">‹</span>
             <span className="back-label">戻る</span>
           </button>
-          <h1 className="brand">engineer-study</h1>
+          {/* 左上のロゴ。どの画面からでも押せば目次に戻る。狭い画面では短い印にする */}
+          <h1 className="brand">
+            <button className="brand-link" onClick={top} title="目次に戻る" aria-label="engineer-study(目次に戻る)">
+              <span className="brand-full" aria-hidden="true">engineer-study</span>
+              <span className="brand-short" aria-hidden="true">es</span>
+            </button>
+          </h1>
           <ExamSwitch
             groups={allGroups}
             current={group}
