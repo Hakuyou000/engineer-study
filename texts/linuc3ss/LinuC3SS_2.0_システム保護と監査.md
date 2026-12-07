@@ -246,7 +246,7 @@ sudo chroot /srv/jail /bin/bash
 
 **nftables** は、Linux のパケットフィルタリングの新しい仕組みで、iptables の後継です。`nft` コマンドで操作します。iptables と違い、IPv4 と IPv6 を 1 つの書き方でまとめて扱えます。
 
-- 202 試験で学ぶ iptables や firewalld は、最近の配布版(RHEL 9 系、Ubuntu 24.04)では、裏で nftables が動く場合があります。`nft list ruleset` で、いま設定されている規則の全体を見られます。
+- 202試験で学ぶ iptables や firewalld は、最近の配布版(RHEL 9 系、Ubuntu 24.04)では、裏で nftables が動く場合があります。`nft list ruleset` で、いま設定されている規則の全体を見られます。
 - Red Hat 系の firewalld は、nftables を使って自分のテーブルを作ります。手で `nft` を使うときは、firewalld が作ったものを壊さないように、別のテーブルを作ります【要確認: 併用の方針は環境の運用ルールに従う】。
 
 ### 2. table、chain、rule

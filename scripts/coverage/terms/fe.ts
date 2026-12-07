@@ -1,4 +1,4 @@
-// 基本情報技術者試験 シラバス案 Ver.0.1(IPA、2026 年 9 月掲載)の中分類ごとの用語例と、科目 B の「目標とする技能の例」。公式は配点を出していないので weight は null
+// 基本情報技術者試験 シラバス案 Ver.0.1(IPA、2026 年 9 月掲載)の中分類ごとの用語例と、科目B の「目標とする技能の例」。公式は配点を出していないので weight は null
 import type { Table } from '../types'
 
 export const exam = 'FE'

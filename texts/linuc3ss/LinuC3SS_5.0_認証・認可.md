@@ -1,6 +1,6 @@
 # LinuC 3SS テキスト 5.0 認証・認可
 
-対象: LinuC レベル3 3SS試験 Version 1.0
+対象: LinuCレベル3 3SS試験 Version 1.0
 
 ユーザーが「本人であること」(認証)と「してよいこと」(認可)を、どう確かめ、どう決めるかを学びます。1 台のサーバーでは PAM、会社全体のサーバーでは FreeIPA、Web のアプリケーションでは Keycloak が、それぞれ中心になります。Red Hat 系(AlmaLinux / RHEL 9 系)と Debian 系(Ubuntu 24.04 / Debian 12)で違うところは、両方書きます。PAM の基本と LDAP と SSSD の基本は、LinuC 202 のテキスト 2.07 と同じ内容です。ここでは、守る側の設定と、症状から原因を探すところに重点を置きます。
 
