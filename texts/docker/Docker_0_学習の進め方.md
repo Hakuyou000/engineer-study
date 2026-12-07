@@ -12,7 +12,7 @@
 | 目的 | コンテナのイメージを作り、動かし、つなぎ、運用できるようになる |
 | 対象のバージョン | Docker Engine 29 系。Compose は `docker compose`(Compose v2 以降のプラグイン) |
 | ロードマップでの位置 | 段階 2(Terraform、GitHub Actions と同じ時期)。CKA の前に学ぶ |
-| 前提 | Linux の基本操作(LinuC レベル1 の範囲)、TCP/IP の基本 |
+| 前提 | Linux の基本操作(LinuCレベル1 の範囲)、TCP/IP の基本 |
 
 Docker の資格には Mirantis の Docker Certified Associate(DCA)がありますが、Swarm や旧 Docker Enterprise の範囲が多く、今の実務とずれがあります。そのため、この教材は試験ではなく実務の範囲に合わせています。
 

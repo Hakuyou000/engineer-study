@@ -1,7 +1,7 @@
 # AWS SAA 0 試験概要と学習の進め方
 
 作成: 2026-11-18
-対象: AWS Certified Solutions Architect - Associate(**SAA-C03**)
+対象: AWS Certified Solutions Architect – Associate(**SAA-C03**)
 
 ## 1. 試験の概要
 
@@ -173,6 +173,6 @@ SAA は設計の試験ですが、VPC、EC2、S3、IAM は一度は自分で作�
 
 ## 9. 出典
 
-- AWS Certified Solutions Architect - Associate (SAA-C03) 試験ガイド(AWS ドキュメント)
-- AWS Certified Solutions Architect - Associate 認定ページ
+- AWS Certified Solutions Architect – Associate (SAA-C03) 試験ガイド(AWS ドキュメント)
+- AWS Certified Solutions Architect – Associate 認定ページ
 - 対象サービスの一覧は試験ガイドの「In-Scope AWS Services」を基にしています。一覧は網羅的ではなく、変わることがあります。

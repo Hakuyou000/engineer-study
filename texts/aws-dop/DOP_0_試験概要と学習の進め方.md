@@ -1,7 +1,7 @@
 # AWS DOP 0 試験概要と学習の進め方
 
 作成: 2026-11-20
-対象: AWS Certified DevOps Engineer - Professional(**DOP-C02**)
+対象: AWS Certified DevOps Engineer – Professional(**DOP-C02**)
 
 ## 1. 試験の概要
 
@@ -194,8 +194,8 @@ Terraform が使えるなら、同じ構成を Terraform で作り、`terraform 
 
 ## 8. 出典
 
-- AWS Certified DevOps Engineer - Professional (DOP-C02) 試験ガイド(AWS ドキュメント): https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html
+- AWS Certified DevOps Engineer – Professional (DOP-C02) 試験ガイド(AWS ドキュメント): https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html
 - CodePipeline の料金: https://aws.amazon.com/codepipeline/pricing/
 - CodeBuild の料金: https://aws.amazon.com/codebuild/pricing/
 - 分野ごとのタスクステートメント: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html(domain2〜6 も同じ形)
-- AWS Certified DevOps Engineer - Professional 認定ページ: https://aws.amazon.com/certification/certified-devops-engineer-professional/
+- AWS Certified DevOps Engineer – Professional 認定ページ: https://aws.amazon.com/certification/certified-devops-engineer-professional/

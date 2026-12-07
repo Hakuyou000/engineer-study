@@ -19,7 +19,7 @@ IT の資格試験の勉強と、仕事で使う基礎の知識を、ブラウ�
 | 分野 | 学べるもの |
 |---|---|
 | IT の基礎 | ITパスポート試験、基本情報技術者試験 |
-| Linux | LinuC レベル1(101、102)、LinuC レベル2(201、202)、LinuC レベル3(3PS、3SS) |
+| Linux | LinuCレベル1(101、102)、LinuCレベル2(201、202)、LinuCレベル3(3PS、3SS) |
 | ネットワーク | CCNA |
 | クラウド(AWS) | AWS Certified Solutions Architect – Associate(SAA)、AWS Certified DevOps Engineer – Professional(DOP) |
 | インフラのコード化 | HashiCorp Certified: Terraform Associate |

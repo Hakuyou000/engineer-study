@@ -1,4 +1,4 @@
-// LinuC レベル3 3PS 試験 Version 1.0 公式の出題範囲(linuc.org/linuc3/3ps/range/index.html)の重要な用語。weight は重要度
+// LinuCレベル3 3PS試験 Version 1.0 公式の出題範囲(linuc.org/linuc3/3ps/range/index.html)の重要な用語。weight は重要度
 import type { Table } from '../types'
 
 export const exam = 'LinuC3PS'

@@ -1,6 +1,6 @@
 # LinuC 3SS テキスト 1.0 アクセスおよび権限制御の強化
 
-対象: LinuC レベル3 3SS試験 Version 1.0
+対象: LinuCレベル3 3SS試験 Version 1.0
 
 ファイルやプロセスに、通常の「所有者・グループ・その他」より細かく、あるいは root でも破れない形で、できることを制限する仕組みを学びます。ACL、SELinux、AppArmor、seccomp、Capabilities です。どれも「守る側の設定と、困ったときの確かめ方」が中心です。
 

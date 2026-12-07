@@ -1,6 +1,6 @@
 # LinuC 3SS テキスト 6.0 インシデントの検知・防止
 
-対象: LinuC レベル3 3SS試験 Version 1.0
+対象: LinuCレベル3 3SS試験 Version 1.0
 
 攻撃や不正を、早く見つけて、広がる前に止めるための道具を学びます。ネットワークを見る道具(Wireshark、tcpdump、Suricata、Snort、ModSecurity)、サーバーの中を見る道具(AIDE、YARA、ClamAV)、弱点を調べる道具(OpenSCAP、GVM、Trivy、ZAP)の 3 つに分けて考えます。
 
