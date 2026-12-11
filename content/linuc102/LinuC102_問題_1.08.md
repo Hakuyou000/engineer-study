@@ -40,7 +40,7 @@ sato:x:1000:1001:Sato:/home/sato:/bin/bash
 - C. `-k`
 - D. `-m`
 
-**問5** `LinuC102-1.08-005` ユーザー sato は、すでに sales グループに所属している。sales グループから外さずに、wheel グループにも所属させるコマンドはどれか。
+**問5** `LinuC102-1.08-005` ユーザー sato は、すでに sales グループにセカンダリグループとして所属している(プライマリグループは sato)。sales グループから外さずに、wheel グループにも所属させるコマンドはどれか。
 
 - A. `useradd -G wheel sato`
 - B. `usermod -G wheel sato`
@@ -279,7 +279,7 @@ LC_ALL=C
 
 **テキスト**: 2. /etc/passwd
 
-`x` は、暗号化されたパスワードが `/etc/shadow` に保存されていることを表します。`/etc/passwd` は誰でも読めるため、パスワードの情報は root しか読めない `/etc/shadow` に分けて置かれています。
+`x` は、暗号化されたパスワードが `/etc/shadow` に保存されていることを表します。`/etc/passwd` は誰でも読めるため、パスワードの情報は一般ユーザーが読めない `/etc/shadow` に分けて置かれています。
 
 ### 問3 `LinuC102-1.08-003`
 
@@ -287,7 +287,7 @@ LC_ALL=C
 
 **テキスト**: 1. アカウントの情報を持つファイル
 
-`/etc/shadow` には暗号化されたパスワードが入っているので、root しか読めません。`/etc/passwd`、`/etc/group`、`/etc/hosts` は一般ユーザーも読めます。
+`/etc/shadow` には暗号化されたパスワードが入っているので、一般ユーザーは読めません(読めるのは root と、Ubuntu では shadow グループだけです)。`/etc/passwd`、`/etc/group`、`/etc/hosts` は一般ユーザーも読めます。
 
 ### 問4 `LinuC102-1.08-004`
 
@@ -337,7 +337,7 @@ LC_ALL=C
 
 **テキスト**: 9. passwd
 
-`passwd -l` と `usermod -L` は、どちらも `/etc/shadow` のパスワードの先頭に `!` を付けて、パスワードでログインできないようにします。`passwd -d` はパスワードを空にするだけでロックではなく、`usermod -U` はロックを解除するオプションです。
+`passwd -l` と `usermod -L` は、どちらも `/etc/shadow` のパスワードの先頭に `!`(配布版によっては `!!`)を付けて、パスワードでログインできないようにします。SSH の公開鍵によるログインは、sshd が PAM を使う既定の設定(`UsePAM yes`。AlmaLinux 9 と Ubuntu 24.04)では止まりません。`passwd -d` はパスワードを空にするだけでロックではなく、`usermod -U` はロックを解除するオプションです。
 
 ### 問10 `LinuC102-1.08-010`
 
@@ -488,7 +488,7 @@ at で予約したジョブは、`atq`(`at -l` と同じ)で一覧を表示し�
 ② LC_ALL があると、それより下の LC_TIME と LANG はすべて無視されます。
 
 そのため、日時の表示に使われるのは C ロケールです。表示は `Tue Nov 17 14:30:00 JST 2026` のような英語の形になります。
-en_US.UTF-8 は、LC_ALL がないときに日時に使われる値です。ja_JP.UTF-8 は LC_ALL も LC_TIME もないときに使われる値です。ロケールを組み合わせて使う仕組みはありません。
+en_US.UTF-8 は、LC_ALL がないときに日時に使われる値です。ja_JP.UTF-8 は LC_ALL も LC_TIME もないときに使われる値です。項目ごとに別のロケールを使うことはできますが、1 つの項目(日時の書き方)に 2 つのロケールを混ぜて使うことはできません。
 スクリプトで出力の形を固定したいときに `LC_ALL=C` を使うのは、この優先順位で確実に上書きできるからです。
 
 ### 問25 `LinuC102-1.08-025`
@@ -533,7 +533,7 @@ UTF-8 は、Unicode の文字を 1〜4 バイトで表す可変長の符号化�
 
 ### 問30 `LinuC102-1.08-030`
 
-**正解**: `groupmod -n marketing sales`
+**正解**: `groupmod -n marketing sales`、`groupmod --new-name marketing sales`
 
 **テキスト**: 10. グループの管理
 
@@ -541,7 +541,7 @@ UTF-8 は、Unicode の文字を 1〜4 バイトで表す可変長の符号化�
 
 ### 問31 `LinuC102-1.08-031`
 
-**正解**: `/etc/skel`
+**正解**: `/etc/skel`、`/etc/skel/`
 
 **テキスト**: 6. /etc/skel(スケルトンディレクトリ)
 
@@ -581,7 +581,7 @@ ISO-8859 は 8 ビットの文字コードで、ASCII の英数字に西ヨー�
 
 ### 問36 `LinuC102-1.08-036`
 
-**正解**: `locale -a`
+**正解**: `locale -a`、`locale --all-locales`、`localectl list-locales`
 
 **テキスト**: 4. locale コマンド
 

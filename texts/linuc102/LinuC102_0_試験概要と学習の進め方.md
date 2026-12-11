@@ -10,15 +10,17 @@ LinuC は、LPI-Japan が実施する Linux 技術者の資格です。レベル
 | 項目 | 内容 |
 |---|---|
 | 試験 | LinuCレベル1 102試験(Version 10.0。2020-04 から) |
-| 試験時間 | 90 分 |
+| 試験時間 | 90 分(試験の後のアンケートの約 5 分を含む。問題に使えるのは約 85 分) |
 | 問題の数 | 60 問前後 |
 | 形式 | 選択式(1 つを選ぶ、複数を選ぶ)と、コマンド名などを入力する問題 |
 | 受験料 | 16,500 円(税込、1 試験あたり)。レベル1 の認定には 2 試験で 33,000 円 |
 | 会場 | ピアソン VUE のテストセンター、またはオンライン |
 | 認定の条件 | 101試験と 102試験の両方に合格する(順番は問わない) |
-| 再受験 | 不合格のとき、受験日の翌日から数えて 7 日目以降 |
+| 再受験 | 不合格のときだけ、受験日の翌日から数えて 7 日目以降(土日を含む) |
 
 > **【要確認】** 合格点は公式には公開されていません(65〜75% 程度とする情報が多いです)。受験料と受験の規則は変わることがあります。申し込む前に、LinuC 公式のページで確認してください。
+
+> **【注意】** LinuC レベル1 は Version 11.0 に改訂されます(2026-12-01 発表、受験は 2027-01-12 から)。2027-01-12〜2028-01-11 は、Version 10.0 と 11.0 のどちらも受験できます。この教材は Version 10.0 に対応しています。11.0 では、オープンソースの文化が 101試験に移り、IPv6 とメールサーバーの基本がレベル2 に移ります。
 
 ## 2. 出題の分野と重要度
 
@@ -45,8 +47,8 @@ LinuC は、LPI-Japan が実施する Linux 技術者の資格です。レベル
 1. **演習環境を作る**(次の章)。コマンドは、読むだけでなく打って確かめます。
 2. **テキストを主題の順に読む**。表の中のコマンドと設定ファイルは、実際に開いて中身を見ます。
 3. **問題を解く**。間違えた問題は、テキストの該当の節に戻ります。入力で解くモードで、コマンド名を思い出す練習もします。
-4. 学習アプリ sre-drill の**計算ドリル**で、パーミッション、cron、サブネットを毎日少しずつ解きます。
-5. 最後に模擬試験で、60 問を 90 分で解く速さに慣れます。
+4. このアプリ(engineer-study)の**計算ドリル**で、パーミッション、cron、サブネットを毎日少しずつ解きます。
+5. 最後に模擬試験で、60 問を約 85 分で解く速さに慣れます。
 
 ## 5. 演習環境の作り方
 
@@ -57,7 +59,7 @@ Red Hat 系と Debian 系の両方を触れるようにします。試験には�
 | 用途 | おすすめ | 理由 |
 |---|---|---|
 | Red Hat 系 | AlmaLinux 9 | RHEL と互換。`/etc/sysconfig/`、`dnf`、`firewalld` を試せる |
-| Debian 系 | Ubuntu 24.04 LTS | `/etc/network/interfaces` の流れ、`apt` を試せる |
+| Debian 系 | Ubuntu 24.04 LTS | `apt`、netplan を試せる。`/etc/network/interfaces` は `ifupdown` を入れると試せる |
 
 ### 2. Windows: WSL で手早く始める
 
@@ -79,7 +81,7 @@ WSL では、ネットワークの設定(nmcli、ifup)と時刻の同期の設�
 
 | 道具 | 対象 | メモ |
 |---|---|---|
-| VirtualBox | Windows、Intel の Mac | 無料。AlmaLinux と Ubuntu の ISO から入れる |
+| VirtualBox | Windows、Mac(Apple シリコンは 7.1 以降) | 無料。AlmaLinux と Ubuntu の ISO から入れる(Apple シリコンでは ARM 版の ISO) |
 | Hyper-V | Windows の Pro 以上 | Windows に付属 |
 | UTM | Apple シリコンの Mac | 無料。ARM 版の ISO を使う |
 | Multipass | Windows、Mac、Linux | Ubuntu を `multipass launch 24.04` の 1 行で作れる |
@@ -100,7 +102,7 @@ WSL では、ネットワークの設定(nmcli、ifup)と時刻の同期の設�
 | `at` | `sudo dnf install at` | `sudo apt install at` |
 | `mail`、MTA | `sudo dnf install s-nail postfix` | `sudo apt install mailutils postfix` |
 
-- **ifup / ifdown**: AlmaLinux 9 では、古い network-scripts が外され、NetworkManager の仕組みで動きます。Ubuntu では `ifupdown` を入れると使えますが、普段は netplan と NetworkManager で設定します。試験では、両方の考え方を問われます。
+- **ifup / ifdown**: AlmaLinux 9 では、古い network-scripts が外されました。ifup / ifdown は `NetworkManager-initscripts-updown` のパッケージに入っていて、中で NetworkManager を呼びます。無ければ `sudo dnf install NetworkManager-initscripts-updown` で入れます。Ubuntu では `ifupdown` を入れると使えますが、普段は netplan と NetworkManager で設定します。試験では、両方の考え方を問われます。
 - **ntpd / ntpdate**: AlmaLinux 9 と Ubuntu 24.04 では、時刻の同期には chrony(または systemd-timesyncd)を使います。ntpd は入っていません。ntpd と ntpdate は、試験の範囲として設定ファイルとコマンドの役割を覚えます。
 
 ### 5. 壊してもよいようにする(スナップショット)
@@ -141,13 +143,13 @@ Remove-VMSnapshot -VMName alma9 -Name clean
 
 #### Multipass
 
-止めてから取ります。
+Multipass では AlmaLinux は作れません(主に Ubuntu を作る道具です)。`multipass launch 24.04 --name ubuntu24` で作ったインスタンスの例です。止めてから取ります。
 
 ```bash
-multipass stop alma9
-multipass snapshot alma9 --name clean
+multipass stop ubuntu24
+multipass snapshot ubuntu24 --name clean
 multipass list --snapshots
-multipass restore alma9.clean
+multipass restore ubuntu24.clean
 ```
 
 #### UTM(Mac)
@@ -178,5 +180,7 @@ default=sato
 
 ## 6. 情報源
 
-- https://linuc.org/linuc1/range/102.html (公式の出題範囲)
+- https://linuc.org/en/linuc1/range/102.html (Version 10.0 の公式の出題範囲。英語)
+- https://linuc.org/en/linuc1 (試験時間 90 分のうち約 5 分がアンケート、受験料、再受験の規則)
+- https://cloud.watch.impress.co.jp/docs/news/2160649.html (Version 11.0 の発表)
 - https://almalinux.org/blog/2025-04-23-almalinux-os-available-via-wsl-cli/ (AlmaLinux を WSL の CLI で入れる)

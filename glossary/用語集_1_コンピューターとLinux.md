@@ -316,7 +316,7 @@ UEFI や BIOS の次に動き、カーネルと initramfs を読み込んで起�
 要約: 今の Linux で PID 1 として動き、サービスと起動を管理する仕組みです。
 多くの Linux で使われる、サービス(デーモン)の起動と管理の仕組みです。`systemctl start|stop|status|enable` で操作し、ログは `journalctl` で見ます。kubelet も systemd のサービスとして動きます。
 例: `systemctl enable --now sshd`、`systemctl status sshd`、`systemctl daemon-reload`
-注意: `enable` は次の起動から自動で起動する設定、`start` は今すぐの起動で、別のものです。
+注意: `enable` は次の起動から自動で起動する設定、`start` は今すぐの起動で、別のものです。Ubuntu では SSH のユニットの名前が `ssh` なので、`systemctl enable --now ssh` と書きます。
 関連: デーモン、journald
 
 ### デーモン
@@ -588,7 +588,7 @@ OS が動いていなくても進む時計で、起動時に OS の時計へ写�
 要約: journald が集めたログを、読んだり、絞り込んだりするコマンドです。
 サービスや時間で絞って、ログを見ます。`-u` でユニット、`-b` で今回の起動、`--since` で時刻、`-f` で追いかけて表示します。
 例: `journalctl -u sshd -f`、`journalctl -b -p err`
-注意: 既定の設定によっては、再起動するとログが消えます。残すには永続化の設定が必要です。
+注意: 既定の設定によっては、再起動するとログが消えます。残すには永続化の設定が必要です。Ubuntu では SSH のユニットの名前が `ssh` なので、`journalctl -u ssh` と書きます。
 関連: journald、syslog
 
 ### rsyslog
@@ -1338,7 +1338,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 要約: ファイルを誰が読み書き、実行できるかの設定です。
 ファイルを誰が読み(r)、書き(w)、実行(x)できるかの設定です。所有者、グループ、その他の 3 つに分けて決めます。`chmod 755` のように数字でも書きます。
 例: `chmod 640 file`、`chmod u+x script.sh`、`ls -l` の `-rw-r-----`
-注意: ディレクトリの w があると、中のファイルの権限に関係なく、そのファイルを消せます。
+注意: ディレクトリに w と x の権限があると、中のファイルの権限に関係なく、そのファイルを消せます。ただし、スティッキービットが付いたディレクトリ(`/tmp` など)では、ファイルの所有者、ディレクトリの所有者、root だけが消せます。
 関連: root、SUID
 
 ### umask
@@ -1389,7 +1389,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 要約: ユーザーを追加、削除、変更するコマンドです。
 `useradd` は追加、`userdel` は削除、`usermod` は変更です。ホームディレクトリは `-m`、シェルは `-s`、補助グループは `-G` で指定します。既定値は `/etc/default/useradd` にあります。
 例: `useradd -m -s /bin/bash alice`、`userdel -r alice`
-注意: `usermod -G` は補助グループを置き換えるので、追加するときは `-aG` と書きます。
+注意: `usermod -G` は補助グループを置き換えるので、追加するときは `-aG` と書きます。`-m` を付けないときにホームを作るかどうかは、`/etc/login.defs` の `CREATE_HOME` で決まります(AlmaLinux 9 では作られ、Ubuntu 24.04 では作られません)。
 関連: groupadd、補助グループ
 
 ### groupadd
@@ -1422,9 +1422,9 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 ### /etc/shadow
 別名: シャドウパスワード
 試験: LinuC102
-要約: パスワードのハッシュと、有効期限を書いた、root だけが読めるファイルです。
+要約: パスワードのハッシュと、有効期限を書いた、一般ユーザーが読めないファイルです。
 パスワードを `/etc/passwd` に置くと、誰でも読めて危険です。そのため、ハッシュは `/etc/shadow` に分けて置き、権限を厳しくしています。
-例: `ls -l /etc/shadow`(root だけが読める権限になっている)
+例: `ls -l /etc/shadow`(AlmaLinux 9 では `----------`、Ubuntu 24.04 では `-rw-r-----` でグループは shadow)
 注意: ハッシュの先頭が `!` や `*` のアカウントは、パスワードでログインできません。
 関連: /etc/passwd、パーミッション
 
@@ -2077,8 +2077,8 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 別名: OSS
 試験: LinuC102、FE
 要約: ソースコードを公開し、利用、改変、再配布を認めるソフトウェアです。
-ソースコードが公開され、決められたライセンスの条件で、誰でも使い、改変し、配布できるソフトウェアです。Linux、Kubernetes、Terraform の多くの部分などがあります。
-例: Linux、Kubernetes、Terraform(BSL に変更された点に注意)
+ソースコードが公開され、決められたライセンスの条件で、誰でも使い、改変し、配布できるソフトウェアです。Linux、Kubernetes などがあります。Terraform は 1.6 から BSL というライセンスに変わり、オープンソースではなくなりました(フォークの OpenTofu はオープンソースです)。
+例: Linux、Kubernetes、OpenTofu
 注意: 無料かどうかではなく、ライセンスの条件で決まります。
 関連: ライセンス
 
@@ -2231,7 +2231,7 @@ RSA は古くから使われます。ECDSA と Ed25519 は、楕円曲線を使�
 要約: SSH のサーバー(`sshd`)の設定ファイルです。
 ルートでのログインを許すか(`PermitRootLogin`)、パスワード認証を使うか(`PasswordAuthentication`)などを決めます。
 例: `PermitRootLogin no`、`PasswordAuthentication no`
-注意: 変更を反映するには、`sshd` を再読み込みします。設定を間違えると、接続できなくなることがあります。
+注意: 変更を反映するには、`sshd` を再読み込みします。設定を間違えると、接続できなくなることがあります。`/etc/ssh/sshd_config.d/` の中のファイルが先に読まれ、同じ項目は最初に読んだ値が使われます。実際に効いている値は `sshd -T` で確かめます。
 関連: SSH、ssh-keygen
 
 ### gpg-agent

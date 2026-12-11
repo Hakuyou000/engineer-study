@@ -136,8 +136,8 @@ lsof /var/log/messages
 
 ``` bash
 fuser 22/tcp   # 22 番を使っているプロセスの ID
-fuser -v /mnt  # 使っているプロセスを詳しく表示
-fuser -k /mnt  # それらのプロセスを終了させる
+fuser -vm /mnt  # /mnt のファイルシステムを使っているプロセスを詳しく表示
+fuser -km /mnt  # それらのプロセスを終了させる
 ```
 
 `umount` が「device is busy」で失敗するときは、`fuser -vm /mnt` で使っているプロセスを探せます。
@@ -200,7 +200,7 @@ su - sato   # sato のログインシェルになる
 su -c "id"  # 1つのコマンドだけ実行する
 ```
 
-ハイフンなしの `su` は、元のユーザーの環境変数やカレントディレクトリを引き継ぎます。`su -` は、切り替え先のユーザーでログインし直したのと同じ状態になります。
+ハイフンなしの `su` は、カレントディレクトリと、ほとんどの環境変数を引き継ぎます(HOME と SHELL などは、切り替え先のユーザーのものになります)。`su -` は、切り替え先のユーザーでログインし直したのと同じ状態になります。
 
 **sudo**: 許可されたコマンドを、別のユーザー(普通は root)の権限で実行します。入力するのは **自分の** パスワードです。
 
@@ -272,7 +272,7 @@ export TMOUT
 | ファイル | パーミッション | パスワードの欄 |
 |---|---|---|
 | `/etc/passwd` | 644(全員が読める) | `x` |
-| `/etc/shadow` | 000 または 640(root だけ) | 暗号化されたパスワード |
+| `/etc/shadow` | 000(AlmaLinux など)または 640(Ubuntu。root と shadow グループが読める) | 暗号化されたパスワード |
 
 - `/etc/shadow` には、有効期限の情報も入ります(1.10.1)。
 - 補足: `pwconv` でシャドウパスワードにし、`pwunconv` で元に戻します。
@@ -354,10 +354,10 @@ inetd は古くからある実装で、xinetd はアクセス制御などを強�
 **inetd**: `/etc/inetd.conf` に、1つのサービスを1行で書きます。行の先頭に `#` を付けると無効になります。
 
 ``` bash
-#ftp stream tcp nowait root /usr/sbin/ftpd
+#ftp stream tcp nowait root /usr/sbin/ftpd ftpd
 ```
 
-左から、サービス名、ソケットの種類、プロトコル、待ち方、実行するユーザー、プログラムです。
+左から、サービス名、ソケットの種類、プロトコル、待ち方、実行するユーザー、プログラム、プログラムの引数(先頭はプログラム名)です。
 
 **xinetd**: 全体の設定は `/etc/xinetd.conf` で、サービスごとの設定は `/etc/xinetd.d/` にファイルで置きます。
 
@@ -402,6 +402,7 @@ service telnet
 | INPUT | 自分のホストあてに入ってくるパケット |
 | OUTPUT | 自分のホストから出ていくパケット |
 | FORWARD | 自分のホストを経由して転送されるパケット(ルーターとして動く場合) |
+| PREROUTING / POSTROUTING | ルーティングの判断の前 / 送信する直前のパケット(主に `nat` テーブルで、宛先や送信元のアドレスの変換に使う) |
 
 パケットがどのチェインを通るかを図にします。
 
@@ -439,11 +440,11 @@ iptables -P INPUT DROP
 | `-L` / `-F` | ルールを表示 / すべて消去する |
 | `-P` | チェインの既定の動作(ポリシー)を決める |
 
-iptables のルールは、再起動すると消えます。`iptables-save` で保存します。
+iptables のルールは、再起動すると消えます。`iptables-save` はルールを標準出力に書き出すコマンドなので、`iptables-save > /etc/sysconfig/iptables` のようにファイルに保存し、起動するときに `iptables-restore` で読み込みます(iptables-services や netfilter-persistent のパッケージが自動で行います)。
 
 **firewalld**
 
-iptables より上の層で使う管理ツールです。ゾーン(信頼の度合いの区分)ごとに、許可するサービスやポートを決めます。
+netfilter(カーネルのパケットフィルタ)を操作する管理ツールです。従来は iptables を使っていましたが、AlmaLinux 9 などでは内部で nftables を使います。ゾーン(信頼の度合いの区分)ごとに、許可するサービスやポートを決めます。
 
 ``` bash
 firewall-cmd --list-all
