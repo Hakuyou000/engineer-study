@@ -111,7 +111,7 @@ IP アドレスが「建物の住所」なら、ポート番号は「部屋の�
 |---|---|
 | 0〜1023 | ウェルノウンポート。主なサービスが使う。このポートで待ち受けるには root の権限が必要 |
 | 1024〜49151 | 登録済みポート |
-| 49152〜65535 | 動的ポート。クライアント側が一時的に使う |
+| 49152〜65535 | 動的ポート(IANA の区分)。クライアント側が一時的に使う。Linux が実際に使う範囲は `net.ipv4.ip_local_port_range` で決まり、既定は 32768〜60999 |
 
 | 番号 | サービス | プロトコル |
 |---|---|---|
@@ -194,7 +194,7 @@ IPv6 は、IPv4 のアドレスが足りなくなる問題に対応するため�
 | 書き方 | 10 進数、`.` で区切る | 16 進数、`:` で区切る |
 | ブロードキャスト | ある | **ない**(マルチキャストで代用する) |
 | 自動設定 | DHCP が必要 | ルーターからの情報で自動で作れる(SLAAC) |
-| IPsec | オプション | 標準で対応 |
+| IPsec | オプション | 対応が推奨される(当初は必須とされたが、今は必須ではない) |
 | ヘッダ | 長さが変わり、複雑 | 長さが固定で、簡単になった |
 | NAT | 広く使われている | 基本的に不要 |
 
@@ -284,6 +284,8 @@ ifdown eth0
 | Debian 系 | `/etc/network/interfaces` |
 | Red Hat 系 | `/etc/sysconfig/network-scripts/ifcfg-eth0` |
 
+試験には、この 2 つのファイルが出ます。いまの配布版では、設定の置き場所が変わっています。AlmaLinux 9 などの RHEL 9 系では、新しい接続の設定は `/etc/NetworkManager/system-connections/<名前>.nmconnection`(keyfile 形式)に保存され、ifcfg 形式は非推奨です。Ubuntu は Netplan(`/etc/netplan/*.yaml`)を使い、ifupdown は最初から入っていません。`ifup` / `ifdown` がない環境では、`nmcli connection up` / `down` を使います。
+
 ### 4. 手動の設定(static)と自動の設定(DHCP)
 
 インターフェースの設定の方法は2つあります。公式の出題範囲の「手作業および自動で行う」がこれにあたります。
@@ -336,7 +338,7 @@ DNS1=8.8.8.8
 
 ファイルを書き換えたら、`ifdown eth0` と `ifup eth0` で読み直します。
 
-DHCP のクライアントを手で動かすコマンドは `dhclient` です。
+DHCP のクライアントを手で動かすコマンドは `dhclient`(ISC DHCP クライアント)です。新しい配布版では、最初から入っていないことがあります(Ubuntu 24.04 は dhcpcd を使います)。NetworkManager の環境では、`nmcli connection up` で取得し直します。
 
 ``` bash
 dhclient eth0      # アドレスを取得する
@@ -528,7 +530,7 @@ tracepath6 2001:db8::1
 
 ### 3. ss / netstat
 
-開いているポートや、接続の状態を表示します。`netstat` が古いコマンド、`ss` が新しいコマンドで、主なオプションは同じです。
+開いているポートや、接続の状態を表示します。`netstat` が古いコマンド、`ss` が新しいコマンドで、次の表のオプションは同じ意味です。ただし、`netstat -r`(ルーティング)と `netstat -i`(インターフェース)に当たるものは `ss` にありません。`ss -r` は名前を解決する、`ss -i` は TCP の詳しい情報を出す、という別の意味です。
 
 | オプション | 意味 |
 |---|---|
@@ -802,7 +804,9 @@ getent passwd sato
 | `getent hosts` | 見る | nsswitch.conf の順番どおりに調べる |
 | `ping` など普通のコマンド | 見る | nsswitch.conf の順番どおりに調べる |
 
-> **【ひっかけ】** `/etc/hosts` だけに書いた名前は、`ping` や `getent hosts` では解決できますが、`dig` や `host` では見つかりません。「システムが実際にどう名前解決するか」を確かめるときは `getent hosts` を使います。
+`host` と `dig` 自身は /etc/hosts を読みません。ただし、Ubuntu のように問い合わせ先が systemd-resolved(`nameserver 127.0.0.53`)の環境では、systemd-resolved が /etc/hosts の内容で答えます。そのため、`dig` や `host` でも見つかることがあります。
+
+> **【ひっかけ】** `/etc/hosts` だけに書いた名前は、`ping` や `getent hosts` では解決できますが、DNS サーバーに直接問い合わせる `dig` や `host` では見つかりません。「システムが実際にどう名前解決するか」を確かめるときは `getent hosts` を使います。
 
 > **【1.07.4 まとめ】**
 >

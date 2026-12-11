@@ -9,9 +9,9 @@
 | ファイル | 内容 | 読める人 |
 |---|---|---|
 | `/etc/passwd` | ユーザーの基本の情報 | 全員 |
-| `/etc/shadow` | 暗号化されたパスワードと有効期限 | root だけ |
+| `/etc/shadow` | 暗号化されたパスワードと有効期限 | root だけ(Ubuntu では shadow グループも読める) |
 | `/etc/group` | グループの情報 | 全員 |
-| `/etc/gshadow` | グループのパスワード | root だけ |
+| `/etc/gshadow` | グループのパスワード | root だけ(Ubuntu では shadow グループも読める) |
 
 ### 2. /etc/passwd
 
@@ -115,9 +115,9 @@ useradd -m -s /bin/bash -G sales sato
 | `-D` | 既定値を表示・変更する |
 
 - 作った直後はパスワードが設定されていないので、ログインできません。`passwd sato` で設定します。
-- ホームディレクトリを自動で作るかどうかは環境によって違います。確実に作るには `-m` を付けます。
+- ホームディレクトリを自動で作るかどうかは、`/etc/login.defs` の `CREATE_HOME` で決まります(AlmaLinux 9 では作られ、Ubuntu 24.04 では作られません)。確実に作るには `-m` を付けます。
 
-既定値は `/etc/default/useradd` に書かれていて、`useradd -D` で表示できます。
+既定値は `/etc/default/useradd` に書かれていて、`useradd -D` で表示できます。次は AlmaLinux 9 の例です。Ubuntu 24.04 では `SHELL=/bin/sh`、`CREATE_MAIL_SPOOL=no` で、`LOG_INIT=yes` の行も表示されます。
 
 ``` bash
 $ useradd -D
@@ -142,9 +142,11 @@ UID の範囲や、パスワードの有効期限の既定値は `/etc/login.def
 新しいユーザーのホームディレクトリに、ひな形としてコピーされるファイルを置く場所です。
 
 ``` bash
-$ ls -a /etc/skel
+$ ls -A /etc/skel
 .bash_logout  .bash_profile  .bashrc
 ```
+
+これは AlmaLinux 9 の例です。Ubuntu 24.04 では `.bash_logout  .bashrc  .profile` です(`-A` は、`.` と `..` を除いて、`.` で始まるファイルも表示するオプションです)。
 
 - ホームディレクトリを作るときに、中身がそのままコピーされます。
 - 全員に配りたい初期の設定ファイルは、ここに置きます。
@@ -192,7 +194,7 @@ passwd sato        # 他のユーザーのパスワードを変更する(root �
 
 | オプション | 意味 |
 |---|---|
-| `-l` | ロックする(一時的に使えなくする) |
+| `-l` | ロックする(パスワードでのログインを止める。`UsePAM yes` の sshd では、SSH の鍵ではログインできる) |
 | `-u` | ロックを解除する |
 | `-d` | パスワードを削除する(空にする) |
 | `-e` | 期限切れにして、次のログインでパスワードの変更を強制する |
@@ -224,8 +226,7 @@ groupdel dev
 
 ``` bash
 $ id sato
-uid=1000(sato) gid=1000(sato)
-  groups=1000(sato),1001(sales)
+uid=1000(sato) gid=1000(sato) groups=1000(sato),1001(sales)
 ```
 
 | コマンド | 表示されるもの |
@@ -522,7 +523,7 @@ Tue Nov 17 14:30:00 JST 2026
 
 - メッセージと日付が、英語の決まった書き方になります。
 - 並べ替えが文字コードの順になります。
-- 文字化けしません(ASCII の文字だけで表示されます)。
+- メッセージは ASCII の英語になります。`ls` のように、ロケールで文字を判定するコマンドは、日本語のファイル名を `?` やエスケープした形で表示することがあります。
 
 ``` bash
 # 1つのコマンドだけ変える

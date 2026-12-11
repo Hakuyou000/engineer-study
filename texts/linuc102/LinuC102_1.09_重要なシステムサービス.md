@@ -13,7 +13,7 @@
 | ハードウェアクロック(RTC) | マザーボードにある時計。電池で動き続ける | `hwclock` |
 | システムクロック | OS(カーネル)が管理する時計。電源を切ると消える。NTP で合わせるのはこちら | `date` |
 
-起動するときにハードウェアクロックの時刻をシステムクロックに読み込み、停止するときにシステムクロックの時刻をハードウェアクロックに書き戻します。
+起動するときに、ハードウェアクロックの時刻をシステムクロックに読み込みます。NTP で同期している間は、カーネルが定期的に(11 分ごとに)システムクロックの時刻をハードウェアクロックに書き込みます。古い SysV init の環境では、停止するときにも書き戻していました。手で合わせるときは `hwclock -w` を使います。
 
 ```text
 [ハードウェアクロック(RTC)] hwclock で操作する
@@ -96,9 +96,10 @@ TZ=UTC date
 ``` bash
 timedatectl
 timedatectl list-timezones
+timedatectl set-ntp false     # 自動の同期を止める(止めないと set-time は失敗する)
 timedatectl set-time \
   "2026-11-17 14:30:00"
-timedatectl set-ntp true
+timedatectl set-ntp true      # 自動の同期に戻す
 ```
 
 > **【ひっかけ】**
@@ -109,10 +110,12 @@ timedatectl set-ntp true
 
 NTP は、ネットワークを通して時刻を合わせるプロトコルです。**UDP の 123 番** を使います。
 
-- NTP サーバーは階層になっていて、その段を **stratum** と呼びます。原子時計などが stratum 0、それに直接つながるサーバーが stratum 1 です。数字が小さいほど正確です。
-- `pool.ntp.org` は、世界中に公開されている NTP サーバーの集まりです。問い合わせるたびに別のサーバーが割り当てられます。`0.pool.ntp.org` 〜 `3.pool.ntp.org`、`jp.pool.ntp.org` などがあります。
+- NTP サーバーは階層になっていて、その段を **stratum** と呼びます。原子時計などが stratum 0、それに直接つながるサーバーが stratum 1 です。数字は、基準の時計から何段目かを表します。精度そのものを表す値ではありません。
+- `pool.ntp.org` は、世界中に公開されている NTP サーバーの集まりです。DNS で名前を引くと、その中からいくつかのサーバーが選ばれて返ります(返るサーバーは時間がたつと変わります)。`0.pool.ntp.org` 〜 `3.pool.ntp.org`、`jp.pool.ntp.org` などがあります。
 
 ### 6. ntpd / ntpdate / ntpq
+
+演習環境の注意: AlmaLinux 9 には ntpd も ntpdate もなく、chrony を使います。Ubuntu 24.04 で入れられる ntpd は ntpsec で、設定ファイルは `/etc/ntpsec/ntp.conf` です。試験には、従来の ntp パッケージの名前とパスが出ます。
 
 | 名前 | 役割 |
 |---|---|
@@ -134,9 +137,9 @@ ntpq -p
 ```
 
 ``` bash
-     remote      st when poll reach offset
-*ntp1.example.jp  2   35   64  377  0.512
-+ntp2.example.jp  2   40   64  377 -1.204
+     remote           refid      st t when poll reach   delay   offset  jitter
+*ntp1.example.jp  .GPS.            1 u   35   64  377    2.105    0.512   0.120
++ntp2.example.jp  192.0.2.1        2 u   40   64  377    3.410   -1.204   0.310
 ```
 
 | 記号・項目 | 意味 |
@@ -152,7 +155,7 @@ ntpq -p
 
 ### 7. chrony
 
-chrony は、ntpd に代わる新しい NTP のソフトウェアです。多くのディストリビューションで標準になっています。
+chrony は、ntpd に代わる新しい NTP のソフトウェアです。AlmaLinux など Red Hat 系では、chrony が標準です。Ubuntu 24.04 の標準は systemd-timesyncd で、chrony は `apt install chrony` で入れます。
 
 | 名前 | 役割 |
 |---|---|
@@ -236,7 +239,7 @@ logrotate                  古いログを切り替え、圧縮し、削除す�
 | `secure` | `auth.log` | 認証に関するログ |
 | `cron` | `syslog` | cron の実行の記録 |
 | `maillog` | `mail.log` | メール |
-| `dmesg` | `kern.log` | カーネル |
+| `messages` | `kern.log` | カーネル(起動時のメッセージは `dmesg` コマンドで見る) |
 
 | ファイル | 形式 | 読むコマンド |
 |---|---|---|
@@ -324,7 +327,7 @@ cron.*           /var/log/cron
 | `-/var/log/maillog` | ファイル(書き込みのたびにディスクへの同期をしない。速いが、障害のときに失う可能性がある) |
 | `@192.168.1.100` | 他のホストへ **UDP** で送る |
 | `@@192.168.1.100` | 他のホストへ **TCP** で送る |
-| `sato` | そのユーザーの端末 |
+| `:omusrmsg:sato` | そのユーザーの端末(古い書き方では `sato` だけ) |
 | `:omusrmsg:*` | ログインしているすべてのユーザーの端末 |
 | `/dev/console` | コンソール |
 
@@ -426,8 +429,8 @@ journalctl --vacuum-time=2weeks
 | オプション | 意味 |
 |---|---|
 | `--disk-usage` | ディスクの使用量を表示する |
-| `--vacuum-size=` | 指定した大きさ以下になるまで、古いものから削除する |
-| `--vacuum-time=` | 指定した期間より古いものを削除する |
+| `--vacuum-size=` | アーカイブ済み(書き込みを終えた)ジャーナルを、合計が指定した大きさ以下になるまで、古いものから削除する |
+| `--vacuum-time=` | アーカイブ済みのジャーナルのうち、指定した期間より古いものを削除する |
 
 ### 7. journald の設定
 
@@ -452,7 +455,7 @@ journalctl --vacuum-time=2weeks
 
 ### 8. logrotate
 
-ログファイルが大きくなり続けないように、定期的に切り替えます(ローテーション)。普通は cron から毎日実行されます。
+ログファイルが大きくなり続けないように、定期的に切り替えます(ローテーション)。普通は毎日実行されます。AlmaLinux 9 や Ubuntu 24.04 では systemd のタイマー(`logrotate.timer`)が、古い環境では cron(`/etc/cron.daily/logrotate`)が実行します。
 
 **［図3　ログのローテーション］**
 
@@ -565,7 +568,7 @@ mailbox    メールボックス。受け手が MUA で読む
 
 試験の範囲は概要までです。それぞれの MTA の設定ファイルの中身は対象外です。
 
-どの MTA も、sendmail と同じ名前のコマンド(`sendmail`、`mailq`、`newaliases`)を備えています。
+sendmail、postfix、exim は、sendmail と同じ名前のコマンド(`sendmail`、`mailq`、`newaliases`)を備えています。
 
 ### 3. /etc/aliases(メールの別名)
 
@@ -593,7 +596,7 @@ info:       sato@example.com
 newaliases
 ```
 
-MTA は `/etc/aliases` を直接読まず、変換したデータベース(`/etc/aliases.db`)を使います。`newaliases` はこのデータベースを作り直すコマンドです。
+sendmail と postfix は `/etc/aliases` を直接読まず、変換したデータベース(`/etc/aliases.db`)を使います(Debian の exim のように `/etc/aliases` を直接読む MTA もあります)。`newaliases` はこのデータベースを作り直すコマンドです。
 
 > **【ひっかけ】**
 >
@@ -632,7 +635,7 @@ mail
 mail -s "件名" sato@example.com
 # パイプやリダイレクトで本文を渡す
 echo "done" | mail -s "report" root
-mail -s "log" root < /var/log/dmesg
+mail -s "log" root < /var/log/messages
 ```
 
 届いたメールは、`/var/spool/mail/ユーザー名`(または `/var/mail/`)に保存されます。
