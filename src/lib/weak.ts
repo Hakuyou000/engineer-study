@@ -1,4 +1,4 @@
-import type { Attempt, Question } from './types'
+import type { Attempt } from './types'
 
 /** 要復習の判定に使う、直近の解答の回数。この中に 1 回でも間違いがあれば要復習 */
 export const WEAK_RECENT = 2
@@ -44,7 +44,7 @@ export function isWeak(r: QuestionRecord | undefined): boolean {
 const recentAccuracy = (r: QuestionRecord) => r.recent.filter((x) => x.correct).length / r.recent.length
 
 /** 弱点の問題を、直近で間違えたもの → 直近の正答率の低いもの → 最近解いたものの順に並べる。 */
-export function weakQuestions(pool: readonly Question[], attempts: readonly Attempt[]): Question[] {
+export function weakQuestions<T extends { id: string }>(pool: readonly T[], attempts: readonly Attempt[]): T[] {
   const recs = recordsByQuestion(attempts)
   return pool
     .filter((q) => isWeak(recs.get(q.id)))

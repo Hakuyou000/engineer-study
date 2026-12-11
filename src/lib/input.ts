@@ -54,5 +54,6 @@ export function toInput(q: Question): Question {
     choices: [],
     answer: [c.text.match(TOKEN)![1], ...(q.inputAlt ?? [])],
     keyMap: undefined,
+    asInput: true,
   }
 }

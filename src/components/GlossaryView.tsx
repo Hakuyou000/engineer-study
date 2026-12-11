@@ -1,9 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { termId, type Term } from '../lib/glossary'
+import { searchKey, searchText, termId, type Term } from '../lib/glossary'
 import { TERMS } from '../lib/glossaryData'
 import { examLabel } from '../lib/stats'
 import { Md } from './Md'
 import { TermDetail } from './TermDetail'
+
+// 検索用の文字列は、最初に検索したときに作って取っておく
+const SEARCH = new Map<Term, string>()
+const searchTextOf = (t: Term) => {
+  let s = SEARCH.get(t)
+  if (s === undefined) SEARCH.set(t, (s = searchText(t)))
+  return s
+}
 
 const anchor = (category: string, group = '') => `glossary-${termId(category)}${group ? `-${termId(group)}` : ''}`
 
@@ -38,11 +46,11 @@ export function GlossaryView({ exam, focus }: { exam: string | null; focus?: str
   }, [current])
 
   const list = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const q = searchKey(query)
     return TERMS.filter((t) => {
       if (onlyExam && exam !== null && t.exams.length > 0 && !t.exams.includes(exam) && t.name !== current) return false
       if (!q) return true
-      return [t.name, ...t.aliases, t.summary, t.body, ...t.examples, t.note].some((s) => s.toLowerCase().includes(q))
+      return searchTextOf(t).includes(q)
     })
   }, [query, onlyExam, exam, current])
   const sections = useMemo(() => sectionsOf(list), [list])
@@ -72,7 +80,7 @@ export function GlossaryView({ exam, focus }: { exam: string | null; focus?: str
       <div className="glossary-tools">
         <input
           type="search"
-          placeholder="用語を検索(例: DNS、冪等性)"
+          placeholder="用語を検索(例: DNS、冪等性、ドッカー)"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-label="用語を検索"

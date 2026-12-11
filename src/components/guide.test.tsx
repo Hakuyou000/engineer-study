@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import { EXAM_SECONDS_CHOICES, EXAM_SECONDS_PER_QUESTION } from '../lib/exam'
 import { GUIDE_STEPS } from '../lib/guide'
 import { review } from '../lib/srs'
 import { GuideView } from './GuideView'
@@ -23,8 +24,10 @@ describe('使い方の画面', () => {
     expect(review(undefined, 'q', 'hard', now).due - now).toBe(10 * 60_000)
   })
 
-  it('模擬試験の制限時間は、問題演習の画面と同じ 1 問 90 秒', () => {
-    expect(text).toContain('1 問 90 秒')
+  it('模擬試験の制限時間の既定は、実装と同じ 1 問 90 秒', () => {
+    expect(text).toContain('1 問 90 秒が既定')
+    expect(EXAM_SECONDS_PER_QUESTION).toBe(90)
+    expect(EXAM_SECONDS_CHOICES).toContain(EXAM_SECONDS_PER_QUESTION)
   })
 
   it('画面の名前は、実際のボタンの名前と一致する', () => {

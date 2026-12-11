@@ -29,7 +29,7 @@ export default defineConfig({
   // GitHub Pages のサブパス配信でも動くよう相対パスにする
   base: './',
   plugins: [react(), shutdownPlugin()],
-  // 問題データ(JSON)を本体に同梱しているため。ローカルで使う前提なので分割はしない
+  // 用語集と問題の索引(JSON)を本体に同梱しているため。問題の本文は試験ごとに分けて、解くときに読む
   build: { chunkSizeWarningLimit: 1000 },
   test: { include: ['src/**/*.test.ts', 'src/**/*.test.tsx'] },
 })

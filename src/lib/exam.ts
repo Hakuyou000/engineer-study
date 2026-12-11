@@ -1,7 +1,30 @@
 import type { Question } from './types'
 
-/** 模擬試験の、1 問あたりの制限時間(秒) */
+/** 模擬試験の、1 問あたりの制限時間(秒)の既定値 */
 export const EXAM_SECONDS_PER_QUESTION = 90
+/** 問題演習の設定で選べる、1 問あたりの制限時間(秒) */
+export const EXAM_SECONDS_CHOICES = [60, 90, 120, 180] as const
+
+const SECONDS_KEY = 'sre-drill:exam-seconds'
+
+/** 選んである 1 問あたりの制限時間(秒)。保存がないか、選べない値なら既定値 */
+export function loadExamSeconds(): number {
+  try {
+    const v = Number(localStorage.getItem(SECONDS_KEY))
+    if ((EXAM_SECONDS_CHOICES as readonly number[]).includes(v)) return v
+  } catch {
+    // 読めなければ既定値にする
+  }
+  return EXAM_SECONDS_PER_QUESTION
+}
+
+export function saveExamSeconds(seconds: number) {
+  try {
+    localStorage.setItem(SECONDS_KEY, String(seconds))
+  } catch {
+    // 保存できなくても、今の画面では使える
+  }
+}
 
 /** 模擬試験の残り時間(秒)。締切の時刻と今の時刻の差で数える(タイマーが止まっていても正しく出す) */
 export function remainingSeconds(deadline: number, now: number): number {

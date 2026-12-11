@@ -7,6 +7,7 @@ export function TermDetail({ term }: { term: Term }) {
   const body = term.body.startsWith(term.summary) ? term.body.slice(term.summary.length).trim() : term.body
   return (
     <div className="term-detail">
+      {term.readings.length > 0 && <p className="meta term-reading">読み: {term.readings.join('、')}</p>}
       {body && <Md text={body} />}
       {term.examples.length > 0 && (
         <div className="term-examples">

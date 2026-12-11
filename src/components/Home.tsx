@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EXAM_SECONDS_PER_QUESTION } from '../lib/exam'
+import { EXAM_SECONDS_CHOICES, loadExamSeconds, saveExamSeconds } from '../lib/exam'
 import { loadResume } from '../lib/resume'
 import { loadShufflePref, saveShufflePref } from '../lib/shuffle'
 import { LAMP_LABEL, lampOf } from '../lib/lamp'
@@ -53,6 +53,7 @@ export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPick
   const all = stats.map((d) => d.key)
   const [domains, setDomains] = useState<string[]>(() => loadScope(key, all))
   const [size, setSize] = useState(10)
+  const [examSeconds, setExamSeconds] = useState(loadExamSeconds)
   const [shuffleOn, setShuffleOn] = useState(loadShufflePref)
   const [code, setCode] = useState('')
   const [notFound, setNotFound] = useState(false)
@@ -77,7 +78,7 @@ export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPick
     { kind: 'weak', title: '間違えた問題', desc: '直近 2 回のうちに間違えたことがある問題', count: weak, disabled: none || weak === 0 },
     { kind: 'input', title: '入力で解く', desc: '答えが 1 語の問題を、選択肢を見ずに入力して答える', count: inputCount(domains), disabled: none || inputCount(domains) === 0 },
     { kind: 'random', title: 'ランダム', desc: '復習の予定に関係なく、範囲から無作為に出す', count: null, disabled: none },
-    { kind: 'exam', title: '模擬試験', desc: `1 問 ${EXAM_SECONDS_PER_QUESTION} 秒の制限時間で解き、最後にまとめて採点する`, count: null, disabled: none },
+    { kind: 'exam', title: '模擬試験', desc: `1 問 ${examSeconds} 秒の制限時間で解き、最後にまとめて採点する(時間は下の設定で変えられる)`, count: null, disabled: none },
   ]
 
   return (
@@ -176,6 +177,24 @@ export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPick
           <div className="segmented" role="radiogroup" aria-labelledby="size-label">
             {[5, 10, 20, 40, 60].map((n) => (
               <button key={n} role="radio" aria-checked={size === n} className={size === n ? 'on' : ''} onClick={() => setSize(n)}>
+                {n}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="setting">
+          <span id="exam-seconds-label">模擬試験の 1 問の時間(秒)</span>
+          <div className="segmented" role="radiogroup" aria-labelledby="exam-seconds-label">
+            {EXAM_SECONDS_CHOICES.map((n) => (
+              <button
+                key={n}
+                role="radio"
+                aria-checked={examSeconds === n}
+                className={examSeconds === n ? 'on' : ''}
+                onClick={() => {
+                  setExamSeconds(n)
+                  saveExamSeconds(n)
+                }}>
                 {n}
               </button>
             ))}

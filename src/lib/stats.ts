@@ -64,7 +64,7 @@ const empty = (key: string, label: string): SectionStat => ({
 })
 
 export function computeStats(
-  questions: readonly Question[],
+  questions: readonly Pick<Question, 'id' | 'exam' | 'domain' | 'domainTitle' | 'section'>[],
   attempts: readonly Attempt[],
   cards: ReadonlyMap<string, Card>,
   now: number,

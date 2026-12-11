@@ -77,13 +77,13 @@ export function shuffle<T>(xs: readonly T[], rng: () => number = Math.random): T
 }
 
 /** 学習セッションの出題順。期限切れ(古い順)→ 未出題(ランダム)。期限前のカードは出さない。 */
-export function buildStudySession(
-  pool: readonly Question[],
+export function buildStudySession<T extends { id: string }>(
+  pool: readonly T[],
   cards: ReadonlyMap<string, Card>,
   now: number,
   size: number,
   rng: () => number = Math.random,
-): Question[] {
+): T[] {
   const due = pool
     .filter((q) => {
       const c = cards.get(q.id)

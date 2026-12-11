@@ -1,5 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { answeredEntries, loadExamSave, remainingSeconds, saveExamSave, type ExamSave } from './exam'
+import {
+  answeredEntries,
+  EXAM_SECONDS_PER_QUESTION,
+  loadExamSave,
+  loadExamSeconds,
+  remainingSeconds,
+  saveExamSave,
+  saveExamSeconds,
+  type ExamSave,
+} from './exam'
 import { applyKeyMap, shuffleChoices } from './shuffle'
 import type { Question } from './types'
 
@@ -98,5 +107,23 @@ describe('applyKeyMap', () => {
   })
   it('合わない keyMap では並べ替えない', () => {
     expect(applyKeyMap(q('a'), { A: 'Z', B: 'A' })).toEqual(q('a'))
+  })
+})
+
+describe('1 問あたりの制限時間', () => {
+  beforeEach(() => {
+    const m = new Map<string, string>()
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => void m.set(k, v),
+      removeItem: (k: string) => void m.delete(k),
+    })
+  })
+  it('保存がなければ既定値、選べる値なら保存した値、選べない値なら既定値', () => {
+    expect(loadExamSeconds()).toBe(EXAM_SECONDS_PER_QUESTION)
+    saveExamSeconds(120)
+    expect(loadExamSeconds()).toBe(120)
+    localStorage.setItem('sre-drill:exam-seconds', '7')
+    expect(loadExamSeconds()).toBe(EXAM_SECONDS_PER_QUESTION)
   })
 })

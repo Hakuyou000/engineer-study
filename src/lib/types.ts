@@ -28,6 +28,8 @@ export interface Question {
   inputAlt?: string[]
   /** 問題の区分。例: ['CKA'](試験の範囲)、['実務'](試験の外の実務の知識) */
   tags?: string[]
+  /** 選択問題を入力で出しているとき true(toInput が付ける) */
+  asInput?: boolean
   /** 選択肢を並べ替えたときの、表示上の記号 → 元の記号 */
   keyMap?: Record<string, string>
 }

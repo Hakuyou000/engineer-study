@@ -30,13 +30,34 @@ export function toggleChoice(q: Question, chosen: readonly string[], key: string
 }
 
 /**
+ * 入力欄の中で、左右の矢印キーを問題の移動に使ってよいか。
+ * 文字の先頭で ←、末尾で → を押したときだけ(文字の中では、カーソルを動かすのに使う)。
+ */
+export function arrowLeavesInput(key: string, el: { value: string; selectionStart: number | null; selectionEnd: number | null }): boolean {
+  const { value, selectionStart: s, selectionEnd: e } = el
+  if (s === null || e === null || s !== e) return false
+  if (key === 'ArrowLeft') return s === 0
+  if (key === 'ArrowRight') return s === value.length
+  return false
+}
+
+/**
  * 問題をキーボードで解く。数字キーか記号のキーで選択肢を選び、Enter で解答や次へ進む。
  * 文字の入力欄にいるときは、入力の邪魔をしないように何もしない。
+ * ただし、答えの入力欄の文字の先頭で ←、末尾で → を押したときは、前後の問題に移る(模擬試験)。
  */
 export function useChoiceKeys({ q, chosen, onChange, onEnter, onPrev, onNext, selectable }: Options) {
   const handle = useEffectEvent((e: KeyboardEvent) => {
     if (e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return
     const t = e.target as HTMLElement | null
+    if (t instanceof HTMLInputElement && t.classList.contains('answer-input') && arrowLeavesInput(e.key, t)) {
+      const go = e.key === 'ArrowLeft' ? onPrev : onNext
+      if (go) {
+        e.preventDefault()
+        go()
+      }
+      return
+    }
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return
     if (e.key === 'Enter') {
       if (!onEnter) return

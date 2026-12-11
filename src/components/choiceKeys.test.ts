@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Question } from '../lib/types'
-import { keyToChoice, toggleChoice } from './useChoiceKeys'
+import { arrowLeavesInput, keyToChoice, toggleChoice } from './useChoiceKeys'
 
 const q = (answer: string[], kind?: 'input') =>
   ({
@@ -31,5 +31,24 @@ describe('toggleChoice', () => {
   it('複数選択は付け外しして並べる', () => {
     expect(toggleChoice(q(['A', 'C']), ['C'], 'A')).toEqual(['A', 'C'])
     expect(toggleChoice(q(['A', 'C']), ['A', 'C'], 'A')).toEqual(['C'])
+  })
+})
+
+describe('arrowLeavesInput', () => {
+  const el = (value: string, s: number, e = s) => ({ value, selectionStart: s, selectionEnd: e })
+  it('空の入力欄では、左右どちらも問題を移る', () => {
+    expect(arrowLeavesInput('ArrowLeft', el('', 0))).toBe(true)
+    expect(arrowLeavesInput('ArrowRight', el('', 0))).toBe(true)
+  })
+  it('文字の先頭で ←、末尾で → だけ移る。文字の中ではカーソルを動かす', () => {
+    expect(arrowLeavesInput('ArrowLeft', el('ls', 0))).toBe(true)
+    expect(arrowLeavesInput('ArrowRight', el('ls', 2))).toBe(true)
+    expect(arrowLeavesInput('ArrowLeft', el('ls', 1))).toBe(false)
+    expect(arrowLeavesInput('ArrowRight', el('ls', 1))).toBe(false)
+    expect(arrowLeavesInput('ArrowRight', el('ls', 0))).toBe(false)
+  })
+  it('文字を選んでいるときと、ほかのキーでは移らない', () => {
+    expect(arrowLeavesInput('ArrowRight', el('ls', 0, 2))).toBe(false)
+    expect(arrowLeavesInput('Enter', el('', 0))).toBe(false)
   })
 })

@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
-import data from '../data/questions.json'
+import { META } from '../lib/questionData'
 import { examLabel } from '../lib/stats'
-import type { Question } from '../lib/types'
 import { TEXTS as ALL_TEXTS, loadText, splitPages, type Page, type TextInfo } from '../lib/texts'
 
 const Markdown = lazy(() => import('./Markdown'))
@@ -9,7 +8,7 @@ const Markdown = lazy(() => import('./Markdown'))
 const KEY = 'sre-drill:text'
 /** テキストごとに、最後に開いていたページの番号 */
 const PAGE_KEY = 'sre-drill:text-page'
-const QUESTIONS = data as Question[]
+const QUESTIONS = META
 
 function initialId(TEXTS: TextInfo[]): string {
   try {

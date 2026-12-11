@@ -57,6 +57,7 @@
 ## Terraform の部品
 
 ### Terraform
+読み: テラフォーム
 試験: Terraform
 要約: HashiCorp の IaC の道具で、HCL で書いた設定からインフラを作ります。
 HashiCorp の IaC の道具です。HCL で書いた設定から、プロバイダーを通して、クラウドなどのリソースを作り、変え、消します。
@@ -189,6 +190,7 @@ sensitive は、値を画面に表示しないための印です。state には�
 
 ### OpenTofu
 別名: tofu、tofu init、tofu plan、tofu apply、tofu import、tofu destroy、tofu state、tofu validate、tofu fmt
+読み: オープントーフ、オープントフ
 試験: LinuC3PS
 要約: Terraform から分かれた、オープンソースの IaC の道具です。コマンドは `tofu` です。
 Linux Foundation の下で開発されています。書き方(HCL)と考え方は Terraform とほぼ同じで、`terraform` を `tofu` に置き換えて使います。state の暗号化など、独自の機能もあります。

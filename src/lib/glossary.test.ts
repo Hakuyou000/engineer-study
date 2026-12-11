@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import data from '../data/glossary.json'
 import questions from '../data/questions.json'
-import { createLinker, parseGlossary, validateGlossary, type Term } from './glossary'
+import { createLinker, parseGlossary, searchKey, searchText, spellAcronyms, validateGlossary, type Term } from './glossary'
 
 const TERMS = data as Term[]
 const EXAMS = [...new Set((questions as { exam: string }[]).map((q) => q.exam))]
@@ -139,5 +139,46 @@ describe('同梱の用語集', () => {
 
   it('説明は「です・ます」で終わる文で書く', () => {
     for (const t of TERMS) expect(t.body.trimEnd(), t.name).toMatch(/(す|ん|た)((.+))?。$/)
+  })
+})
+
+describe('検索', () => {
+  const [docker, dns] = parseGlossary(`# 用語集 テスト
+
+### Docker
+読み: ドッカー
+コンテナを動かすソフトウェアです。
+
+### DNS ラウンドロビン
+1 つの名前に複数のアドレスを返します。
+`)
+
+  it('読みを取り出し、カタカナ以外の読みをエラーにする', () => {
+    expect(docker.readings).toEqual(['ドッカー'])
+    expect(dns.readings).toEqual([])
+    expect(() => validateGlossary([{ ...docker, readings: ['docker'] }], [])).toThrow(/読み/)
+  })
+
+  it('略語を英字の読みにする。小文字の続く語は読まない', () => {
+    expect(spellAcronyms('DNS ラウンドロビン')).toBe('ディーエヌエス ラウンドロビン')
+    expect(spellAcronyms('IPv6')).toBe('アイピーv6')
+    expect(spellAcronyms('A レコード')).toBe('エー レコード')
+    expect(spellAcronyms('Docker')).toBe('Docker')
+  })
+
+  it('ひらがなとカタカナ、全角と半角、大文字と小文字、空白と中黒をそろえる', () => {
+    expect(searchKey('どっかー')).toBe(searchKey('ドッカー'))
+    expect(searchKey('ＤＮＳ')).toBe('dns')
+    expect(searchKey('ディー・エヌ・エス')).toBe(searchKey('ディーエヌエス'))
+  })
+
+  it('読みと略語の読みで引ける', () => {
+    expect(searchText(docker)).toContain(searchKey('どっかー'))
+    expect(searchText(dns)).toContain(searchKey('ディーエヌエス'))
+  })
+
+  it('用語集の読みはカタカナだけ', () => {
+    expect(() => validateGlossary(TERMS, [...new Set(TERMS.flatMap((t) => t.exams))])).not.toThrow()
+    expect(TERMS.find((t) => t.name === 'Kubernetes')?.readings).toContain('クバネティス')
   })
 })
