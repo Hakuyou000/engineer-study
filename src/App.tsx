@@ -12,24 +12,24 @@ import { StatsView } from './components/StatsView'
 import { Study } from './components/Study'
 import { TextView } from './components/TextView'
 import { Toc, type Section } from './components/Toc'
-import data from './data/questions.json'
 import * as db from './lib/db'
 import { buildStudySession, isCorrect, review, shuffle } from './lib/srs'
 import { applyKeyMap, loadShufflePref, originalKeys, shuffleChoices } from './lib/shuffle'
 import { examList, loadGroup, saveGroup } from './lib/groups'
-import { canInput, toInput } from './lib/input'
+import { toInput } from './lib/input'
 import { computeStats, examLabel, groupByExam } from './lib/stats'
 import { TEXTS } from './lib/texts'
 import { certById } from './lib/certs'
 import { weakQuestions } from './lib/weak'
 import { loadResume, saveResume } from './lib/resume'
-import { answeredEntries, EXAM_SECONDS_PER_QUESTION, loadExamSave, remainingSeconds, saveExamSave } from './lib/exam'
+import { answeredEntries, loadExamSave, loadExamSeconds, remainingSeconds, saveExamSave } from './lib/exam'
+import { loadExam, loadQuestions, META } from './lib/questionData'
 import { OPEN_GLOSSARY } from './lib/glossaryData'
 import { applyTheme, loadTheme } from './lib/theme'
 import type { Attempt, Card, DrillAttempt, Question } from './lib/types'
 
-const ALL_QUESTIONS = data as Question[]
-const BY_ID = new Map(ALL_QUESTIONS.map((q) => [q.id, q]))
+// 起動したときに読むのは問題の索引だけ。問題の本文は、解き始めるときに試験ごとに読む
+const ALL_QUESTIONS = META
 const EXAMS = examList([...ALL_QUESTIONS.map((q) => q.exam), ...TEXTS.map((t) => t.exam)])
 
 type View =
@@ -43,6 +43,8 @@ type View =
       resumed?: ('ok' | 'ng')[]
       /** 模擬試験を途中から再開するとき */
       examResumed?: { startedAt: number; answers: Map<string, string[]>; idx: number }
+      /** 模擬試験の制限時間(秒)。始めたときの設定で決める */
+      seconds?: number
     }
 
 /** 履歴に積む画面の記録。問題の一覧は大きいので入れない */
@@ -54,13 +56,15 @@ interface HistoryEntry {
   group: string | null
 }
 // 問題演習と模擬試験の問題は大きいので、履歴には入れず、ここに置く(履歴の位置 → 問題)
-const SESSIONS = new Map<number, Question[]>()
+const SESSIONS = new Map<number, { questions: Question[]; seconds?: number }>()
 // 画面を離れる前の確認に使う状態。App は 1 つだけなので、モジュールに置く
 const guard = {
   /** 模擬試験を解いている間は true */
   examActive: false,
   /** 今の画面の履歴の記録。「戻る」を取り消したときに積み直す */
   current: null as HistoryEntry | null,
+  /** 画面を移るたびに増やす。問題を読んでいる間に別の画面へ移ったら、読み終えても移らない */
+  seq: 0,
 }
 const LEAVE_EXAM =
   '模擬試験を離れますか。答えは保存され、問題演習の画面の「模擬試験の続きから解く」で再開できます。制限時間は離れている間も進みます。'
@@ -76,6 +80,10 @@ function setExamActive(active: boolean) {
 function setCurrent(entry: HistoryEntry) {
   guard.current = entry
 }
+function bumpSeq() {
+  guard.seq++
+}
+const currentSeq = () => guard.seq
 const toEntry = (v: View): ViewEntry => ('questions' in v ? { name: v.name } : v)
 
 interface Store {
@@ -109,14 +117,17 @@ export function App() {
     [group],
   )
   const [stopped, setStopped] = useState(false)
+  // 問題の本文を読んでいる間は true
+  const [loading, setLoading] = useState(false)
   // 「自信なし」で格下げするために、直前の解答より前のカード状態を残す
   const prevCard = useRef<{ id: string; card: Card | undefined } | null>(null)
 
   /** 画面を移る。ブラウザの履歴にも積むので、ブラウザの「戻る」やスワイプでも前の画面に戻れる */
   const navigate = (next: View, nextGroup: string | null = group) => {
     if (!mayLeave()) return
+    bumpSeq()
     const idx = depth + 1
-    if ('questions' in next) SESSIONS.set(idx, next.questions)
+    if ('questions' in next) SESSIONS.set(idx, { questions: next.questions, seconds: next.seconds })
     const entry: HistoryEntry = { sreDrill: true, idx, view: toEntry(next), group: nextGroup }
     setCurrent(entry)
     try {
@@ -148,6 +159,7 @@ export function App() {
         if (guard.current) history.pushState(guard.current, '')
         return
       }
+      bumpSeq()
       setCurrent(st)
       // 問題演習から戻ったときに、復習待ちの数を今の時刻で数え直す
       setStore((s) => s && { ...s, now: Date.now() })
@@ -155,8 +167,8 @@ export function App() {
       setGroup(st.group)
       saveGroup(st.group)
       if (st.view.name === 'study' || st.view.name === 'exam') {
-        const qs = SESSIONS.get(st.idx)
-        setViewRaw(qs ? { name: st.view.name, questions: qs } : { name: 'home' })
+        const s = SESSIONS.get(st.idx)
+        setViewRaw(s ? { name: st.view.name, ...s } : { name: 'home' })
       } else {
         setViewRaw(st.view as View)
       }
@@ -190,6 +202,11 @@ export function App() {
       .then(setStore)
       .catch((e: unknown) => setError(message(e)))
   }, [])
+
+  // 問題演習の画面を開いたら、選んでいる試験の問題を先に読んでおく(すべての試験のときは、全部を読むと重いので読まない)
+  useEffect(() => {
+    if (view.name === 'home' && group !== null) loadExam(group).catch(() => {})
+  }, [view.name, group])
 
   const stats = useMemo(
     () => (store ? computeStats(QUESTIONS, store.attempts, store.cards, store.now) : []),
@@ -242,73 +259,109 @@ export function App() {
 
   const prepare = (qs: Question[]) => (loadShufflePref() ? qs.map((q) => shuffleChoices(q)) : qs)
 
+  /**
+   * 問題の本文を読んでから、問題演習か模擬試験の画面に移る。読んでいる間に別の画面へ移ったら、移らない。
+   * 本文が見つからない問題があれば、onMissing を呼んで移らない。
+   */
+  const openWith = (
+    ids: readonly string[],
+    build: (qs: Question[]) => View,
+    nextGroup: string | null = group,
+    onMissing?: () => void,
+  ) => {
+    if (ids.length === 0 || loading) return
+    const seq = currentSeq()
+    setLoading(true)
+    loadQuestions(ids)
+      .then((qs) => {
+        if (currentSeq() !== seq) return
+        if (qs.some((q) => q === undefined)) {
+          onMissing?.()
+          return
+        }
+        navigate(build(qs as Question[]), nextGroup)
+      })
+      .catch(fail)
+      .finally(() => setLoading(false))
+  }
+
   const start = ({ kind, domains, size }: StartOptions) => {
     const pool = QUESTIONS.filter((q) => domains.includes(`${q.exam} ${q.domain}`))
-    const questions =
+    const picked =
       kind === 'study'
         ? buildStudySession(pool, store.cards, Date.now(), size)
         : kind === 'weak'
           ? weakQuestions(pool, store.attempts).slice(0, size)
           : kind === 'input'
-            ? buildStudySession(pool.filter(canInput), store.cards, Date.now(), size).map(toInput)
+            ? buildStudySession(pool.filter((q) => q.input), store.cards, Date.now(), size)
             : shuffle(pool).slice(0, size)
-    if (questions.length === 0) return
-    setView({ name: kind === 'exam' ? 'exam' : 'study', questions: prepare(questions) })
+    openWith(
+      picked.map((q) => q.id),
+      (qs) =>
+        kind === 'exam'
+          ? { name: 'exam', questions: prepare(qs), seconds: qs.length * loadExamSeconds() }
+          : { name: 'study', questions: prepare(kind === 'input' ? qs.map(toInput) : qs) },
+    )
   }
 
   /** テキストの最後から、その章(分野)の問題を解く。解くべき問題がなければ、範囲から無作為に出す */
   const practiceDomain = (exam: string, domain: string) => {
     const pool = QUESTIONS.filter((q) => q.exam === exam && q.domain === domain)
     const due = buildStudySession(pool, store.cards, Date.now(), 10)
-    const questions = due.length > 0 ? due : shuffle(pool).slice(0, 10)
-    if (questions.length > 0) setView({ name: 'study', questions: prepare(questions) })
+    const picked = due.length > 0 ? due : shuffle(pool).slice(0, 10)
+    openWith(
+      picked.map((q) => q.id),
+      (qs) => ({ name: 'study', questions: prepare(qs) }),
+    )
   }
 
   /** 成績画面から、小項目の弱点だけを解く */
   const practiceSection = (domainKey: string, section: string) => {
     const pool = QUESTIONS.filter((q) => `${q.exam} ${q.domain}` === domainKey && q.section === section)
-    const questions = weakQuestions(pool, store.attempts)
-    if (questions.length > 0) setView({ name: 'study', questions: prepare(questions) })
+    openWith(
+      weakQuestions(pool, store.attempts).map((q) => q.id),
+      (qs) => ({ name: 'study', questions: prepare(qs) }),
+    )
   }
 
   /** 前回の途中の問題演習を、続きから再開する */
   const resume = () => {
     const r = loadResume()
     if (!r) return
-    const qs = r.items.map((it) => {
-      const o = BY_ID.get(it.id)
-      return o && (it.input ? toInput(o) : o)
-    })
-    if (qs.some((x) => x === undefined)) {
-      // 問題が見つからない(教材から消えた)ときは、再開できない
-      saveResume(null)
-      setStore({ ...store, now: Date.now() })
-      return
-    }
-    navigate({ name: 'study', questions: prepare(qs as Question[]), resumed: r.results }, r.group)
+    openWith(
+      r.items.map((it) => it.id),
+      (qs) => ({
+        name: 'study',
+        questions: prepare(qs.map((o, i) => (r.items[i].input ? toInput(o) : o))),
+        resumed: r.results,
+      }),
+      r.group,
+      () => {
+        // 問題が見つからない(教材から消えた)ときは、再開できない
+        saveResume(null)
+        setStore((s) => s && { ...s, now: Date.now() })
+      },
+    )
   }
 
   /** 途中で離れた模擬試験を、続きから再開する。時間が切れていれば、開いたときに採点する */
   const resumeExam = () => {
     const s = loadExamSave()
     if (!s) return
-    const qs = s.items.map((it) => {
-      const o = BY_ID.get(it.id)
-      return o && applyKeyMap(o, it.keyMap)
-    })
-    if (qs.some((x) => x === undefined)) {
-      // 問題が見つからない(教材から消えた)ときは、再開できない
-      saveExamSave(null)
-      setStore({ ...store, now: Date.now() })
-      return
-    }
-    navigate(
-      {
+    openWith(
+      s.items.map((it) => it.id),
+      (qs) => ({
         name: 'exam',
-        questions: qs as Question[],
+        questions: qs.map((o, i) => applyKeyMap(o, s.items[i].keyMap)),
         examResumed: { startedAt: s.startedAt, answers: new Map(Object.entries(s.answers)), idx: s.idx },
-      },
+        seconds: s.seconds,
+      }),
       s.group,
+      () => {
+        // 問題が見つからない(教材から消えた)ときは、再開できない
+        saveExamSave(null)
+        setStore((st) => st && { ...st, now: Date.now() })
+      },
     )
   }
 
@@ -412,6 +465,11 @@ export function App() {
         </div>
       )}
       <main>
+      {loading && (
+        <p className="meta loading-note" role="status">
+          問題を読み込んでいます
+        </p>
+      )}
       {view.name === 'toc' && (
         <Toc
           groups={allGroups}
@@ -449,7 +507,7 @@ export function App() {
           key={group ?? '*'}
           scopeKey={group ?? '*'}
           stats={stats}
-          inputCount={(domains) => QUESTIONS.filter((q) => domains.includes(`${q.exam} ${q.domain}`) && canInput(q)).length}
+          inputCount={(domains) => QUESTIONS.filter((q) => domains.includes(`${q.exam} ${q.domain}`) && q.input).length}
           onStart={start}
           onResume={resume}
           examSave={(() => {
@@ -466,7 +524,7 @@ export function App() {
           onPickExam={(exam) => navigate({ name: 'home' }, exam)}
           onOpenCode={(code) => {
             const q = ALL_QUESTIONS.find((x) => x.code.toLowerCase() === code.trim().toLowerCase())
-            if (q) setView({ name: 'study', questions: prepare([q]) })
+            if (q) openWith([q.id], (qs) => ({ name: 'study', questions: prepare(qs) }))
             return q !== undefined
           }}
         />
@@ -491,7 +549,7 @@ export function App() {
           resumed={session.resumed}
           onProgress={(results) =>
             saveResume({
-              items: session.questions.map((q) => ({ id: q.id, input: q.kind === 'input' && BY_ID.get(q.id)?.kind !== 'input' })),
+              items: session.questions.map((q) => ({ id: q.id, input: q.asInput === true })),
               results,
               group,
               ts: Date.now(),
@@ -504,14 +562,14 @@ export function App() {
         <Exam
           key={depth}
           questions={session.questions}
-          seconds={session.questions.length * EXAM_SECONDS_PER_QUESTION}
+          seconds={session.seconds ?? session.questions.length * loadExamSeconds()}
           resumed={session.examResumed}
           onSave={(startedAt, answers, idx) =>
             saveExamSave({
               items: session.questions.map((q) => ({ id: q.id, keyMap: q.keyMap })),
               answers: Object.fromEntries(answers),
               startedAt,
-              seconds: session.questions.length * EXAM_SECONDS_PER_QUESTION,
+              seconds: session.seconds ?? session.questions.length * loadExamSeconds(),
               idx,
               group,
             })

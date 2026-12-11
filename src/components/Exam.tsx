@@ -208,6 +208,11 @@ export function Exam({ questions, seconds, onFinish, onExit, onRetry, onActive, 
           提出する(未解答 {unanswered})
         </button>
       </div>
+      <p className="key-hint meta">
+        {q.kind === 'input'
+          ? 'キーボード: ← → で前後の問題に移る(答えの入力欄では、文字の先頭で ←、末尾で →)'
+          : `キーボード: 1〜${q.choices.length} か A〜${q.choices[q.choices.length - 1]?.key} で選び、← → で前後の問題に移る`}
+      </p>
       <div className="grid">
         {questions.map((x, i) => (
           <button

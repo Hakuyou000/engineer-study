@@ -1,9 +1,12 @@
 // content/**/*.md を解析し、src/data/questions.json を生成する。glossary/*.md から src/data/glossary.json も作る。
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+// アプリが読むのは、最初に読む索引(src/data/meta.json)と、試験ごとの問題(src/data/q/<試験>.json)。
+// questions.json は、検査と集計のスクリプトとテストが読む。
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { countByRule, lintQuestions } from '../src/lib/contentLint'
 import { compareExam } from '../src/lib/order'
+import { toMetaFile } from '../src/lib/questionMeta'
 import { parseQuestions } from '../src/lib/parser'
 import { parseGlossary, validateGlossary, type Term } from '../src/lib/glossary'
 import type { Question } from '../src/lib/types'
@@ -44,6 +47,15 @@ if (errors.length) throw new Error(`内容の検査で ${errors.length} 件の�
 mkdirSync(join(root, 'src', 'data'), { recursive: true })
 writeFileSync(outFile, JSON.stringify(all, null, 1) + '\n')
 console.log(`合計 ${all.length} 問 → ${relative(root, outFile)}`)
+
+// アプリ用。最初に読むのは索引だけにして、問題の本文は試験ごとに、解くときに読む
+writeFileSync(join(root, 'src', 'data', 'meta.json'), JSON.stringify(toMetaFile(all)) + '\n')
+const qDir = join(root, 'src', 'data', 'q')
+rmSync(qDir, { recursive: true, force: true })
+mkdirSync(qDir, { recursive: true })
+for (const exam of new Set(all.map((q) => q.exam))) {
+  writeFileSync(join(qDir, `${exam}.json`), JSON.stringify(all.filter((q) => q.exam === exam)) + '\n')
+}
 
 // 用語集。索引の並びはファイルの番号の順(用語集_10 を 用語集_2 の後ろにする)
 const glossaryDir = join(root, 'glossary')

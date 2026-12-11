@@ -12,9 +12,11 @@ interface Props {
   revealed: boolean
   /** 入力問題で Enter を押したとき */
   onEnter?: () => void
+  /** 自分の答えが残っていない(前回の続きから解いた問題の振り返り)。正誤と自分の答えを出さず、正解と解説だけを出す */
+  mineUnknown?: boolean
 }
 
-export function QuestionView({ q, chosen, onChange, revealed, onEnter }: Props) {
+export function QuestionView({ q, chosen, onChange, revealed, onEnter, mineUnknown = false }: Props) {
   const input = q.kind === 'input'
   const multi = !input && q.answer.length > 1
   const toggle = (key: string) => {
@@ -37,10 +39,11 @@ export function QuestionView({ q, chosen, onChange, revealed, onEnter }: Props) 
       {input && (
         <input
           type="text"
-          className={['answer-input', revealed && (isCorrect(q, chosen) ? 'right' : 'wrong')].filter(Boolean).join(' ')}
+          className={['answer-input', revealed && !mineUnknown && (isCorrect(q, chosen) ? 'right' : 'wrong')].filter(Boolean).join(' ')}
           aria-label="答え"
           placeholder="答えを入力"
           autoFocus={!revealed}
+          hidden={mineUnknown}
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
@@ -72,27 +75,27 @@ export function QuestionView({ q, chosen, onChange, revealed, onEnter }: Props) 
         })}
       </ul>
       {revealed && (
-        <div className={`verdict ${isCorrect(q, chosen) ? 'ok' : 'ng'}`}>
+        <div className={`verdict ${mineUnknown ? '' : isCorrect(q, chosen) ? 'ok' : 'ng'}`}>
           <p className="verdict-head">
-            <span className="verdict-word">{isCorrect(q, chosen) ? '正解' : '不正解'}</span>
+            {!mineUnknown && <span className="verdict-word">{isCorrect(q, chosen) ? '正解' : '不正解'}</span>}
             {input && <span>正解は {q.answer.map((a, i) => <code key={i}>{a}</code>)}</span>}
           </p>
           {!input && (
             // 画面が解説まで送られて選択肢が見えなくても、自分の答えと正解が分かるように、本文も出す
             <dl className="verdict-answers">
-              {!isCorrect(q, chosen) && (
+              {!mineUnknown && !isCorrect(q, chosen) && (
                 <div>
                   <dt>あなたの答え</dt>
                   <dd>{chosen.length > 0 ? choiceLines(q, chosen) : '(未解答)'}</dd>
                 </div>
               )}
               <div>
-                <dt>{isCorrect(q, chosen) ? '答え' : '正解'}</dt>
+                <dt>{!mineUnknown && isCorrect(q, chosen) ? '答え' : '正解'}</dt>
                 <dd>{choiceLines(q, q.answer)}</dd>
               </div>
             </dl>
           )}
-          {input && !isCorrect(q, chosen) && <p className="meta">あなたの入力: {chosen[0] ? <code>{chosen[0]}</code> : '(未入力)'}</p>}
+          {input && !mineUnknown && !isCorrect(q, chosen) && <p className="meta">あなたの入力: {chosen[0] ? <code>{chosen[0]}</code> : '(未入力)'}</p>}
           <div className="explain">
             <Md text={q.explanation} link={{ exam: q.exam }} />
           </div>

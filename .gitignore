@@ -3,5 +3,7 @@ dist/
 # content/ から生成する(npm run gen)
 src/data/questions.json
 src/data/glossary.json
+src/data/meta.json
+src/data/q/
 # tsc が作る(生成物)
 *.tsbuildinfo

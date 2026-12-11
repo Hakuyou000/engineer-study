@@ -24,6 +24,8 @@ export function Study({ questions, onAnswer, onHard, onExit, onRetry, resumed = 
   const [revealed, setRevealed] = useState(false)
   const [score, setScore] = useState(() => resumed.filter((r) => r === 'ok').length)
   const [results, setResults] = useState<('ok' | 'ng')[]>(resumed)
+  // 解いた問題の答え(問題の位置 → 選んだ記号か入力)。終わりの画面で、間違えた問題の解説を開くときに使う
+  const [answers, setAnswers] = useState<Map<number, string[]>>(() => new Map())
   const startedAt = useRef(0)
 
   // 次の問題は、問題文の先頭から読めるようにする
@@ -46,6 +48,7 @@ export function Study({ questions, onAnswer, onHard, onExit, onRetry, resumed = 
     if (ok) setScore((s) => s + 1)
     const nextResults: ('ok' | 'ng')[] = [...results, ok ? 'ok' : 'ng']
     setResults(nextResults)
+    setAnswers((m) => new Map(m).set(idx, chosen))
     onAnswer(q, chosen, ms)
     onProgress?.(nextResults)
     setRevealed(true)
@@ -69,7 +72,8 @@ export function Study({ questions, onAnswer, onHard, onExit, onRetry, resumed = 
   useChoiceKeys({ q: q ?? questions[0], chosen, onChange: select, onEnter: finished ? undefined : enter, selectable: !finished && !revealed })
 
   if (!q) {
-    const wrong = questions.filter((_, i) => results[i] === 'ng')
+    const wrongIdx = questions.flatMap((_, i) => (results[i] === 'ng' ? [i] : []))
+    const wrong = wrongIdx.map((i) => questions[i])
     return (
       <section className="page">
         <div className="page-head">
@@ -82,12 +86,25 @@ export function Study({ questions, onAnswer, onHard, onExit, onRetry, resumed = 
         {wrong.length > 0 && (
           <>
             <h3 className="section-title">間違えた問題</h3>
+            <p className="meta">押すと、問題と解説が開きます。</p>
             <ul className="plain wrong-list">
-              {wrong.map((w) => (
-                <li key={w.id}>
-                  <span className="qcode">{w.code}</span> {w.section}
-                </li>
-              ))}
+              {wrongIdx.map((i) => {
+                const w = questions[i]
+                const mine = answers.get(i)
+                return (
+                  <li key={w.id}>
+                    <details className="wrong-item">
+                      <summary>
+                        <span className="qcode">{w.code}</span> {w.section}
+                      </summary>
+                      <div className="review question-page">
+                        {/* 前回の続きから解いたときは、続ける前に解いた問題の答えが残っていない */}
+                        <QuestionView q={w} chosen={mine ?? []} onChange={() => {}} revealed mineUnknown={mine === undefined} />
+                      </div>
+                    </details>
+                  </li>
+                )
+              })}
             </ul>
           </>
         )}
