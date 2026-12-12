@@ -4,7 +4,7 @@
 
 ### コンテナ
 別名: コンテナ型
-試験: Docker、K8s
+試験: Docker、K8s、SC
 要約: アプリと必要なものをまとめ、ほかと分けた環境で動かす仕組みです。
 アプリと、その動作に必要なライブラリや設定をまとめ、ほかから分離して動かす仕組みです。ホストのカーネルを共有するので、仮想マシンより軽く、すぐに起動します。
 例: `docker run -d -p 8080:80 nginx:1.27`
@@ -238,7 +238,7 @@ Linux のカーネルがない OS でコンテナを動かすため、内部で�
 
 ### イメージ
 別名: コンテナイメージ
-試験: Docker、K8s
+試験: Docker、K8s、SC
 要約: コンテナの元になる、読み取り専用のひな形です。
 コンテナを作るための、読み取り専用のひな形です。複数のレイヤーが重なってできています。1 つのイメージから、いくつでもコンテナを作れます。
 例: `nginx:1.27`、`docker images`、`docker pull`
@@ -308,7 +308,7 @@ Linux のカーネルがない OS でコンテナを動かすため、内部で�
 
 ### ポートの公開
 別名: -p、EXPOSE、docker port
-試験: Docker
+試験: Docker、SC
 要約: コンテナのポートを、ホストのポートにつないで外から届くようにすることです。
 `docker run -p 8080:80` のように、ホストのポートをコンテナのポートにつなぐことです。Dockerfile の `EXPOSE` は説明の印だけで、公開はしません。
 例: `-p 8080:80`(ホスト:コンテナ)、`-p 127.0.0.1:8080:80`
@@ -326,7 +326,7 @@ Linux のカーネルがない OS でコンテナを動かすため、内部で�
 
 ### ボリューム
 別名: 名前付きボリューム、docker volume、docker volume create、docker volume ls、docker volume inspect、docker volume rm
-試験: Docker、K8s
+試験: Docker、K8s、SC
 要約: コンテナが消えても残る、データの保存場所です。
 コンテナを消しても残る、データの置き場所です。Docker では名前付きボリュームやバインドマウント、Kubernetes では emptyDir や PVC などを使います。
 例: `docker volume create pgdata`、`-v pgdata:/var/lib/postgresql/data`
@@ -638,7 +638,7 @@ IP アドレス、マウント、環境変数、終了コード、OOM の有無�
 
 ### Dockerfile の命令
 別名: FROM、RUN、COPY、ADD、WORKDIR、LABEL
-試験: Docker
+試験: Docker、SC
 要約: イメージの作り方を書く、Dockerfile の主な命令です。
 `FROM` はもとになるイメージ、`RUN` はビルド中に実行するコマンド、`COPY` と `ADD` はファイルの取り込みです。`WORKDIR` は作業するディレクトリ、`LABEL` はイメージに付ける情報を決めます。
 例: `FROM node:22`、`RUN npm ci`、`COPY . /app`
@@ -922,7 +922,7 @@ compose.yaml の中の `${VAR}` に、値を入れます。`${VAR:-既定値}` �
 
 ### レジストリ
 別名: コンテナレジストリ
-試験: Docker、K8s
+試験: Docker、K8s、SC
 要約: コンテナのイメージを保存して配る場所です。
 イメージを保存して配るサーバーです。Docker Hub、Amazon ECR、GitHub Container Registry などがあります。同じ名前のイメージの集まりをリポジトリと呼びます。
 例: Docker Hub、Amazon ECR、GitHub Container Registry
@@ -931,7 +931,7 @@ compose.yaml の中の `${VAR}` に、値を入れます。`${VAR:-既定値}` �
 
 ### タグ
 別名: イメージタグ
-試験: Docker、K8s
+試験: Docker、K8s、SC
 要約: イメージの版を表す名前です。
 イメージの名前の `:` の後ろの部分です(`nginx:1.27` の `1.27`)。付け替えられるので、同じタグでも中身が変わることがあります。`latest` は最新の保証がない、省略したときの名前です。
 例: `nginx:1.27`、`app:2026-11-19`、`app:latest`
@@ -958,7 +958,7 @@ compose.yaml の中の `${VAR}` に、値を入れます。`${VAR:-既定値}` �
 
 ### SBOM
 別名: ソフトウェア部品表
-試験: Docker
+試験: Docker、SC
 要約: ソフトウェアに含まれる部品の一覧です。
 ソフトウェアに含まれる部品(ライブラリとバージョン)の一覧です。新しい脆弱性が見つかったときに、影響を受けるものをすぐに探せます。
 例: `docker buildx build --sbom=true`、`syft app:1.0`
@@ -1088,7 +1088,7 @@ Google Cloud の権限の仕組み(IAM)と連携して使います。Azure で�
 
 ### provenance
 別名: 来歴
-試験: Docker
+試験: Docker、SC
 要約: イメージを、どこで、どうビルドしたかを記録した情報です。
 イメージに付ける証明(attestation)の 1 つです。SBOM と合わせて、供給元の確かさを確かめるのに使います。
 例: `docker buildx build --provenance=true --sbom=true`
@@ -1135,7 +1135,7 @@ BuildKit の機能です。`RUN --mount=type=secret` で、ビルド中だけフ
 ### Kubernetes
 別名: K8s
 読み: クバネティス、クーバネティス、クーベルネティス、クーベネティス、クバネテス
-試験: K8s
+試験: K8s、SC
 要約: 多くのコンテナを、宣言した状態に保ちながら動かす仕組みです(オーケストレーション)。
 多数のコンテナを、複数のサーバー(ノード)の上で自動で配置し、増やし、直す、コンテナのオーケストレーションの仕組みです。あるべき状態を宣言すると、今の状態をそれに近づけ続けます。
 例: `kubectl apply -f deploy.yaml`
@@ -1144,7 +1144,7 @@ BuildKit の機能です。`RUN --mount=type=secret` で、ビルド中だけフ
 
 ### クラスタ
 別名: Kubernetes クラスタ
-試験: K8s
+試験: K8s、SC
 要約: コントロールプレーンとワーカーノードを合わせた、Kubernetes の全体です。
 Kubernetes の、コントロールプレーンと、アプリを動かすワーカーノードの集まりです。
 例: `kubectl cluster-info`、`kubectl get nodes`
@@ -1170,7 +1170,7 @@ Pod を実際に動かすサーバーです。kubelet、kube-proxy、コンテ�
 
 ### kube-apiserver
 別名: API サーバー
-試験: K8s
+試験: K8s、SC
 要約: Kubernetes のすべての操作を受け付ける窓口です。
 Kubernetes のすべての操作の入口です。認証と認可をしてから、etcd に読み書きします。kubectl も、ほかの部品も、すべてここを通します。
 例: 6443 番、`kubectl` の接続先
@@ -1241,7 +1241,7 @@ API サーバーが、認証と認可の後、etcd に保存する前に、リ�
 
 ### CRI
 別名: CNI、CSI
-試験: K8s
+試験: K8s、SC
 要約: kubelet とコンテナランタイムをつなぐ標準のインターフェースです。
 Kubernetes と外の部品をつなぐ標準のインターフェースです。CRI はコンテナランタイム、CNI はネットワーク(Pod の IP と通信)、CSI はストレージをつなぎます。
 例: CRI: containerd / CNI: Calico / CSI: EBS CSI ドライバー
@@ -1485,7 +1485,7 @@ kubectl の出力から、決まった項目だけを取り出す書き方です
 
 ### ラベル
 別名: selector、セレクター
-試験: K8s
+試験: K8s、SC
 要約: リソースに付ける、キーと値の印です。
 リソースに付ける「キー=値」の印です(`app=web`)。Service や Deployment は、selector でラベルの合う Pod を選びます。ラベルが合わないと、Service のエンドポイントが空になります。
 例: `app: web`、`kubectl get pods -l app=web`
@@ -1494,7 +1494,7 @@ kubectl の出力から、決まった項目だけを取り出す書き方です
 
 ### Pod
 読み: ポッド
-試験: K8s
+試験: K8s、SC
 要約: Kubernetes で動かす最小の単位で、1 つ以上のコンテナの組です。
 Kubernetes でコンテナを動かす最小の単位です。1 つ以上のコンテナが、IP アドレスとボリュームを共有します。作り直されると IP アドレスが変わります。
 例: `kubectl run tmp --rm -it --image=busybox:1.37 -- sh`
@@ -1557,7 +1557,7 @@ Kubernetes でコンテナを動かす最小の単位です。1 つ以上のコ�
 関連: Deployment、ロールバック
 
 ### ロールバック
-試験: K8s、Terraform
+試験: K8s、Terraform、SC
 要約: 前の版に戻すことです。
 問題のあった変更を、前の正常な版に戻すことです。Deployment は `kubectl rollout undo`、Helm は `helm rollback` で戻します。
 例: `kubectl rollout history deployment/web`、`kubectl rollout undo deployment/web --to-revision=2`
@@ -1628,7 +1628,7 @@ Pod が Kubernetes の API を使うときの ID です。RBAC で権限を与�
 関連: ConfigMap、Secret
 
 ### Base64
-試験: K8s
+試験: K8s、SC
 要約: データを、文字だけで表す符号化の方法です。
 Secret の値は、Base64 で保存されます。暗号化ではなく、誰でも元に戻せます。
 例: `echo -n password | base64`
@@ -1691,7 +1691,7 @@ API サーバーに、`EncryptionConfiguration` のファイルを渡します�
 
 ### requests
 別名: リソース要求
-試験: K8s
+試験: K8s、SC
 要約: スケジューリングのときに、ノードに確保を求める CPU とメモリの量です。
 コンテナが必要とする CPU とメモリの量の申告です。スケジューラーは、ノードの requests の合計で空きを判断します。HPA の使用率の計算の基準にもなります。
 例: `resources.requests.cpu: 250m`、`memory: 256Mi`
@@ -1876,7 +1876,7 @@ Pending は、Pod がまだノードに置かれていない(または準備中�
 
 ### イベント
 別名: Event、kubectl get events
-試験: K8s
+試験: K8s、SC
 要約: Kubernetes の中で起きた出来事の記録です。
 Kubernetes のリソースに起きた出来事の記録です(スケジュール、イメージの取得、probe の失敗など)。既定では 1 時間ほどしか残りません。
 例: `kubectl get events -n prod --sort-by=.metadata.creationTimestamp`
@@ -1992,7 +1992,7 @@ CPU、メモリ、ネットワーク、ディスクの値を集めます。metri
 ### Service
 別名: kubectl expose
 読み: サービス
-試験: K8s
+試験: K8s、SC
 要約: Pod の集まりに、変わらない IP アドレスと DNS の名前を付けるリソースです。
 ラベルで選んだ Pod の集まりに、変わらない仮想の IP アドレスと DNS の名前を与え、通信を振り分けるリソースです。種類に ClusterIP(既定、クラスタの中だけ)、NodePort、LoadBalancer があります。
 例: `port: 80`、`targetPort: 8080`、`selector: {app: web}`
@@ -2028,7 +2028,7 @@ Service の振り分け先になる、Ready の Pod の IP アドレスとポー
 ### Ingress
 別名: Ingress コントローラー
 読み: イングレス
-試験: K8s
+試験: K8s、SC
 要約: HTTP の通信を、ホスト名やパスで Service に振り分けるリソースです。
 クラスタの外からの HTTP と HTTPS の通信を、ホスト名やパスで Service に振り分けるリソースです。実際に通信を受けて動かすのは Ingress コントローラーで、これがないと何も起きません。
 例: `pathType: Prefix`、`ingressClassName: nginx`、TLS の Secret
@@ -2064,9 +2064,9 @@ Ingress の後継の、外からの通信を管理する API です。GatewayCla
 関連: CoreDNS、DNS
 
 ### NetworkPolicy
-別名: podSelector、namespaceSelector
+別名: podSelector、namespaceSelector、ネットワークポリシー
 読み: ネットワークポリシー
-試験: K8s
+試験: K8s、SC
 要約: Pod の間の通信を、ラベルやアドレスで制限するリソースです。
 Pod の間の通信を、ラベルや Namespace で許可するルールです。ある Pod を選ぶポリシーができると、その Pod には許可した通信しか届かなくなります。守らせるのは CNI プラグインです。
 例: `podSelector: {}` と `policyTypes: [Ingress]` で全部の受信を拒否
@@ -2107,7 +2107,7 @@ ClusterIP を持たず、CNAME を返します。クラスタ内から、外の�
 
 ### default deny
 別名: デフォルト拒否
-試験: K8s
+試験: K8s、SC
 要約: NetworkPolicy で、すべての通信を拒否する基本の設定です。
 空の `podSelector` で全 Pod を選び、許可の規則を書かないことで、通信を止めます。その上に、必要な許可だけを足します。
 例: `podSelector: {}` と `policyTypes: [Ingress]`
@@ -2310,7 +2310,7 @@ StorageClass に `true` を書きます。PVC の `requests.storage` を大き�
 
 ### RBAC
 別名: ロールベースのアクセス制御、Role、ClusterRole、RoleBinding、ClusterRoleBinding
-試験: K8s
+試験: K8s、SC
 要約: 誰が何をしてよいかを、Role と RoleBinding で決める仕組みです。
 Kubernetes の認可の仕組みです。Role(Namespace の中の権限)や ClusterRole(クラスタ全体の権限)を作り、RoleBinding や ClusterRoleBinding でユーザーや ServiceAccount に結び付けます。許可だけを書きます。
 例: `kubectl create role pod-reader --verb=get,list --resource=pods`、`kubectl auth can-i`

@@ -136,6 +136,7 @@ export const OPTIONAL_CERTS: RoadmapCert[] = [
   { cert: 'linuc3', note: 'LinuCレベル2 の後に。仮想化と高可用性(3PS)か、セキュリティ(3SS)を深く学ぶとき' },
   { cert: 'itpassport', note: 'IT とビジネスの基礎を、技術の前に広く学ぶとき' },
   { cert: 'ipa', note: 'コンピューターサイエンスの基礎をまとめて学ぶとき' },
+  { cert: 'sc', note: 'セキュリティを深く学ぶとき。基本情報の後に。マネジメントと技術の両方が出ます' },
   { cert: 'gcp-devops', note: 'SRE の考え方が出題範囲。Google Cloud を使う職場向け' },
   { cert: 'ckad-cks', note: 'CKA の後に。CKS は CKA を持っていることが受験の条件' },
 ]

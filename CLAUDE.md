@@ -4,7 +4,7 @@
 
 ## 1. このアプリ
 
-- ITエンジニアのための勉強アプリ。資格(ITパスポート、基本情報技術者、LinuC レベル1〜3、CCNA、AWS SAA、AWS DevOps Engineer – Professional、Terraform Associate、CKA)と実務の基礎(Docker、Kubernetes、SRE など)を、ブラウザだけで学ぶ。
+- ITエンジニアのための勉強アプリ。資格(ITパスポート、基本情報技術者、情報処理安全確保支援士、LinuC レベル1〜3、CCNA、AWS SAA、AWS DevOps Engineer – Professional、Terraform Associate、CKA)と実務の基礎(Docker、Kubernetes、SRE など)を、ブラウザだけで学ぶ。
 - 使う人: 学習している本人。エンジニアになって 1 年以内の人に分かる内容にする。
 - 構成: Vite + React 19 + TypeScript。テストは vitest、lint は eslint。
 - 教材は Markdown が正。`npm run gen`(`scripts/build-questions.ts`)が `content/`、`texts/`、`glossary/` から `src/data/*.json` を作る。JSON は Git に入れない。
@@ -69,7 +69,7 @@
 | Obsidian の Vault(クロの倉庫) | `<Vault>\SRE\<科目>\` | テキストは `<科目>\`、図の画像は `<科目>\images\`、問題は `<科目>\問題\`、用語集は `用語集\` |
 | claude.ai の Project「SREエンジニアになるための知識定着」 | `<科目>/…`、`<科目>/問題/…`、`用語集/…` | 同上。図の画像(SVG)は `<科目>/images/…` に文書として置く |
 
-科目のフォルダの名前: `itpassport` → `ITパスポート`、`fe` → `基本情報`、`linuc101` → `LinuC101`、`linuc102` → `LinuC102`、`ccna` → `CCNA`、`aws-saa` → `AWS-SAA`、`aws-dop` → `AWS-DOP`、`terraform` → `Terraform`、`docker` → `Docker`、`k8s` → `Kubernetes`、`glossary` → `用語集`。調査の報告は `調査`。
+科目のフォルダの名前: `itpassport` → `ITパスポート`、`fe` → `基本情報`、`sc` → `情報処理安全確保支援士`、`linuc101` → `LinuC101`、`linuc102` → `LinuC102`、`ccna` → `CCNA`、`aws-saa` → `AWS-SAA`、`aws-dop` → `AWS-DOP`、`terraform` → `Terraform`、`docker` → `Docker`、`k8s` → `Kubernetes`、`glossary` → `用語集`。調査の報告は `調査`。
 
 - `<Vault>` はユーザーの PC にある Vault のフォルダ。リポジトリは公開なので、実際のパス(ユーザー名を含む)はここに書かない。プロジェクトのメモリにある。分からなければユーザーに訊く。
 - Vault への書き込みは、ユーザーの PC につながっているときだけできる。つながっていなければ、その旨を報告する。

@@ -141,9 +141,9 @@ describe('同梱のテキスト', () => {
     expect(ccna).toEqual(['0', '1.0', '2.0', '3.0', '4.0', '5.0'])
   })
 
-  it('ITパスポート → 基本情報 → LinuC → CCNA → AWS SAA → AWS DOP → Terraform → Docker → K8s の順に並ぶ', () => {
+  it('ITパスポート → 基本情報 → 情報処理安全確保支援士 → LinuC → CCNA → AWS SAA → AWS DOP → Terraform → Docker → K8s の順に並ぶ', () => {
     const exams = [...new Set(TEXTS.map((t) => t.exam))]
-    expect(exams).toEqual(['ITPassport', 'FE', 'LinuC101', 'LinuC102', 'LinuC201', 'LinuC202', 'LinuC3PS', 'LinuC3SS', 'CCNA', 'SAA', 'DOP', 'Terraform', 'Docker', 'K8s'])
+    expect(exams).toEqual(['ITPassport', 'FE', 'SC', 'LinuC101', 'LinuC102', 'LinuC201', 'LinuC202', 'LinuC3PS', 'LinuC3SS', 'CCNA', 'SAA', 'DOP', 'Terraform', 'Docker', 'K8s'])
   })
 
   it('図は README の「テキストの追加」の書き方に従う', async () => {

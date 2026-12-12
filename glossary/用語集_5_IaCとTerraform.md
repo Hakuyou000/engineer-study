@@ -58,7 +58,7 @@
 
 ### Terraform
 読み: テラフォーム
-試験: Terraform
+試験: Terraform、SC
 要約: HashiCorp の IaC の道具で、HCL で書いた設定からインフラを作ります。
 HashiCorp の IaC の道具です。HCL で書いた設定から、プロバイダーを通して、クラウドなどのリソースを作り、変え、消します。
 例: `terraform init`、`plan`、`apply`、`destroy`
@@ -75,7 +75,7 @@ Terraform の設定を書く言語です。`resource "種類" "名前" { 引数 
 関連: Terraform
 
 ### プロバイダー
-試験: Terraform
+試験: Terraform、SC
 要約: Terraform から AWS などの API を操作するためのプラグインです。
 Terraform が、AWS や GitHub などの各サービスの API を操作するためのプラグインです。`required_providers` で宣言し、`terraform init` でダウンロードします。
 例: `hashicorp/aws`、`required_providers { aws = { source = "hashicorp/aws", version = "~> 6.0" } }`
@@ -84,7 +84,7 @@ Terraform が、AWS や GitHub などの各サービスの API を操作する�
 
 ### リソース
 別名: resource ブロック
-試験: Terraform
+試験: Terraform、SC
 要約: Terraform が作り、管理するインフラの部品です。
 Terraform が作って管理するもの(EC2、VPC、バケットなど)と、それを書くブロックです。`種類.名前`(例: `aws_instance.web`)で参照します。
 例: `resource "aws_s3_bucket" "logs" { … }`、アドレスは `aws_s3_bucket.logs`
@@ -101,7 +101,7 @@ Terraform の外にある情報(既存の VPC、最新の AMI など)を読み�
 関連: リソース
 
 ### モジュール
-試験: Terraform
+試験: Terraform、SC
 要約: 設定をまとめて、何度も使えるようにしたものです。
 複数のリソースをまとめて、再利用できるようにした Terraform の設定のディレクトリです。`terraform` を実行するディレクトリがルートモジュールで、そこから呼ぶものを子モジュールと呼びます。
 例: `module "vpc" { source = "terraform-aws-modules/vpc/aws" version = "~> 6.0" }`
@@ -119,7 +119,7 @@ Terraform の外にある情報(既存の VPC、最新の AMI など)を読み�
 
 ### 変数
 別名: 入力変数、variable、TF_VAR_、nullable
-試験: Terraform
+試験: Terraform、SC
 要約: 設定に外から値を渡すための入力です。
 設定の外から値を渡すための仕組みです。`var.名前` で参照します。値は `-var`、`*.tfvars`、環境変数 `TF_VAR_名前`、既定値の順に優先されます。
 例: `variable "env" { type = string }`、`-var="env=prod"`、`terraform.tfvars`、`TF_VAR_env`
@@ -128,7 +128,7 @@ Terraform の外にある情報(既存の VPC、最新の AMI など)を読み�
 
 ### 出力
 別名: output、terraform output
-試験: Terraform
+試験: Terraform、SC
 要約: 作ったリソースの値を、外に見せるためのものです。
 作ったリソースの値(IP アドレス、ID など)を外に見せる仕組みです。子モジュールの値を親で使うときや、`terraform output` で表示するときに使います。
 例: `output "vpc_id" { value = aws_vpc.main.id }`、`terraform output`
@@ -146,7 +146,7 @@ Terraform の外にある情報(既存の VPC、最新の AMI など)を読み�
 
 ### count
 別名: for_each
-試験: Terraform
+試験: Terraform、SC
 要約: 同じリソースを、数を指定して複数作るメタ引数です。
 1 つのブロックから、複数のリソースを作る仕組みです。count は番号で、for_each はキーで区別します。途中の要素を消しても番号がずれないので、for_each が安全です。
 例: `count = 3`、`aws_instance.web[0]`
@@ -308,7 +308,7 @@ Official は HashiCorp が提供・保守するもの、Partner は HashiCorp �
 
 ### state
 別名: ステート、tfstate
-試験: Terraform
+試験: Terraform、SC
 要約: 設定のリソースと、実際のリソースの対応を記録したファイルです。
 Terraform が、設定のリソースと実際のリソースの対応を記録したファイルです(`terraform.tfstate`)。パスワードなどが平文で入ることがあるので、Git に入れず、暗号化と権限の管理ができる場所に置きます。
 例: `terraform.tfstate`、`terraform state list`、`terraform state show`
