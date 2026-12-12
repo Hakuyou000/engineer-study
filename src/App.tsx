@@ -13,6 +13,7 @@ import { Study } from './components/Study'
 import { TextView } from './components/TextView'
 import { Toc, type Section } from './components/Toc'
 import * as db from './lib/db'
+import { requestPersistOnce } from './lib/persist'
 import { buildStudySession, isCorrect, review, shuffle } from './lib/srs'
 import { applyKeyMap, loadShufflePref, originalKeys, shuffleChoices } from './lib/shuffle'
 import { examList, loadGroup, saveGroup } from './lib/groups'
@@ -254,6 +255,8 @@ export function App() {
       attempts.push(attempt)
       db.saveAttempt(attempt, card).catch(fail)
     }
+    // 履歴ができたら、ブラウザに保存領域を消さないよう頼む(押した直後なので、許可の表示が出せる)
+    requestPersistOnce()
     setStore({ ...store, attempts, cards, now })
   }
 
@@ -618,13 +621,19 @@ export function App() {
           onPractice={practiceSection}
           onExport={() => void exportData().catch(fail)}
           onImport={(file) =>
-            void file
+            file
               .text()
               .then((t) => db.importAll(JSON.parse(t) as db.Backup))
-              // 戻した設定のうち、表示の明るさはすぐに反映する(ほかの設定は、その画面を開いたときに読む)
-              .then(() => applyTheme(loadTheme()))
-              .then(reload)
-              .catch(fail)
+              .then(async (r) => {
+                // 戻した設定のうち、表示の明るさはすぐに反映する(ほかの設定は、その画面を開いたときに読む)
+                applyTheme(loadTheme())
+                await reload()
+                return r
+              })
+              .catch((e: unknown) => {
+                fail(e)
+                return null
+              })
           }
           onReset={() => void db.clearAll().then(reload).catch(fail)}
         />

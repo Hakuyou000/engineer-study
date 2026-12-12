@@ -1,5 +1,6 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import { exportSettings, importSettings } from './settings'
+import { mergeHistory } from './merge'
 import type { Attempt, Card, DrillAttempt } from './types'
 
 interface Schema extends DBSchema {
@@ -62,24 +63,36 @@ export async function exportAll(): Promise<Backup> {
   return { version: 1, exportedAt: new Date().toISOString(), ...(await loadAll()), settings: exportSettings() }
 }
 
-/** 既存の履歴をすべて置き換え、設定を戻す。以前のバックアップの指摘(flags)は無視する。 */
-export async function importAll(b: Backup) {
+export interface ImportResult {
+  attempts: number
+  cards: number
+  drills: number
+  settings: number
+}
+
+/**
+ * バックアップを今の履歴に合わせ込む。今の履歴は消さない(合わせ方は merge.ts)。
+ * 設定は、この端末にまだないものだけ戻す。以前のバックアップの指摘(flags)は無視する。
+ */
+export async function importAll(b: Backup): Promise<ImportResult> {
   if (b.version !== 1 || !Array.isArray(b.attempts) || !Array.isArray(b.cards) || !Array.isArray(b.drills)) {
     throw new Error('このファイルは、このアプリのバックアップの形式ではありません')
   }
   const d = await db()
   const tx = d.transaction(['attempts', 'cards', 'drills'], 'readwrite')
-  await Promise.all([
-    tx.objectStore('attempts').clear(),
-    tx.objectStore('cards').clear(),
-    tx.objectStore('drills').clear(),
+  const [attempts, cards, drills] = await Promise.all([
+    tx.objectStore('attempts').getAll(),
+    tx.objectStore('cards').getAll(),
+    tx.objectStore('drills').getAll(),
   ])
-  for (const a of b.attempts) await tx.objectStore('attempts').add({ ...a, id: undefined })
-  for (const c of b.cards) await tx.objectStore('cards').put(c)
-  for (const x of b.drills) await tx.objectStore('drills').add({ ...x, id: undefined })
+  const add = mergeHistory({ attempts, cards, drills }, b)
+  for (const a of add.attempts) await tx.objectStore('attempts').add(a)
+  for (const c of add.cards) await tx.objectStore('cards').put(c)
+  for (const x of add.drills) await tx.objectStore('drills').add(x)
   await tx.done
   // 履歴を入れ終えてから設定を戻す(履歴の読み込みに失敗したときは、設定も変えない)
-  importSettings(b.settings)
+  const settings = importSettings(b.settings, localStorage, { overwrite: false })
+  return { attempts: add.attempts.length, cards: add.cards.length, drills: add.drills.length, settings }
 }
 
 export async function clearAll() {

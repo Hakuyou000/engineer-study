@@ -23,13 +23,21 @@ export function exportSettings(store: Storage = localStorage): Record<string, st
   return out
 }
 
-/** バックアップの設定を戻す。知らない形のものは無視する。戻した数を返す */
-export function importSettings(settings: unknown, store: Storage = localStorage): number {
+/**
+ * バックアップの設定を戻す。知らない形のものは無視する。戻した数を返す。
+ * overwrite が false のときは、この端末にまだない設定だけを戻す。
+ */
+export function importSettings(
+  settings: unknown,
+  store: Storage = localStorage,
+  { overwrite = true }: { overwrite?: boolean } = {},
+): number {
   if (typeof settings !== 'object' || settings === null || Array.isArray(settings)) return 0
   let n = 0
   for (const [k, v] of Object.entries(settings)) {
     if (!isSettingKey(k) || typeof v !== 'string' || v.length > 100_000) continue
     try {
+      if (!overwrite && store.getItem(k) !== null) continue
       store.setItem(k, v)
       n++
     } catch {

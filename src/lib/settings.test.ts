@@ -37,6 +37,14 @@ describe('settings', () => {
     expect(importSettings(['x'])).toBe(0)
   })
 
+  it('上書きしない指定では、この端末にない設定だけを戻す', () => {
+    localStorage.setItem('sre-drill:theme', 'dark')
+    const n = importSettings({ 'sre-drill:theme': 'light', 'sre-drill:shuffle': '1' }, localStorage, { overwrite: false })
+    expect(n).toBe(1)
+    expect(localStorage.getItem('sre-drill:theme')).toBe('dark')
+    expect(localStorage.getItem('sre-drill:shuffle')).toBe('1')
+  })
+
   it('計算ドリルの種類を試験ごとに覚え、今ない種類は外す', () => {
     expect(loadDrillKinds('FE', ['a', 'b'])).toEqual(['a', 'b'])
     saveDrillKinds('FE', ['b', 'gone'])

@@ -1,7 +1,9 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { drillsFor } from '../lib/drills'
+import { isPersisted, requestPersist } from '../lib/persist'
 import { accuracy, groupByExam, type DomainStat, type SectionStat } from '../lib/stats'
 import { loadTheme, saveTheme, type Theme } from '../lib/theme'
+import type { ImportResult } from '../lib/db'
 import type { DrillAttempt } from '../lib/types'
 import { LampLegend, Lamps } from './Lamps'
 
@@ -12,7 +14,8 @@ interface Props {
   drills: DrillAttempt[]
   onPractice: (domainKey: string, section: string) => void
   onExport: () => void
-  onImport: (file: File) => void
+  /** 足した件数を返す。失敗したら null(知らせるのは App) */
+  onImport: (file: File) => Promise<ImportResult | null>
   onReset: () => void
 }
 
@@ -77,7 +80,7 @@ function Row({
 
 export function StatsView({ exam, stats, drills, onPractice, onExport, onImport, onReset }: Props) {
   const [confirming, setConfirming] = useState(false)
-  // インポートは今の履歴を消すので、ファイルを選んだ後に確かめる
+  // インポートは今の履歴に合わせ込む(消さない)。どのファイルを入れるかを、選んだ後に確かめる
   const [pending, setPending] = useState<File | null>(null)
   const [open, setOpen] = useState<Set<string>>(new Set())
   const toggle = (k: string) =>
@@ -94,6 +97,12 @@ export function StatsView({ exam, stats, drills, onPractice, onExport, onImport,
     saveTheme(t)
   }
   const file = useRef<HTMLInputElement>(null)
+  // ブラウザが保存領域を消さないよう保護しているか。null は分からない(対応していないブラウザ)
+  const [imported, setImported] = useState<ImportResult | null>(null)
+  const [persisted, setPersisted] = useState<boolean | null>(null)
+  useEffect(() => {
+    void isPersisted().then(setPersisted)
+  }, [])
 
   return (
     <section className="page">
@@ -203,10 +212,23 @@ export function StatsView({ exam, stats, drills, onPractice, onExport, onImport,
       {/* インポートや消去で履歴が変わったら読み直す */}
 
       <h3 className="section-title">履歴データ</h3>
-      <p className="note">解答の履歴は、このブラウザの中(IndexedDB)にだけ保存されます。別の PC やブラウザに移すときは、エクスポートしたファイルをインポートしてください。出題範囲や表示などの設定も一緒に移ります。</p>
+      <p className="note">解答の履歴は、このブラウザの中(IndexedDB)にだけ保存されます。別の PC やブラウザに移すときは、エクスポートしたファイルをインポートしてください。インポートは今の履歴を消さずに合わせ込みます。同じファイルを何度入れても、記録は増えません。設定は、この端末にまだないものだけが移ります。</p>
+      {persisted !== null && (
+        <p className="note">
+          {persisted
+            ? '保存の保護: 有効。ブラウザは、空き容量が少なくても、この履歴を自動では消しません。'
+            : '保存の保護: 無効。空き容量が少ないとき、ブラウザが履歴を消すことがあります。ときどきエクスポートして控えを取ってください。'}
+          {!persisted && (
+            <>
+              {' '}
+              <button onClick={() => void requestPersist().then((r) => setPersisted(r))}>保護を求める</button>
+            </>
+          )}
+        </p>
+      )}
       <div className="actions">
         <button onClick={onExport}>エクスポート(JSON)</button>
-        <button onClick={() => file.current?.click()}>インポート(置き換え)</button>
+        <button onClick={() => file.current?.click()}>インポート(合わせ込み)</button>
         <input
           ref={file}
           type="file"
@@ -219,18 +241,24 @@ export function StatsView({ exam, stats, drills, onPractice, onExport, onImport,
           }}
         />
         {!confirming && <button onClick={() => setConfirming(true)}>履歴を消去</button>}
+        {imported && (
+          <p className="note" role="status">
+            インポートしました。解答の記録 {imported.attempts} 件、復習の予定 {imported.cards} 問、計算ドリル {imported.drills} 件、設定{' '}
+            {imported.settings} 件を足しました。
+          </p>
+        )}
         {pending && (
           <p className="confirm-box">
-            今の履歴をすべて消して、「{pending.name}」の内容に置き換えます。先にエクスポートしておくと、元に戻せます。
+            「{pending.name}」の履歴を、今の履歴に足します。今の履歴は消えません。同じ問題の復習の予定は、最後に解いた日が新しいほうを使います。
             <span className="actions">
               <button
-                className="danger"
                 onClick={() => {
-                  onImport(pending)
+                  setImported(null)
+                  void onImport(pending).then(setImported)
                   setPending(null)
                 }}
               >
-                置き換える
+                合わせ込む
               </button>
               <button onClick={() => setPending(null)}>やめる</button>
             </span>
