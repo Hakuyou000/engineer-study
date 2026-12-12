@@ -19,13 +19,14 @@ IT の資格試験の勉強と、仕事で使う基礎の知識を、ブラウ�
 | 分野 | 学べるもの |
 |---|---|
 | IT の基礎 | ITパスポート試験、基本情報技術者試験 |
+| セキュリティ | 情報処理安全確保支援士試験 |
 | Linux | LinuCレベル1(101、102)、LinuCレベル2(201、202)、LinuCレベル3(3PS、3SS) |
 | ネットワーク | CCNA |
 | クラウド(AWS) | AWS Certified Solutions Architect – Associate(SAA)、AWS Certified DevOps Engineer – Professional(DOP) |
 | インフラのコード化 | HashiCorp Certified: Terraform Associate |
 | コンテナ | Docker(資格ではなく実務の基礎)、Kubernetes(CKA と実務) |
 
-全部で 3,200 問余りの問題、試験の範囲を解説したテキスト、2,300 語余りの用語集(12 の分類)があります。
+全部で 3,500 問余りの問題、試験の範囲を解説したテキスト、2,600 語余りの用語集(12 の分類)があります。
 
 ## できること
 
@@ -285,7 +286,7 @@ src/lib/texts.ts    テキストの一覧と節の切り出し
 src/lib/glossary.ts 用語集の解析と、本文の用語の検出
 src/lib/roadmap.ts  ロードマップの内容
 src/lib/certs.ts    資格の表紙の内容
-src/lib/order.ts    試験の表示順(ITパスポート → 基本情報 → LinuC → CCNA → AWS SAA → AWS DOP → Terraform → Docker → K8s)
+src/lib/order.ts    試験の表示順(ITパスポート → 基本情報 → 情報処理安全確保支援士 → LinuC → CCNA → AWS SAA → AWS DOP → Terraform → Docker → K8s)
 src/lib/drills/     計算ドリルの生成と採点
 src/lib/db.ts       IndexedDB(解答履歴、カード、ドリル履歴)
 src/components/     画面
