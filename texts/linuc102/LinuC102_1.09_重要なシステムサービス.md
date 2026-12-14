@@ -301,7 +301,7 @@ cron.*           /var/log/cron
 |---|---|
 | `mail.err` | mail の err **以上** |
 | `mail.=err` | mail の err **だけ** |
-| `mail.!err` | mail の err **未満** |
+| `mail.*;mail.!err` | mail の err **未満**(`!` は、前に選んだものから、指定したプライオリティ以上を外す) |
 | `mail.*` | mail のすべて |
 | `*.info` | すべてのファシリティの info 以上 |
 | `mail.none` | mail は記録しない |
