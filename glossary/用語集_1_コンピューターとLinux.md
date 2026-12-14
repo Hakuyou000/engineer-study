@@ -19,7 +19,7 @@ OS の中心の部分です。プロセス、メモリ、ファイル、ネッ�
 
 ### Linux
 読み: リナックス
-試験: LinuC101、LinuC102、Docker、K8s、SC
+試験: LinuC101、LinuC102、LinuC102v11、Docker、K8s、SC
 要約: Linus Torvalds が作ったカーネルと、それを使う OS の総称です。
 Linus Torvalds が作ったカーネルと、その上に必要なソフトウェアをまとめた OS です。サーバーやクラウドで広く使われます。
 例: `cat /etc/os-release` で配布版と版を確かめる
@@ -45,7 +45,7 @@ Linus Torvalds が作ったカーネルと、その上に必要なソフトウ�
 
 ### KVM
 別名: kvm-intel、kvm-amd
-試験: LinuC101、LinuC201
+試験: LinuC101、LinuC201、LinuC102v11
 要約: Linux をハイパーバイザーにするカーネルの機能です。
 Linux のカーネルの機能で、Linux をハイパーバイザーにして仮想マシンを動かします。CPU の仮想化支援機能(Intel VT-x、AMD-V)が必要です。
 例: `grep -E -c 'vmx|svm' /proc/cpuinfo` が 1 以上なら使える
@@ -131,7 +131,7 @@ Linux のカーネルの機能で、Linux をハイパーバイザーにして�
 
 ### Xen
 読み: ゼン
-試験: LinuC201
+試験: LinuC201、LinuC102v11
 要約: ハードウェアの上で直接動く、オープンソースのハイパーバイザーです。
 最初に起動する管理用の VM(dom0)から、ほかの VM(domU)を作って管理します。準仮想化の考え方を、早くから取り入れました。
 例: `xl list`、`xl create guest.cfg`
@@ -140,7 +140,7 @@ Linux のカーネルの機能で、Linux をハイパーバイザーにして�
 
 ### ハードウェア支援仮想化
 別名: VT-x、AMD-V、vmx、svm
-試験: LinuC201
+試験: LinuC201、LinuC102v11
 要約: CPU に備わった、仮想マシンを速く動かすための機能です。
 Intel の CPU では VT-x(フラグは vmx)、AMD の CPU では AMD-V(フラグは svm)と呼びます。KVM を使うには、この機能が必要です。
 例: `grep -E -c '(vmx|svm)' /proc/cpuinfo`、`lscpu | grep -i virtualization`
@@ -156,7 +156,7 @@ Intel の CPU では VT-x(フラグは vmx)、AMD の CPU では AMD-V(フラグ
 関連: 準仮想化、virtio、QEMU
 
 ### 準仮想化
-試験: LinuC201
+試験: LinuC201、LinuC102v11
 要約: ゲスト OS が仮想環境だと知った上で、ハイパーバイザーと直接やり取りして速くする方式です。
 ハードウェアをまねる手間が減るので、速くなります。ゲスト OS に、専用のドライバーが必要です。
 例: virtio、Xen の準仮想化ドライバー
@@ -318,7 +318,7 @@ UEFI や BIOS の次に動き、カーネルと initramfs を読み込んで起�
 
 ### systemd
 読み: システムディー
-試験: LinuC101、LinuC102、K8s、LinuC201
+試験: LinuC101、LinuC102、LinuC102v11、K8s、LinuC201
 要約: 今の Linux で PID 1 として動き、サービスと起動を管理する仕組みです。
 多くの Linux で使われる、サービス(デーモン)の起動と管理の仕組みです。`systemctl start|stop|status|enable` で操作し、ログは `journalctl` で見ます。kubelet も systemd のサービスとして動きます。
 例: `systemctl enable --now sshd`、`systemctl status sshd`、`systemctl daemon-reload`
@@ -335,7 +335,7 @@ UEFI や BIOS の次に動き、カーネルと initramfs を読み込んで起�
 ### journald
 別名: systemd-journald
 読み: ジャーナルディー
-試験: LinuC102、LinuC201
+試験: LinuC102、LinuC102v11、LinuC201
 要約: systemd のログを集めて保存する仕組みです。
 systemd のログを集めて保存する仕組みです。`journalctl -u サービス名` で、サービスごとのログを見られます。
 例: `journalctl -u sshd`、`journalctl -b`、`journalctl -f`
@@ -345,7 +345,7 @@ systemd のログを集めて保存する仕組みです。`journalctl -u サー
 ### syslog
 別名: logging trap、logging host
 読み: シスログ
-試験: LinuC102、CCNA、SC
+試験: LinuC102、LinuC102v11、CCNA、SC
 要約: ログを種類(facility)と重要度(priority)で振り分けて記録する仕組みです。
 ログを送ったり集めたりする、古くからの仕組みと形式です。Linux では rsyslog が使われ、ネットワーク機器のログもサーバーに送れます。ファシリティ(種類)とプライオリティ(重要度)で分けます。
 例: `/etc/rsyslog.conf` の `authpriv.* /var/log/secure`
@@ -354,7 +354,7 @@ systemd のログを集めて保存する仕組みです。`journalctl -u サー
 
 ### ログローテーション
 別名: logrotate、logrotate.conf
-試験: LinuC102、Docker
+試験: LinuC102、LinuC102v11、Docker
 要約: ログのファイルを決まった時期に切り替え、古いものを消す仕組みです。
 ログのファイルが大きくなりすぎないように、一定の大きさや期間で切り替え、古いものを消す仕組みです。
 例: `/etc/logrotate.d/nginx` の `daily`、`rotate 7`、`compress`
@@ -364,7 +364,7 @@ systemd のログを集めて保存する仕組みです。`journalctl -u サー
 ### cron
 別名: crontab、/etc/crontab、/etc/cron.d、/var/spool/cron
 読み: クロン
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 決まった日時にコマンドを繰り返し実行する仕組みです。
 決まった日時にコマンドを自動で実行する仕組みです。「分 時 日 月 曜日 コマンド」の形で書きます。
 例: `*/10 * * * * /usr/local/bin/backup.sh`(10 分ごと)、`crontab -e`
@@ -373,7 +373,7 @@ systemd のログを集めて保存する仕組みです。`journalctl -u サー
 
 ### NTP
 別名: Network Time Protocol
-試験: LinuC102、CCNA、SC
+試験: LinuC102、LinuC102v11、CCNA、SC
 要約: ネットワークで時刻を合わせるプロトコルです。
 ネットワークで時刻を合わせるプロトコルです(UDP 123 番)。時刻がずれると、ログの照合や証明書の確認がうまくいかなくなります。Linux では chronyd がよく使われます。
 例: `chronyc sources`、`timedatectl`
@@ -382,7 +382,7 @@ systemd のログを集めて保存する仕組みです。`journalctl -u サー
 
 ### タイムゾーン
 別名: UTC、JST、tzselect、/etc/localtime
-試験: LinuC101、LinuC102、SC
+試験: LinuC101、LinuC102、LinuC102v11、SC
 要約: 地域ごとの標準時の設定です。
 地域ごとの時刻の決まりです。UTC が世界の基準で、日本(JST)は UTC より 9 時間進んでいます。サーバーのログは UTC で記録することが多いです。
 例: `timedatectl set-timezone Asia/Tokyo`、`/etc/localtime`
@@ -518,7 +518,7 @@ NIC のファームウェアが、DHCP で IP アドレスと取ってくるフ�
 ### anacron
 別名: /etc/anacrontab
 読み: アナクロン
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 電源が切れていて実行されなかった定期ジョブを、あとで実行するしくみです。
 `cron` は、その時刻に電源が入っていないと実行されません。`anacron` は、日、週、月の単位で、実行されなかったジョブを、起動後に実行します。
 例: `/etc/anacrontab`、ノート PC の日次ジョブ
@@ -527,7 +527,7 @@ NIC のファームウェアが、DHCP で IP アドレスと取ってくるフ�
 
 ### at コマンド
 別名: at、atq、atrm、at.allow、at.deny
-試験: LinuC102、SC
+試験: LinuC102、LinuC102v11、SC
 要約: 指定した時刻に、1 回だけコマンドを実行するコマンドです。
 `at` で時刻を指定し、実行するコマンドを入力します。`atq` で待っているジョブを一覧し、`atrm` で取り消します。`at.allow` と `at.deny` で、使える利用者を制限します。
 例: `at 23:00`、`atq`、`atrm 3`
@@ -536,7 +536,7 @@ NIC のファームウェアが、DHCP で IP アドレスと取ってくるフ�
 
 ### cron.allow
 別名: cron.deny
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: `cron` を使える利用者を制限する、設定ファイルです。
 `/etc/cron.allow` があれば、そこに書かれた利用者だけが使えます。なければ、`/etc/cron.deny` に書かれた利用者以外が使えます。
 例: `/etc/cron.allow` に `alice` と書くと、alice だけが `crontab` を使える
@@ -546,7 +546,7 @@ NIC のファームウェアが、DHCP で IP アドレスと取ってくるフ�
 ### chrony
 別名: chronyd、chronyc、chrony.conf
 読み: クロニー
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 時刻を合わせる、NTP の実装の 1 つです。
 `chronyd` が時刻を合わせ、`chronyc` で状態を確認します。設定は `chrony.conf` に書きます。多くの新しいディストリビューションで、標準で使われます。
 例: `chronyc tracking`、`chronyc sources`
@@ -563,7 +563,7 @@ NIC のファームウェアが、DHCP で IP アドレスと取ってくるフ�
 関連: NTP、chrony
 
 ### pool.ntp.org
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 世界中のボランティアの時刻サーバーを、まとめて指す名前です。
 この名前に問い合わせると、DNS が、複数の時刻サーバーの中から、いくつかを返します。NTP の設定の `server` や `pool` に書いて使います。
 例: `pool 2.pool.ntp.org iburst`
@@ -571,7 +571,7 @@ NIC のファームウェアが、DHCP で IP アドレスと取ってくるフ�
 関連: NTP、DNS
 
 ### timedatectl
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 日時、タイムゾーン、時刻の同期を、systemd で確認や設定をするコマンドです。
 現在の時刻とタイムゾーンを表示します。タイムゾーンの変更と、NTP による同期の有効化もできます。
 例: `timedatectl`、`timedatectl set-timezone Asia/Tokyo`、`timedatectl set-ntp true`
@@ -580,7 +580,7 @@ NIC のファームウェアが、DHCP で IP アドレスと取ってくるフ�
 
 ### hwclock
 別名: ハードウェアクロック、RTC
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 本体の電池で動く、ハードウェアの時計を読み書きするコマンドです。
 OS が動いていなくても進む時計で、起動時に OS の時計へ写されます。`hwclock --systohc` は OS の時刻をハードウェアへ、`--hctosys` は逆に写します。
 例: `hwclock --show`、`hwclock --systohc`
@@ -589,7 +589,7 @@ OS が動いていなくても進む時計で、起動時に OS の時計へ写�
 
 ### date コマンド
 別名: date
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: システムの時刻を表示したり、設定したりするコマンドです。
 書式を指定して、日時を文字にできます。時刻の設定には管理者の権限が必要です。
 例: `date +%Y-%m-%d`、`date -u`(UTC で表示)
@@ -598,7 +598,7 @@ OS が動いていなくても進む時計で、起動時に OS の時計へ写�
 
 ### journalctl
 読み: ジャーナルシーティーエル、ジャーナルコントロール
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: journald が集めたログを、読んだり、絞り込んだりするコマンドです。
 サービスや時間で絞って、ログを見ます。`-u` でユニット、`-b` で今回の起動、`--since` で時刻、`-f` で追いかけて表示します。
 例: `journalctl -u sshd -f`、`journalctl -b -p err`
@@ -608,7 +608,7 @@ OS が動いていなくても進む時計で、起動時に OS の時計へ写�
 ### rsyslog
 別名: rsyslogd、rsyslog.conf
 読み: アールシスログ
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: ログを受け取り、規則に従って、ファイルや別のサーバーに出力する、ログの仕組みです。
 プログラムからのログを `/var/log/` のファイルに振り分けます。設定は `rsyslog.conf` に、「ファシリティ.プライオリティ　出力先」の形で書きます。ほかのサーバーに転送もできます。
 例: `*.info /var/log/messages`、`auth,authpriv.* /var/log/secure`
@@ -617,7 +617,7 @@ OS が動いていなくても進む時計で、起動時に OS の時計へ写�
 
 ### ファシリティ
 別名: facility
-試験: LinuC102、SC
+試験: LinuC102、LinuC102v11、SC
 要約: syslog で、ログの出どころを表す分類です。
 `auth`、`cron`、`daemon`、`kern`、`mail` などがあります。ログの重要度は、プライオリティ(`debug` から `emerg`)で表します。ルールでは、この 2 つを組み合わせて選びます。
 例: `mail.err`(メールシステムの `err` 以上)、`*.info`
@@ -626,7 +626,7 @@ OS が動いていなくても進む時計で、起動時に OS の時計へ写�
 
 ### logger コマンド
 別名: logger、systemd-cat
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: シェルから、ログを書き込むコマンドです。
 `logger` は、syslog にメッセージを送ります。`systemd-cat` は、journald にコマンドの出力を送ります。スクリプトの動きを、ログに残すときに使います。
 例: `logger -p user.notice "backup done"`、`systemd-cat echo hello`
@@ -635,7 +635,7 @@ OS が動いていなくても進む時計で、起動時に OS の時計へ写�
 
 ### /var/log
 別名: ログディレクトリ
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: システムやサービスのログが置かれる、標準のディレクトリです。
 `messages` や `syslog`、認証の記録の `secure` や `auth.log` などがあります。中のファイルは、ログローテーションで世代が管理されます。
 例: `/var/log/messages`、`/var/log/auth.log`
@@ -727,10 +727,28 @@ runcmd より前に実行されます。ネットワークや多くのサービ�
 注意: 書式が正しくても、中身の意味(パッケージ名の誤りなど)までは検査しません。
 関連: cloud-init、user-data
 
+### systemd タイマー
+別名: systemd timer、.timer、systemctl list-timers、OnCalendar
+試験: LinuC102v11
+要約: systemd の仕組みで、決めた時刻や間隔でサービスを動かす方法です。
+実行する内容を書いた `.service` と、いつ動かすかを書いた同じ名前の `.timer` を組にして、`/etc/systemd/system/` に置きます。`OnCalendar=` で日時を、`OnBootSec=` で起動からの時間を決めます。`Persistent=true` にすると、止まっていた間に過ぎた実行を、起動した後に行います。
+例: `systemctl enable --now backup.timer`、`systemctl list-timers`
+注意: 有効にするのは `.timer` のほうです。実行の結果は `journalctl -u backup.service` で見ます。
+関連: systemd、cron
+
+### systemd-timesyncd
+別名: timesyncd、timesyncd.conf
+試験: LinuC102v11
+要約: systemd に含まれる、時刻を合わせるだけの簡単なクライアントです。
+SNTP で NTP サーバーから時刻を受け取り、システムの時計を合わせます。ほかのホストに時刻を配るサーバーにはなりません。同期先は `/etc/systemd/timesyncd.conf` の `NTP=` と `FallbackNTP=` に書きます。Ubuntu 24.04 の標準です。
+例: `timedatectl set-ntp true`、`timedatectl timesync-status`
+注意: chronyd と同時に動かしません。サーバーとして時刻を配るなら chrony を使います。
+関連: NTP、chrony、timedatectl
+
 ## シェルとコマンド
 
 ### シェル
-試験: LinuC101、LinuC102、SC
+試験: LinuC101、LinuC102、LinuC102v11、SC
 要約: コマンドを読み取って実行する、利用者とカーネルの間のプログラムです。
 人が打ったコマンドを読み取って実行するプログラムです。Linux では bash がよく使われます。
 例: `echo $SHELL`、bash、zsh
@@ -738,7 +756,7 @@ runcmd より前に実行されます。ネットワークや多くのサービ�
 関連: シェルスクリプト、環境変数
 
 ### シェルスクリプト
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: シェルのコマンドを並べて、まとめて実行できるようにしたファイルです。
 シェルのコマンドを並べて、ファイルにまとめたものです。決まった作業を自動で繰り返すのに使います。1 行目の `#!/bin/bash` で、使うシェルを指定します。
 例: 先頭に `#!/bin/bash`、`chmod +x backup.sh`、`./backup.sh`
@@ -746,7 +764,7 @@ runcmd より前に実行されます。ネットワークや多くのサービ�
 関連: シェル、終了ステータス
 
 ### 環境変数
-試験: LinuC101、LinuC102、Docker、K8s
+試験: LinuC101、LinuC102、LinuC102v11、Docker、K8s
 要約: プロセスが子プロセスに引き継ぐ、名前と値の組です。
 プログラムに渡される「名前=値」の設定です。`PATH` は、コマンドを探すディレクトリの一覧です。コンテナでは、設定を環境変数で渡すことが多いです。
 例: `export PATH=$PATH:/opt/bin`、`env`、`printenv HOME`
@@ -755,7 +773,7 @@ runcmd より前に実行されます。ネットワークや多くのサービ�
 
 ### 終了ステータス
 別名: 終了コード、戻り値
-試験: LinuC102、Docker、K8s
+試験: LinuC102、LinuC102v11、Docker、K8s
 要約: コマンドが終わったときに返す数で、0 が成功です。
 プログラムが終わるときに返す数値です。0 は成功、それ以外は失敗を表します。シェルでは `$?` で確かめます。128 を足した値はシグナルで止められたことを表し、137 は SIGKILL です。
 例: `echo $?`、`command && echo ok || echo ng`
@@ -771,7 +789,7 @@ runcmd より前に実行されます。ネットワークや多くのサービ�
 関連: リダイレクト、パイプ
 
 ### リダイレクト
-試験: LinuC101、LinuC102、SC
+試験: LinuC101、LinuC102、LinuC102v11、SC
 要約: 入力や出力の行き先を、ファイルなどに付け替えることです。
 コマンドの出力をファイルに書いたり(`>`、`>>`)、ファイルを入力にしたり(`<`)する仕組みです。`2>` はエラー出力の行き先を変えます。
 例: `cmd > out.log 2>&1`、`cmd >> out.log`、`cmd 2> /dev/null`、`cmd < in.txt`
@@ -779,7 +797,7 @@ runcmd より前に実行されます。ネットワークや多くのサービ�
 関連: 標準出力、パイプ
 
 ### パイプ
-試験: LinuC101、LinuC102
+試験: LinuC101、LinuC102、LinuC102v11
 要約: 前のコマンドの標準出力を、次のコマンドの標準入力につなぐ仕組みです。
 `|` で、前のコマンドの出力を、次のコマンドの入力につなぐ仕組みです。`ps aux | grep nginx` は、プロセスの一覧から nginx の行だけを取り出します。
 例: `ps aux | grep nginx`、`sort | uniq -c | sort -rn`
@@ -788,7 +806,7 @@ runcmd より前に実行されます。ネットワークや多くのサービ�
 
 ### 正規表現
 別名: regex、メタ文字、基本正規表現、拡張正規表現
-試験: LinuC101、LinuC102
+試験: LinuC101、LinuC102、LinuC102v11
 要約: 文字列のパターンを記号で表す書き方です。
 文字列のパターンを記号で表す書き方です。`^` は行の先頭、`$` は行の末尾、`.` は任意の 1 文字を表します。grep や sed で使います。
 例: `grep -E '^(error|warn)'`、`sed 's/[0-9]\+/N/g'`
@@ -825,7 +843,7 @@ runcmd より前に実行されます。ネットワークや多くのサービ�
 ### bash
 別名: Bourne Again Shell
 読み: バッシュ
-試験: LinuC101、LinuC102
+試験: LinuC101、LinuC102、LinuC102v11
 要約: 多くの Linux で標準になっている、シェルの 1 つです。
 GNU プロジェクトが作ったシェルです。コマンド履歴、タブ補完、シェルスクリプトの機能がそろっています。ログインすると、まず bash が起動する環境が多いです。
 例: `bash`、`bash script.sh`、`echo $BASH_VERSION`
@@ -834,7 +852,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### bash の設定ファイル
 別名: ~/.bashrc、~/.bash_profile、~/.bash_login、~/.profile、~/.bash_logout、/etc/profile、/etc/bash.bashrc
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: bash が起動やログアウトのときに読み込む、設定のファイルです。
 ログインシェルは `/etc/profile` と、利用者の `~/.bash_profile`(なければ `~/.bash_login`、`~/.profile`)を読みます。ログインではない対話シェルは `~/.bashrc` を読みます。ログアウト時は `~/.bash_logout` を実行します。
 例: `~/.bash_profile` の中に `source ~/.bashrc` と書いて、両方の設定をそろえる
@@ -843,7 +861,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### コマンドリスト
 別名: &&、||、コマンドの連結
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: セミコロンや `&&`、`||` で、複数のコマンドを 1 行につなぐ書き方です。
 `;` は前のコマンドの結果にかかわらず次を実行します。`&&` は前が成功したときだけ、`||` は前が失敗したときだけ次を実行します。成功か失敗かは、終了ステータスで決まります。
 例: `mkdir work && cd work`、`ping -c1 host || echo down`
@@ -852,7 +870,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### コマンド置換
 別名: $( )、バッククォート
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: コマンドの出力を、別のコマンドの引数などに埋め込む書き方です。
 `$(コマンド)` と書くと、そのコマンドの標準出力に置き換わります。古い書き方では、バッククォート(`` ` ``)で囲みます。
 例: `echo "今日は $(date +%F) です"`
@@ -870,7 +888,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### シバン
 別名: #!、shebang
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: スクリプトの 1 行目に書き、そのスクリプトを実行するプログラムを指定する記号です。
 `#!` に続けてインタプリタのパスを書きます。実行権限を付けたスクリプトを直接実行すると、カーネルがそのインタプリタを起動します。
 例: `#!/bin/bash`、`#!/usr/bin/env python3`
@@ -879,7 +897,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### 位置パラメータ
 別名: $#、$@、$*、$0、$1
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: スクリプトに渡された引数を、番号や記号で取り出すための変数です。
 `$1`、`$2` は 1 番目、2 番目の引数です。`$0` はスクリプト自身の名前、`$#` は引数の数、`$@` と `$*` は引数全体を表します。
 例: `./backup.sh /home /tmp` の中で、`$1` は `/home`、`$#` は 2
@@ -888,7 +906,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### set -x
 別名: bash -x、bash -v
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: スクリプトの実行内容を 1 行ずつ表示して、動きを確かめるデバッグの方法です。
 `bash -x script.sh` で、実行する各コマンドを、変数を展開した形で表示します。`bash -v` は、実行前の行をそのまま表示します。スクリプトの中で `set -x` と書いても同じです。
 例: `bash -x ./backup.sh`
@@ -1061,7 +1079,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 ## プロセスと資源
 
 ### プロセス
-試験: LinuC101、LinuC102、Docker、K8s、SC
+試験: LinuC101、LinuC102、LinuC102v11、Docker、K8s、SC
 要約: 実行中のプログラムで、それぞれ PID という番号を持ちます。
 動いているプログラムのことです。1 つずつ番号(PID)が付きます。`ps` や `top` で一覧を見られます。
 例: `ps aux`、`ps -ef`、`top`、`pstree -p`
@@ -1069,7 +1087,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 関連: PID 1、シグナル、デーモン
 
 ### シグナル
-試験: LinuC101、LinuC102、Docker、K8s
+試験: LinuC101、LinuC102、LinuC102v11、Docker、K8s
 要約: プロセスに送る、短い通知です。
 プロセスに送る短い通知です。SIGTERM(15)は「終了してほしい」、SIGKILL(9)は「強制終了」です。SIGKILL は受け取りを拒めません。
 例: `kill 1234`(SIGTERM)、`kill -9 1234`(SIGKILL)、`kill -HUP 1234`
@@ -1087,7 +1105,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 
 ### ulimit
 別名: limits.conf
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 1 つのプロセスやユーザーが使える資源の上限です。
 ユーザーやプロセスが使える資源(開けるファイルの数、プロセスの数など)の上限です。実際に効くソフトリミットと、その上限のハードリミットがあります。
 例: `ulimit -n`(開けるファイルの数)、`/etc/security/limits.conf`
@@ -1095,7 +1113,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 関連: プロセス
 
 ### sysctl
-試験: LinuC102、K8s
+試験: LinuC102、LinuC102v11、K8s
 要約: 動いているカーネルの設定を見たり変えたりする仕組みです。
 動いているカーネルの設定(ネットワークの転送、メモリの扱いなど)を見たり変えたりするコマンドです。`/etc/sysctl.conf` に書くと、再起動の後も残ります。
 例: `sysctl net.ipv4.ip_forward`、`/etc/sysctl.d/99-k8s.conf`、`sysctl --system`
@@ -1104,7 +1122,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 
 ### スワップ
 別名: swap、vm.swappiness、swapon、swapoff、mkswap
-試験: LinuC101、LinuC102、K8s、FE、LinuC201、SC
+試験: LinuC101、LinuC102、LinuC102v11、K8s、FE、LinuC201、SC
 要約: メモリが足りないときに、使っていないメモリの中身をディスクに書き出す領域です。
 メモリが足りないときに、ディスクの一部をメモリの代わりに使う仕組みです。とても遅いので、使いすぎると全体が遅くなります。Kubernetes のノードでは、昔は無効にするのが前提でした。
 例: `free -h`、`swapon --show`、`mkswap /dev/sdb3`、`swapon /dev/sdb3`
@@ -1333,7 +1351,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 ### root
 別名: スーパーユーザー
 読み: ルート
-試験: LinuC101、LinuC102、Docker、SC
+試験: LinuC101、LinuC102、LinuC102v11、Docker、SC
 要約: すべての操作が許される管理者のユーザーで、UID は 0 です。
 何でもできる管理者のユーザーです。UID は 0 です。危険なので、普段は一般ユーザーで作業し、必要なときだけ `sudo` を使います。
 例: `sudo -i`、`id -u` が 0
@@ -1342,7 +1360,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### UID
 別名: GID、ユーザー ID
-試験: LinuC101、LinuC102、Docker
+試験: LinuC101、LinuC102、LinuC102v11、Docker
 要約: ユーザーを区別する番号です。
 ユーザー(UID)とグループ(GID)を表す番号です。ファイルの持ち主は番号で記録されます。root の UID は 0 です。コンテナとホストで番号が合わないと、マウントしたファイルを書けないことがあります。
 例: `id sato`、`/etc/passwd` の 3 番目の項目
@@ -1351,7 +1369,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### sudo
 読み: スードゥー、スドー、スードー
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 許可されたユーザーが、ほかのユーザー(普通は root)の権限でコマンドを実行する仕組みです。
 一般ユーザーが、許可されたコマンドを root などの権限で実行する仕組みです。許可は `/etc/sudoers` に書き、入力するのは自分のパスワードです。
 例: `sudo systemctl restart nginx`、設定は `visudo` で `/etc/sudoers` を編集する
@@ -1360,7 +1378,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### パーミッション
 別名: アクセス権、chmod、chown、chgrp
-試験: LinuC101、LinuC102、Docker、SC
+試験: LinuC101、LinuC102、LinuC102v11、Docker、SC
 要約: ファイルを誰が読み書き、実行できるかの設定です。
 ファイルを誰が読み(r)、書き(w)、実行(x)できるかの設定です。所有者、グループ、その他の 3 つに分けて決めます。`chmod 755` のように数字でも書きます。
 例: `chmod 640 file`、`chmod u+x script.sh`、`ls -l` の `-rw-r-----`
@@ -1368,7 +1386,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 関連: root、SUID
 
 ### umask
-試験: LinuC101、LinuC102
+試験: LinuC101、LinuC102、LinuC102v11
 要約: 新しく作るファイルとディレクトリから外す権限の値です。
 新しく作るファイルとディレクトリから、外す権限を決める値です。`022` なら、ファイルは 644、ディレクトリは 755 になります。
 例: `umask 022` → ファイル 644、ディレクトリ 755
@@ -1376,7 +1394,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 関連: パーミッション
 
 ### SUID
-試験: LinuC101、LinuC102
+試験: LinuC101、LinuC102、LinuC102v11
 要約: 実行したユーザーではなく、ファイルの所有者の権限で動くようにする特別な権限です。
 実行したユーザーではなく、ファイルの所有者の権限で動く設定です。`passwd` などで使われますが、悪用されると危険なので、監査の対象になります。
 例: `/usr/bin/passwd` の `-rwsr-xr-x`、`find / -perm -4000`
@@ -1411,7 +1429,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### useradd
 別名: userdel、usermod、/etc/default/useradd
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: ユーザーを追加、削除、変更するコマンドです。
 `useradd` は追加、`userdel` は削除、`usermod` は変更です。ホームディレクトリは `-m`、シェルは `-s`、補助グループは `-G` で指定します。既定値は `/etc/default/useradd` にあります。
 例: `useradd -m -s /bin/bash alice`、`userdel -r alice`
@@ -1420,7 +1438,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### groupadd
 別名: groupdel、groupmod
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: グループを追加、削除、変更するコマンドです。
 `groupadd` は追加、`groupdel` は削除、`groupmod` は名前や GID の変更です。
 例: `groupadd developers`、`groupmod -n devs developers`
@@ -1429,7 +1447,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### passwd コマンド
 別名: passwd
-試験: LinuC102、SC
+試験: LinuC102、LinuC102v11、SC
 要約: パスワードを変更したり、アカウントをロックしたりするコマンドです。
 一般の利用者は、自分のパスワードだけ変更できます。root は、他の利用者のパスワードも変更できます。`-l` でロック、`-u` で解除、`-S` で状態を表示します。
 例: `passwd alice`、`passwd -l alice`、`passwd -S alice`
@@ -1438,7 +1456,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### /etc/passwd
 別名: /etc/group
-試験: LinuC102、SC
+試験: LinuC102、LinuC102v11、SC
 要約: ユーザーの情報とグループの情報を書いた、設定ファイルです。
 `/etc/passwd` は、1 行に 1 ユーザーで、ユーザー名、UID、GID、ホーム、シェルなどをコロンで区切って書きます。`/etc/group` は、グループ名、GID、所属するユーザーを書きます。
 例: `alice:x:1001:1001::/home/alice:/bin/bash`
@@ -1447,7 +1465,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### /etc/shadow
 別名: シャドウパスワード
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: パスワードのハッシュと、有効期限を書いた、一般ユーザーが読めないファイルです。
 パスワードを `/etc/passwd` に置くと、誰でも読めて危険です。そのため、ハッシュは `/etc/shadow` に分けて置き、権限を厳しくしています。
 例: `ls -l /etc/shadow`(AlmaLinux 9 では `----------`、Ubuntu 24.04 では `-rw-r-----` でグループは shadow)
@@ -1456,7 +1474,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### スケルトンディレクトリ
 別名: /etc/skel
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 新しいユーザーのホームディレクトリに、複写する、ひな形のディレクトリです。
 `useradd -m` で作るホームに、`/etc/skel` の中身が複写されます。全員に配りたい設定ファイルを置いておきます。
 例: `/etc/skel/.bashrc`
@@ -1465,7 +1483,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### 補助グループ
 別名: 複数グループへの所属、セカンダリグループ
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: ユーザーが、主グループのほかに所属するグループです。
 ユーザーには、新しく作るファイルのグループになる主グループ(プライマリグループ)が 1 つあります。補助グループはいくつでも持て、権限を広げるのに使います。`id` や `groups` で確かめます。
 例: `usermod -aG docker alice`、`id alice`
@@ -1473,7 +1491,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 関連: useradd、パーミッション
 
 ### getent
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: システムが実際に使う設定から、ユーザーや名前の情報を引くコマンドです。
 `/etc/passwd` だけでなく、LDAP などを含めた、NSS の設定に従って情報を探します。`getent hosts` で、`/etc/hosts` と DNS を、システムと同じ順で引きます。
 例: `getent passwd alice`、`getent hosts www.example.com`
@@ -1482,7 +1500,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### su コマンド
 別名: su
-試験: LinuC102、SC
+試験: LinuC102、LinuC102v11、SC
 要約: 別のユーザーに切り替えるコマンドです。
 ユーザー名を省くと root になります。`su -` は、そのユーザーでログインし直した状態になり、環境変数や作業ディレクトリも引き継ぎません。
 例: `su - alice`、`su -`
@@ -1490,7 +1508,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 関連: sudo、root
 
 ### chage
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: パスワードの有効期限などを、設定や表示するコマンドです。
 パスワードの最長の日数、警告の日数、アカウントの失効日を設定します。`-l` で今の設定を見ます。
 例: `chage -l alice`、`chage -M 90 alice`
@@ -1499,7 +1517,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### who コマンド
 別名: who、last
-試験: LinuC102、SC
+試験: LinuC102、LinuC102v11、SC
 要約: 今ログインしている利用者や、過去のログインを調べるコマンドです。
 `who` と `w` は現在のログインを表示し、`w` は何を実行しているかも出ます。`last` は、過去のログインの履歴を表示します。
 例: `who`、`w`、`last -n 10`
@@ -1508,7 +1526,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### lsof
 別名: fuser
-試験: LinuC102、LinuC201
+試験: LinuC102、LinuC102v11、LinuC201
 要約: どのプロセスが、どのファイルやポートを開いているかを調べるコマンドです。
 `lsof` は、開いているファイルの一覧を表示します。`fuser` は、指定したファイルを使っているプロセスの PID を表示します。アンマウントできない原因を探すときに使います。
 例: `lsof -i :80`、`fuser -v /mnt/data`
@@ -1516,7 +1534,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 関連: プロセス、マウント
 
 ### TMOUT
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 操作がない時間が続くと、シェルを自動で終了させる、変数です。
 秒で指定します。この時間、入力がないと、シェルが終了します。つなぎっぱなしの端末を、防ぐのに使います。
 例: `export TMOUT=600`(10 分で自動ログアウト)
@@ -1525,7 +1543,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### nologin
 別名: /etc/nologin、/sbin/nologin
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 一般の利用者のログインを止める仕組みと、ログインさせないシェルです。
 `/etc/nologin` というファイルがあると、root 以外はログインできず、ファイルの中身が表示されます。`/sbin/nologin` をシェルに指定したアカウントは、対話のログインができません。
 例: `useradd -s /sbin/nologin svc`、`touch /etc/nologin`
@@ -1596,7 +1614,7 @@ Linux のディレクトリの役割を決めた標準です。設定は `/etc`�
 
 ### シンボリックリンク
 別名: ハードリンク
-試験: LinuC101、LinuC102
+試験: LinuC101、LinuC102、LinuC102v11
 要約: 別のファイルのパスを指す、特別なファイルです。
 ファイルへの別名です。シンボリックリンクはパスを指す小さなファイルで、元を消すと切れます。ハードリンクは同じ中身(inode)に付けたもう 1 つの名前です。
 例: `ln -s /opt/app-2.1 /opt/app`、`ls -l` で `app -> /opt/app-2.1`
@@ -2189,7 +2207,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 
 ### SSH
 別名: Secure Shell
-試験: LinuC101、LinuC102、CCNA、SAA、LinuC202、SC
+試験: LinuC101、LinuC102、LinuC102v11、CCNA、SAA、LinuC202、SC
 要約: 暗号化した通信で、別のコンピューターにログインする仕組みです。
 ネットワーク越しに、暗号化してサーバーにログインし、操作するためのプロトコルです(TCP 22 番)。パスワードより、鍵の組(公開鍵と秘密鍵)での認証が安全です。
 例: `ssh -i ~/.ssh/id_ed25519 sato@server1`、`ssh-copy-id sato@server1`
@@ -2199,7 +2217,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 ### GnuPG
 別名: GPG
 読み: グヌーピージー
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: ファイルの暗号化と電子署名をする道具です。
 ファイルやメールを暗号化したり、電子署名を付けたりするためのツールです。公開鍵暗号を使います。
 例: `gpg --gen-key`、`gpg --encrypt -r sato file`、`gpg --verify file.sig`
@@ -2225,7 +2243,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 関連: authorized_keys、ssh-keygen
 
 ### ssh-keygen
-試験: LinuC102、LinuC202
+試験: LinuC102、LinuC102v11、LinuC202
 要約: SSH の鍵ペアを作るコマンドです。
 `-t` で鍵の種類、`-b` で長さを指定します。作る場所は、既定で `~/.ssh/` です。パスフレーズを付けると、秘密鍵が守られます。
 例: `ssh-keygen -t ed25519`、`ssh-keygen -t rsa -b 4096`
@@ -2234,7 +2252,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 
 ### ssh-agent
 別名: ssh-add
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 秘密鍵を、パスフレーズ入力済みの状態で預かる、プログラムです。
 `ssh-add` で秘密鍵を登録すると、接続のたびにパスフレーズを入れなくて済みます。
 例: `eval $(ssh-agent)`、`ssh-add ~/.ssh/id_ed25519`
@@ -2243,7 +2261,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 
 ### Ed25519
 別名: ed25519
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: SSH の鍵で使う、署名のアルゴリズムの 1 つです。
 RSA は古くから使われます。ECDSA と Ed25519 は、楕円曲線を使い、鍵が短いのが特徴です。新しく作る鍵では、Ed25519 がよく選ばれます。
 例: `ssh-keygen -t ed25519`
@@ -2252,7 +2270,7 @@ RSA は古くから使われます。ECDSA と Ed25519 は、楕円曲線を使�
 
 ### SSH ポート転送
 別名: ssh -L、ssh -R、ローカルフォワード、リモートフォワード
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: SSH の接続を通して、別のポートへの通信を中継する機能です。
 `-L` は、手元のポートに来た通信を、SSH の先へ転送します。`-R` は、接続先のポートに来た通信を、手元へ転送します。通信は暗号化されます。
 例: `ssh -L 8080:localhost:80 user@host`
@@ -2261,7 +2279,7 @@ RSA は古くから使われます。ECDSA と Ed25519 は、楕円曲線を使�
 
 ### sshd_config
 別名: /etc/ssh/sshd_config
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: SSH のサーバー(`sshd`)の設定ファイルです。
 ルートでのログインを許すか(`PermitRootLogin`)、パスワード認証を使うか(`PasswordAuthentication`)などを決めます。
 例: `PermitRootLogin no`、`PasswordAuthentication no`
@@ -2270,12 +2288,21 @@ RSA は古くから使われます。ECDSA と Ed25519 は、楕円曲線を使�
 
 ### gpg-agent
 別名: ~/.gnupg
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: GnuPG の秘密鍵を、パスフレーズ入力済みの状態で預かる、プログラムです。
 GnuPG の鍵や設定は、`~/.gnupg/` に置かれます。`gpg-agent` が動いていると、パスフレーズを何度も入れなくて済みます。
 例: `gpg --list-keys`、`ls ~/.gnupg/`
 注意: `~/.gnupg/` の権限は、本人だけが読める形にします。
 関連: GnuPG、ssh-agent
+
+### sha256sum
+別名: md5sum、チェックサム
+試験: LinuC102v11
+要約: ファイルのハッシュ値を計算して、内容が変わっていないかを確かめるコマンドです。
+ダウンロードしたファイルのハッシュ値を、配布元が公開している値と比べます。`-c` に「ハッシュ値 ファイル名」の並んだファイルを渡すと、まとめて照合し、OK か FAILED を表示します。
+例: `sha256sum ubuntu.iso`、`sha256sum -c SHA256SUMS`
+注意: MD5(md5sum)は、同じハッシュ値の別のファイルを作れることが分かっているので、悪意のある改ざんの確認には使いません。
+関連: ハッシュ
 
 ## データの形式と開発
 
@@ -2335,7 +2362,7 @@ HTTP のメソッド(GET、POST、PUT、DELETE)で、URL が表すリソース�
 
 ### ロケール
 別名: LC_ALL
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 言語、日付、数の書き方などの、地域ごとの設定です。
 言語や地域に合わせた表示の設定です(日付の形、文字コード、言語)。`LANG` や `LC_ALL` の環境変数で決めます。
 例: `localectl`、`LANG=ja_JP.UTF-8`、`LC_ALL=C`
@@ -2344,7 +2371,7 @@ HTTP のメソッド(GET、POST、PUT、DELETE)で、URL が表すリソース�
 
 ### 文字コード
 別名: エンコーディング
-試験: LinuC102、FE
+試験: LinuC102、LinuC102v11、FE
 要約: 文字をバイトの並びとして表す決まりです。
 文字をコンピューターで扱う数値にする決まりです。今は UTF-8 が標準です。古い日本語の文書では Shift_JIS や EUC-JP も使われます。
 例: UTF-8、Shift_JIS、`iconv -f SJIS -t UTF-8 in.txt`
@@ -2353,7 +2380,7 @@ HTTP のメソッド(GET、POST、PUT、DELETE)で、URL が表すリソース�
 
 ### Unicode
 読み: ユニコード
-試験: LinuC102、FE
+試験: LinuC102、LinuC102v11、FE
 要約: 世界の文字に 1 つずつ番号を付けた規格です。
 世界中の文字に番号を割り当てた文字の集合です。UTF-8 は、Unicode の番号をバイトの並びにする方式の 1 つです。
 例: UTF-8 は Unicode の符号化の方式の 1 つ
@@ -2371,7 +2398,7 @@ Linux の GUI の基本の仕組みです。画面とキーボードを持つ手
 
 ### 国際化と地域化
 別名: i18n、l10n
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: ソフトウェアを、各国の言語や習慣に対応させる、取り組みです。
 国際化(i18n)は、多言語に対応できる作りにすることです。地域化(l10n)は、特定の言語や地域向けに、表示を合わせることです。
 例: 日本語の画面表示、日付の形式
@@ -2379,7 +2406,7 @@ Linux の GUI の基本の仕組みです。画面とキーボードを持つ手
 関連: ロケール
 
 ### iconv
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 文字コードを、別の文字コードに変換するコマンドです。
 `-f` で元の、`-t` で変換後の文字コードを指定します。古いシステムの文字コードを扱うファイルを、UTF-8 に直すときに使います。
 例: `iconv -f SJIS -t UTF-8 old.txt > new.txt`
@@ -2387,7 +2414,7 @@ Linux の GUI の基本の仕組みです。画面とキーボードを持つ手
 関連: 文字コード、UTF-8
 
 ### ASCII
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 英数字と記号を、7 ビットで表す、基本の文字コードです。
 128 種類の文字を表します。日本語は表せません。UTF-8 の最初の 128 文字は、ASCII と同じです。
 例: `A` は 16 進数で `41`、改行(LF)は `0A`
@@ -2396,7 +2423,7 @@ Linux の GUI の基本の仕組みです。画面とキーボードを持つ手
 
 ### ISO-8859
 別名: ISO-8859-1、Latin-1
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: ASCII を拡張した、欧州の言語向けの文字コードの規格です。
 1 バイトで 1 文字を表し、ISO-8859-1(Latin-1)は西欧の言語向けです。日本語は表せません。
 例: `iconv -f ISO-8859-1 -t UTF-8`
@@ -2404,7 +2431,7 @@ Linux の GUI の基本の仕組みです。画面とキーボードを持つ手
 関連: 文字コード、UTF-8
 
 ### ISO-2022-JP
-試験: LinuC102
+試験: LinuC102、LinuC102v11
 要約: 日本語を 7 ビットで表す、メールなどで使われた文字コードです。
 エスケープシーケンスで、文字の種類を切り替えます。メールの本文で、使われてきました。
 例: `iconv -f ISO-2022-JP -t UTF-8 mail.txt`
@@ -2522,7 +2549,7 @@ Debian をもとにしたオープンソースです。クラスタ、高可用�
 
 ### ハイパーバイザー型仮想化
 別名: ハイパーバイザー型、ベアメタル型
-試験: LinuC201
+試験: LinuC201、LinuC102v11
 要約: ハードウェアの上で、直接ハイパーバイザーが動く仮想化の方式です。
 OS を介さず、ハイパーバイザーがハードウェアを直接制御します。ホスト型より、性能の損失が少なくなります。KVM や Xen が例です。
 例: KVM、Xen
@@ -2530,7 +2557,7 @@ OS を介さず、ハイパーバイザーがハードウェアを直接制御�
 関連: ホスト型仮想化、ハイパーバイザー、KVM
 
 ### ホスト型仮想化
-試験: LinuC201、ITPassport
+試験: LinuC201、ITPassport、LinuC102v11
 要約: ふつうの OS の上のアプリとして、仮想マシンを動かす方式です。
 ホスト OS の上で、ソフトウェアとして仮想化を行います。パソコンで試すときに手軽です。VirtualBox が例です。
 例: VirtualBox
@@ -2539,7 +2566,7 @@ OS を介さず、ハイパーバイザーがハードウェアを直接制御�
 
 ### lscpu
 別名: /proc/cpuinfo
-試験: LinuC201
+試験: LinuC201、LinuC102v11
 要約: CPU の情報を表示するコマンドです。
 CPU の種類、コア数、対応する機能などを表示します。仮想化の機能があるかは、`vmx`(Intel)と `svm`(AMD)のフラグで確かめます。`/proc/cpuinfo` にも、同じ情報があります。
 例: `lscpu`、`grep -E -c '(vmx|svm)' /proc/cpuinfo`
@@ -2676,6 +2703,23 @@ VM は番号(VMID)で指定します。コンテナ(LXC)は、別のコマンド
 例: `qm create 100 --name web01 --memory 2048`、`qm start 100`、`qm destroy 100`
 注意: `qm destroy` は、VM とそのディスクを消します。
 関連: Proxmox VE、KVM
+
+### VirtualBox
+読み: バーチャルボックス
+試験: LinuC102v11
+要約: パソコンの OS の上で仮想マシンを動かす、ホスト型の仮想化ソフトウェアです。
+Windows、macOS、Linux で動き、無料で使えます。学習用の Linux の環境を作るのによく使います。
+例: AlmaLinux の ISO から仮想マシンを作り、スナップショットを取ってから設定を試す
+注意: ホスト OS の上で動くので、ハイパーバイザー型より遅くなることがあります。
+関連: ホスト型仮想化、仮想マシン
+
+### systemd-detect-virt
+試験: LinuC102v11
+要約: 今の環境が仮想マシンかコンテナか、その種類を表示するコマンドです。
+仮想マシンなら `kvm` や `oracle`(VirtualBox)、コンテナなら `docker` などを表示し、どちらでもなければ `none` を表示します。`-v` で仮想マシンだけ、`-c` でコンテナだけを調べます。
+例: `systemd-detect-virt`、`systemd-detect-virt -c`
+注意: 何も見つからないときは `none` を表示し、終了ステータスが 0 以外になります。
+関連: 仮想マシン、コンテナ、KVM
 
 ## オープンソースの文化
 

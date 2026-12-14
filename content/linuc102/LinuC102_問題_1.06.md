@@ -371,12 +371,12 @@ done
 
 **正解**: A
 
-**入力の別解**: `command ls`、`env ls`、`l\s`、`/usr/bin/ls`、`/bin/ls`
+**入力の別解**: `command ls`、`env ls`、`l\s`、`l''s`、`l""s`、`/usr/bin/ls`、`/bin/ls`
 
 **テキスト**: 7. alias(別名)
 
 コマンド名の先頭に `\` を付けると、その場だけ alias が使われず、本来のコマンドが実行されます。`unalias -a` はすべての alias を削除してしまいます。`--no-alias` というオプションはなく、`alias ls` は ls の alias の内容を表示するだけです。
-`command ls`、`'ls'` のように引用符で囲む書き方、`/usr/bin/ls` のようにパスで指定する書き方でも、alias は使われません。
+`command ls`、`l''s` のように一部を引用符で囲む書き方、`/usr/bin/ls` のようにパスで指定する書き方でも、alias は使われません。
 
 - B. `unalias -a` は、設定されているすべての alias を削除します。その場だけの回避ではなく、alias を消してしまいます。
 - C. `ls` に `--no-alias` というオプションはありません。alias の回避はシェルの機能なので、コマンドのオプションでは行いません。

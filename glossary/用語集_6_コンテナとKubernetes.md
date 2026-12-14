@@ -4,7 +4,7 @@
 
 ### コンテナ
 別名: コンテナ型
-試験: Docker、K8s、SC
+試験: Docker、K8s、SC、LinuC102v11
 要約: アプリと必要なものをまとめ、ほかと分けた環境で動かす仕組みです。
 アプリと、その動作に必要なライブラリや設定をまとめ、ほかから分離して動かす仕組みです。ホストのカーネルを共有するので、仮想マシンより軽く、すぐに起動します。
 例: `docker run -d -p 8080:80 nginx:1.27`
@@ -220,7 +220,7 @@ Linux のカーネルがない OS でコンテナを動かすため、内部で�
 
 ### Docker
 読み: ドッカー
-試験: Docker
+試験: Docker、LinuC102v11
 要約: コンテナのイメージを作り、配り、動かすための道具です。
 コンテナのイメージを作り、配り、動かすための道具です。`docker` コマンド(クライアント)が、Docker デーモン(dockerd)に命令を送ります。
 例: `docker build`、`docker run`、`docker push`
@@ -308,7 +308,7 @@ Linux のカーネルがない OS でコンテナを動かすため、内部で�
 
 ### ポートの公開
 別名: -p、EXPOSE、docker port
-試験: Docker、SC
+試験: Docker、SC、LinuC102v11
 要約: コンテナのポートを、ホストのポートにつないで外から届くようにすることです。
 `docker run -p 8080:80` のように、ホストのポートをコンテナのポートにつなぐことです。Dockerfile の `EXPOSE` は説明の印だけで、公開はしません。
 例: `-p 8080:80`(ホスト:コンテナ)、`-p 127.0.0.1:8080:80`
@@ -562,7 +562,7 @@ IP アドレス、マウント、環境変数、終了コード、OOM の有無�
 関連: tmpfs、ボリューム、securityContext
 
 ### docker run
-試験: Docker
+試験: Docker、LinuC102v11
 要約: イメージからコンテナを作って起動するコマンドです。
 イメージがなければ、先に取得します。オプションで、名前、ポート、ボリューム、環境変数などを決めます。`docker create` は作るだけで、起動しません。
 例: `docker run -d --name web -p 8080:80 nginx`
@@ -571,7 +571,7 @@ IP アドレス、マウント、環境変数、終了コード、OOM の有無�
 
 ### docker run のオプション
 別名: -it、--rm、--env-file、--entrypoint
-試験: Docker
+試験: Docker、LinuC102v11
 要約: `docker run` で、コンテナの動き方を決める主なオプションです。
 `-it` は対話操作のために端末をつなぎます。`--rm` は終了したときにコンテナを自動で消します。`--env-file` はファイルから環境変数を渡し、`--entrypoint` はイメージの ENTRYPOINT を置き換えます。
 例: `docker run --rm -it ubuntu bash`
@@ -588,7 +588,7 @@ IP アドレス、マウント、環境変数、終了コード、OOM の有無�
 
 ### docker ps
 別名: docker container ls
-試験: Docker
+試験: Docker、LinuC102v11
 要約: 動いているコンテナの一覧を表示するコマンドです。
 `-a` を付けると、止まったコンテナも出ます。名前、状態、公開ポートなどが分かります。
 例: `docker ps -a`
