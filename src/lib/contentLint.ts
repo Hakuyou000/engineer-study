@@ -54,6 +54,8 @@ function proseLines(text: string): string[] {
   return out
 }
 
+const STEM_HEAD = /^(?:[のをはが]|[でに][、 ])/
+
 export function lintQuestions(qs: readonly Question[], forbidden: readonly ForbiddenRule[] = FORBIDDEN): Finding[] {
   const out: Finding[] = []
   const add = (level: Finding['level'], rule: string, q: Question, message: string) => out.push({ level, rule, code: q.code, message })
@@ -75,6 +77,10 @@ export function lintQuestions(qs: readonly Question[], forbidden: readonly Forbi
       const m = corpus.match(f.pattern)
       if (m) add('error', 'forbidden', q, `${f.message}(「${m[0]}」)`)
     }
+
+    // 量産のときの残り: 問題 ID のすぐ後ろにあった主語(コマンドなど)が抜けて、助詞から始まる問題文
+    const head = q.stem.trimStart().match(STEM_HEAD)
+    if (head) add('error', 'stem-head', q, `問題文が「${head[0]}」で始まっている。頭の語が抜けていないか確かめる`)
 
     const key = `${q.exam}\n${normalize(q.stem)}`
     const dup = stems.get(key)

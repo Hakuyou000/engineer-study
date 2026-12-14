@@ -19,7 +19,7 @@ OS の中心の部分です。プロセス、メモリ、ファイル、ネッ�
 
 ### Linux
 読み: リナックス
-試験: LinuC101、LinuC102、LinuC102v11、Docker、K8s、SC
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、Docker、K8s、SC
 要約: Linus Torvalds が作ったカーネルと、それを使う OS の総称です。
 Linus Torvalds が作ったカーネルと、その上に必要なソフトウェアをまとめた OS です。サーバーやクラウドで広く使われます。
 例: `cat /etc/os-release` で配布版と版を確かめる
@@ -36,7 +36,7 @@ Linus Torvalds が作ったカーネルと、その上に必要なソフトウ�
 
 ### カーネルモジュール
 別名: modprobe、lsmod、insmod、rmmod、modinfo、depmod、modules.dep
-試験: LinuC101、LinuC201
+試験: LinuC101、LinuC101v11、LinuC201
 要約: 必要なときにカーネルに読み込める、ドライバーなどの部品です。
 ドライバーなどの機能を、必要なときにカーネルに読み込めるようにした部品です。`modprobe` で依存するものも含めて読み込み、`lsmod` で一覧を見ます。
 例: `lsmod`、`modprobe e1000`、`modprobe -r e1000`
@@ -237,7 +237,7 @@ libvirt につないで、VM の作成、起動、停止、設定の変更、コ
 ### D-Bus
 別名: dbus
 読み: ディーバス
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 同じ機械の中のプログラム同士が、メッセージをやり取りするための仕組みです。
 デスクトップや systemd などが、状態の通知や、機能の呼び出しに使います。システム全体で 1 つのバスと、利用者ごとのバスがあります。
 例: `busctl list`、`dbus-send`
@@ -246,7 +246,7 @@ libvirt につないで、VM の作成、起動、停止、設定の変更、コ
 
 ### lspci
 別名: lsusb
-試験: LinuC101、LinuC201
+試験: LinuC101、LinuC101v11、LinuC201
 要約: PCI や USB でつながっている機器を、一覧で表示するコマンドです。
 `lspci` は、グラフィックスやネットワークのカードなどを表示します。`lsusb` は USB の機器を表示します。機器が認識されているかを確かめるのに使います。
 例: `lspci -k`(使っているドライバーも表示)、`lsusb`
@@ -284,7 +284,7 @@ mainline は新しい機能が入る最新の版です。stable は mainline か
 
 ### UEFI
 別名: BIOS
-試験: LinuC101、LinuC201、SC
+試験: LinuC101、LinuC101v11、LinuC201、SC
 要約: 電源を入れて最初に動き、OS の起動を始めるファームウェアです。
 電源を入れて最初に動き、ハードウェアを確かめて OS の起動を始めるファームウェアです。BIOS は古い方式です。UEFI では、ブートローダーを ESP(EFI システムパーティション)に置きます。
 例: UEFI では ESP(FAT の `/boot/efi`)にブートローダーを置く
@@ -293,7 +293,7 @@ mainline は新しい機能が入る最新の版です。stable は mainline か
 
 ### ブートローダー
 別名: GRUB、GRUB 2
-試験: LinuC101、LinuC201、SC
+試験: LinuC101、LinuC101v11、LinuC201、SC
 要約: カーネルと initramfs を読み込んで起動するプログラムです。
 UEFI や BIOS の次に動き、カーネルと initramfs を読み込んで起動するプログラムです。Linux では GRUB 2 が広く使われます。
 例: GRUB の画面で `e` を押すと、起動の引数を一時的に変えられる
@@ -301,7 +301,7 @@ UEFI や BIOS の次に動き、カーネルと initramfs を読み込んで起�
 関連: UEFI、カーネル
 
 ### initramfs
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: カーネルがルートファイルシステムを開くまでに使う、小さな一時のファイルシステムです。
 起動のときにメモリに読み込む小さなファイルシステムです。カーネルが本物のルートファイルシステムをマウントするまでに必要なドライバーや道具が入っています。
 例: `/boot/initramfs-$(uname -r).img`
@@ -318,7 +318,7 @@ UEFI や BIOS の次に動き、カーネルと initramfs を読み込んで起�
 
 ### systemd
 読み: システムディー
-試験: LinuC101、LinuC102、LinuC102v11、K8s、LinuC201
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、K8s、LinuC201
 要約: 今の Linux で PID 1 として動き、サービスと起動を管理する仕組みです。
 多くの Linux で使われる、サービス(デーモン)の起動と管理の仕組みです。`systemctl start|stop|status|enable` で操作し、ログは `journalctl` で見ます。kubelet も systemd のサービスとして動きます。
 例: `systemctl enable --now sshd`、`systemctl status sshd`、`systemctl daemon-reload`
@@ -382,7 +382,7 @@ systemd のログを集めて保存する仕組みです。`journalctl -u サー
 
 ### タイムゾーン
 別名: UTC、JST、tzselect、/etc/localtime
-試験: LinuC101、LinuC102、LinuC102v11、SC
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、SC
 要約: 地域ごとの標準時の設定です。
 地域ごとの時刻の決まりです。UTC が世界の基準で、日本(JST)は UTC より 9 時間進んでいます。サーバーのログは UTC で記録することが多いです。
 例: `timedatectl set-timezone Asia/Tokyo`、`/etc/localtime`
@@ -490,7 +490,7 @@ NIC のファームウェアが、DHCP で IP アドレスと取ってくるフ�
 
 ### poweroff
 別名: halt、reboot
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: システムを停止したり、再起動したりするコマンドです。
 `poweroff` は電源を切り、`reboot` は再起動し、`halt` は OS を停止します。systemd のシステムでは、`systemctl poweroff` などと同じ動作になります。
 例: `systemctl poweroff`、`systemctl reboot`
@@ -661,7 +661,7 @@ OS が起動する前に、UEFI の中で使える簡単なシェルです。ESP
 
 ### systemctl
 読み: システムシーティーエル、システムコントロール
-試験: LinuC101、LinuC201
+試験: LinuC101、LinuC101v11、LinuC201
 要約: systemd のサービスや状態を操作するコマンドです。
 サービス(ユニット)の起動、停止、状態の確認、起動時の自動起動の設定をします。`status` は状態、`list-units` は読み込まれているユニットの一覧、`enable` と `disable` は自動起動の設定です。
 例: `systemctl status sshd`、`systemctl list-units --type=service`、`systemctl enable --now chronyd`
@@ -748,7 +748,7 @@ SNTP で NTP サーバーから時刻を受け取り、システムの時計を�
 ## シェルとコマンド
 
 ### シェル
-試験: LinuC101、LinuC102、LinuC102v11、SC
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、SC
 要約: コマンドを読み取って実行する、利用者とカーネルの間のプログラムです。
 人が打ったコマンドを読み取って実行するプログラムです。Linux では bash がよく使われます。
 例: `echo $SHELL`、bash、zsh
@@ -764,7 +764,7 @@ SNTP で NTP サーバーから時刻を受け取り、システムの時計を�
 関連: シェル、終了ステータス
 
 ### 環境変数
-試験: LinuC101、LinuC102、LinuC102v11、Docker、K8s
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、Docker、K8s
 要約: プロセスが子プロセスに引き継ぐ、名前と値の組です。
 プログラムに渡される「名前=値」の設定です。`PATH` は、コマンドを探すディレクトリの一覧です。コンテナでは、設定を環境変数で渡すことが多いです。
 例: `export PATH=$PATH:/opt/bin`、`env`、`printenv HOME`
@@ -789,7 +789,7 @@ SNTP で NTP サーバーから時刻を受け取り、システムの時計を�
 関連: リダイレクト、パイプ
 
 ### リダイレクト
-試験: LinuC101、LinuC102、LinuC102v11、SC
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、SC
 要約: 入力や出力の行き先を、ファイルなどに付け替えることです。
 コマンドの出力をファイルに書いたり(`>`、`>>`)、ファイルを入力にしたり(`<`)する仕組みです。`2>` はエラー出力の行き先を変えます。
 例: `cmd > out.log 2>&1`、`cmd >> out.log`、`cmd 2> /dev/null`、`cmd < in.txt`
@@ -797,7 +797,7 @@ SNTP で NTP サーバーから時刻を受け取り、システムの時計を�
 関連: 標準出力、パイプ
 
 ### パイプ
-試験: LinuC101、LinuC102、LinuC102v11
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11
 要約: 前のコマンドの標準出力を、次のコマンドの標準入力につなぐ仕組みです。
 `|` で、前のコマンドの出力を、次のコマンドの入力につなぐ仕組みです。`ps aux | grep nginx` は、プロセスの一覧から nginx の行だけを取り出します。
 例: `ps aux | grep nginx`、`sort | uniq -c | sort -rn`
@@ -806,7 +806,7 @@ SNTP で NTP サーバーから時刻を受け取り、システムの時計を�
 
 ### 正規表現
 別名: regex、メタ文字、基本正規表現、拡張正規表現
-試験: LinuC101、LinuC102、LinuC102v11
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11
 要約: 文字列のパターンを記号で表す書き方です。
 文字列のパターンを記号で表す書き方です。`^` は行の先頭、`$` は行の末尾、`.` は任意の 1 文字を表します。grep や sed で使います。
 例: `grep -E '^(error|warn)'`、`sed 's/[0-9]\+/N/g'`
@@ -815,7 +815,7 @@ SNTP で NTP サーバーから時刻を受け取り、システムの時計を�
 
 ### グロブ
 別名: ワイルドカード
-試験: LinuC101、SC
+試験: LinuC101、LinuC101v11、SC
 要約: シェルがファイル名に展開するパターンです。
 シェルがファイル名に展開するパターンです。`*` は任意の文字列、`?` は任意の 1 文字を表します。正規表現の記号とは意味が違います。
 例: `ls *.log`、`ls file?.txt`、`ls [0-9]*`
@@ -825,7 +825,7 @@ SNTP で NTP サーバーから時刻を受け取り、システムの時計を�
 ### vi
 別名: vim
 読み: ブイアイ
-試験: LinuC101、SC
+試験: LinuC101、LinuC101v11、SC
 要約: ほとんどの Linux に入っている、モードを切り替えて使うテキストエディターです。
 多くの Linux に最初から入っているテキストエディターです。コマンドモード、挿入モード、`:` で始める ex モードを切り替えて使います。
 例: `i` で入力、`Esc` で戻る、`:wq` で保存して終わる、`:q!` で保存せずに終わる
@@ -833,7 +833,7 @@ SNTP で NTP サーバーから時刻を受け取り、システムの時計を�
 関連: シェル
 
 ### ジョブ
-試験: LinuC101、SC
+試験: LinuC101、LinuC101v11、SC
 要約: シェルから起動したプログラムのまとまりです。
 シェルから起動したプログラムのまとまりです。`&` でバックグラウンドで動かし、`jobs` で一覧を見て、`fg` と `bg` で前面と後ろを切り替えます。
 例: `sleep 100 &`、`jobs`、`fg %1`、`bg %1`、`Ctrl+Z`
@@ -843,7 +843,7 @@ SNTP で NTP サーバーから時刻を受け取り、システムの時計を�
 ### bash
 別名: Bourne Again Shell
 読み: バッシュ
-試験: LinuC101、LinuC102、LinuC102v11
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11
 要約: 多くの Linux で標準になっている、シェルの 1 つです。
 GNU プロジェクトが作ったシェルです。コマンド履歴、タブ補完、シェルスクリプトの機能がそろっています。ログインすると、まず bash が起動する環境が多いです。
 例: `bash`、`bash script.sh`、`echo $BASH_VERSION`
@@ -879,7 +879,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### クォート
 別名: 引用符、シングルクォート、ダブルクォート
-試験: LinuC101、SC
+試験: LinuC101、LinuC101v11、SC
 要約: 特別な意味を持つ文字を、ただの文字として扱うための囲みです。
 シングルクォート(`'`)の中では、すべての文字がそのままの文字です。ダブルクォート(`"`)の中では、`$` による変数の展開などは行われます。バックスラッシュ(`\`)は、直後の 1 文字だけを文字として扱います。
 例: `echo '$HOME'` は `$HOME` と表示、`echo "$HOME"` はホームのパスを表示
@@ -915,7 +915,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### コマンド履歴
 別名: history、~/.bash_history
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 過去に打ったコマンドを記録して、呼び出せる bash の機能です。
 `history` で一覧を表示します。`!!` で直前のコマンド、`!番号` で番号を指定して再実行します。履歴は、シェルを終了するときに `~/.bash_history` に書き込まれます。
 例: `history | grep ssh`、`!!`
@@ -924,7 +924,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### man ページ
 別名: man、マニュアル
-試験: LinuC101、SC
+試験: LinuC101、LinuC101v11、SC
 要約: コマンドや設定ファイルの説明を読める、Linux のオンラインマニュアルです。
 `man コマンド名` で開きます。セクション番号があり、1 はコマンド、5 は設定ファイルの書式、8 は管理コマンドです。キーワードで探すには `man -k` を使います。
 例: `man 5 passwd`(`/etc/passwd` の書式)、`man -k partition`
@@ -933,7 +933,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 ### sed
 別名: ストリームエディター
 読み: セド
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 入力の文字列を、規則に従って置換や削除するコマンドです。
 ファイルや標準入力を 1 行ずつ読み、編集して標準出力に出します。置換の `s/元/先/g` がよく使われます。
 例: `sed 's/foo/bar/g' file.txt`、`sed -n '3,5p' file.txt`
@@ -943,7 +943,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 ### grep
 別名: egrep、fgrep
 読み: グレップ
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: ファイルや入力から、パターンに合う行を探して出すコマンドです。
 基本正規表現でパターンを書きます。`egrep`(`grep -E`)は拡張正規表現、`fgrep`(`grep -F`)は正規表現を使わず、文字列をそのまま探します。
 例: `grep -rn "error" /var/log/`、`grep -v "^#" file.conf`
@@ -952,7 +952,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### sort コマンド
 別名: sort、uniq
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 行を並べ替える `sort` と、重なった行をまとめる `uniq` のコマンドです。
 `sort` は行を辞書順に並べます。数として並べるには `-n` を使います。`uniq` は、隣り合う同じ行を 1 つにします。`-c` で重なった回数も出ます。
 例: `sort access.log | uniq -c | sort -rn`
@@ -961,7 +961,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### cut コマンド
 別名: cut、paste
-試験: LinuC101、SC
+試験: LinuC101、LinuC101v11、SC
 要約: 行から列を取り出す `cut` と、ファイルを横に並べて結合する `paste` のコマンドです。
 `cut` は、区切り文字(`-d`)と列の番号(`-f`)で、必要な項目だけを取り出します。`paste` は、複数のファイルの同じ行を、タブでつないで 1 行にします。
 例: `cut -d: -f1 /etc/passwd`(ユーザー名の一覧)
@@ -970,7 +970,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### tail コマンド
 別名: tail、head
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: ファイルの末尾を表示する `tail` と、先頭を表示する `head` のコマンドです。
 どちらも、何も指定しないと 10 行を表示します。`tail -f` は、ファイルに追記される行を待ち続けて表示します。ログを見張るときに使います。
 例: `tail -n 20 /var/log/syslog`、`tail -f /var/log/messages`、`head -n 5 file.txt`
@@ -979,7 +979,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### wc コマンド
 別名: wc
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 行数、単語数、バイト数を数えるコマンドです。
 `-l` で行数、`-w` で単語数、`-c` でバイト数を表示します。ほかのコマンドの出力をパイプで渡して、件数を数えるのによく使います。
 例: `ls | wc -l`、`wc -l /etc/passwd`
@@ -989,7 +989,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 ### less
 別名: ページャー、more
 読み: レス
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 長いファイルや出力を、1 画面ずつ見るためのコマンドです。
 スペースキーで次のページに進み、`b` で前のページに戻ります。`/` で下向きに検索、`?` で上向きに検索し、`q` で終了します。`more` は古い同類のコマンドで、戻る操作が限られます。
 例: `less /var/log/messages`、`ps aux | less`
@@ -997,7 +997,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 関連: tail コマンド
 
 ### tee
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 標準入力を、画面とファイルの両方に出すコマンドです。
 パイプの途中に置きます。流れてきたデータを、そのまま次へ流しつつ、ファイルにも書きます。`-a` を付けると追記します。
 例: `make 2>&1 | tee build.log`
@@ -1005,7 +1005,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 関連: パイプ、リダイレクト
 
 ### xargs
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 標準入力から読んだ文字列を、別のコマンドの引数に渡すコマンドです。
 パイプでつなげない、引数を取るコマンドに、前のコマンドの出力を渡せます。空白や改行を含む名前は、`find -print0` と `xargs -0` の組み合わせで扱います。
 例: `find . -name "*.tmp" | xargs rm`
@@ -1014,7 +1014,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 
 ### nano
 読み: ナノ
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 初心者でも使いやすい、画面の下に操作が出るテキストエディターです。
 画面の下に、`^O` が保存、`^X` が終了のように、操作のキーが表示されます。`^` は Ctrl キーを表します。
 例: `nano /etc/hosts`、保存は `Ctrl+O`、終了は `Ctrl+X`
@@ -1024,7 +1024,7 @@ GNU プロジェクトが作ったシェルです。コマンド履歴、タブ�
 ### emacs
 別名: Emacs
 読み: イーマックス
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 多機能で、拡張しやすいテキストエディターです。
 Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メールの読み書きなど、編集以外の機能も拡張で使えます。
 例: `emacs file.txt`、保存は `Ctrl+X` のあと `Ctrl+S`、終了は `Ctrl+X` のあと `Ctrl+C`
@@ -1033,7 +1033,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 
 ### find コマンド
 別名: find
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 条件に合うファイルを、ディレクトリを辿って探すコマンドです。
 名前、種類、更新時刻、大きさ、所有者、権限などを条件にして、ファイルを探します。見つけたファイルに対して、`-exec` で別のコマンドを実行できます。
 例: `find /var/log -name "*.log" -mtime +7`、`find / -perm -4000`(SUID が付いたファイル)
@@ -1041,8 +1041,8 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 関連: locate、SUID
 
 ### locate
-別名: updatedb
-試験: LinuC101
+別名: updatedb、plocate、mlocate
+試験: LinuC101、LinuC101v11
 要約: あらかじめ作った一覧から、ファイル名を速く探すコマンドです。
 `updatedb` が作ったデータベースを検索するので、速く結果が出ます。データベースは、定期的な実行で更新されます。
 例: `locate sshd_config`、`sudo updatedb`
@@ -1051,7 +1051,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 
 ### which
 別名: whereis
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: コマンドの実体がどこにあるかを調べるコマンドです。
 `which` は、`PATH` の中から、実行されるコマンドのパスを表示します。`whereis` は、実行ファイルに加えて、man ページなどの場所も表示します。
 例: `which python3`、`whereis ls`
@@ -1060,7 +1060,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 
 ### dd コマンド
 別名: dd
-試験: LinuC101、LinuC201、SC
+試験: LinuC101、LinuC101v11、LinuC201、SC
 要約: ブロックの単位で、データをそのまま複写するコマンドです。
 `if=` で入力、`of=` で出力を指定します。ディスクの複製や、ファイルの切り出しに使います。
 例: `dd if=/dev/zero of=swap.img bs=1M count=512`
@@ -1069,7 +1069,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 
 ### gzip
 別名: gunzip、bzip2、xz
-試験: LinuC101、LinuC201
+試験: LinuC101、LinuC101v11、LinuC201
 要約: ファイルを圧縮するコマンドの仲間です。
 `gzip` は速く、`bzip2` と `xz` は一般に時間がかかる代わりに、小さくなります。圧縮したファイルは、`gunzip` などで元に戻します。複数のファイルは、`tar` でまとめてから圧縮します。
 例: `gzip file`(`file.gz` ができる)、`tar czf a.tar.gz dir/`、`xz file`
@@ -1079,7 +1079,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 ## プロセスと資源
 
 ### プロセス
-試験: LinuC101、LinuC102、LinuC102v11、Docker、K8s、SC
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、Docker、K8s、SC
 要約: 実行中のプログラムで、それぞれ PID という番号を持ちます。
 動いているプログラムのことです。1 つずつ番号(PID)が付きます。`ps` や `top` で一覧を見られます。
 例: `ps aux`、`ps -ef`、`top`、`pstree -p`
@@ -1087,7 +1087,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 関連: PID 1、シグナル、デーモン
 
 ### シグナル
-試験: LinuC101、LinuC102、LinuC102v11、Docker、K8s
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、Docker、K8s
 要約: プロセスに送る、短い通知です。
 プロセスに送る短い通知です。SIGTERM(15)は「終了してほしい」、SIGKILL(9)は「強制終了」です。SIGKILL は受け取りを拒めません。
 例: `kill 1234`(SIGTERM)、`kill -9 1234`(SIGKILL)、`kill -HUP 1234`
@@ -1096,7 +1096,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 
 ### ロードアベレージ
 別名: uptime
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 実行中か実行を待っているプロセスの数の平均です。
 実行中か実行を待っているプロセスの数の平均です。`uptime` や `top` で 1 分、5 分、15 分の値を見ます。CPU のコアの数より大きい状態が続くと、処理が追いついていません。
 例: `uptime` の `load average: 0.52, 0.48, 0.40`(1、5、15 分)
@@ -1122,7 +1122,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 
 ### スワップ
 別名: swap、vm.swappiness、swapon、swapoff、mkswap
-試験: LinuC101、LinuC102、LinuC102v11、K8s、FE、LinuC201、SC
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、K8s、FE、LinuC201、SC
 要約: メモリが足りないときに、使っていないメモリの中身をディスクに書き出す領域です。
 メモリが足りないときに、ディスクの一部をメモリの代わりに使う仕組みです。とても遅いので、使いすぎると全体が遅くなります。Kubernetes のノードでは、昔は無効にするのが前提でした。
 例: `free -h`、`swapon --show`、`mkswap /dev/sdb3`、`swapon /dev/sdb3`
@@ -1202,7 +1202,7 @@ sysstat パッケージに入っています。過去の記録を、あとから
 関連: プロセス
 
 ### nohup
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: ログアウトしても止まらないように、コマンドを実行するコマンドです。
 端末を閉じたときに送られるハングアップのシグナル(SIGHUP)を無視して、コマンドを動かし続けます。出力の先を指定しないと、`nohup.out` に書かれます。
 例: `nohup ./job.sh &`
@@ -1211,7 +1211,7 @@ sysstat パッケージに入っています。過去の記録を、あとから
 
 ### 端末多重化
 別名: tmux、screen、ターミナルマルチプレクサ
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 1 つの端末の中で、複数の画面を使い、接続が切れても作業を残せる道具です。
 `tmux` と `screen` が代表です。セッションを作っておくと、SSH の接続が切れても、中のコマンドは動き続けます。あとで再接続して、続きを操作できます。
 例: `tmux new -s work`、`tmux attach -t work`、`screen -r`
@@ -1220,7 +1220,7 @@ sysstat パッケージに入っています。過去の記録を、あとから
 
 ### ps コマンド
 別名: ps、pstree、pgrep
-試験: LinuC101、LinuC201、SC
+試験: LinuC101、LinuC101v11、LinuC201、SC
 要約: 動いているプロセスの一覧を表示するコマンドです。
 `ps aux` や `ps -ef` で、全プロセスの所有者、PID、状態を見ます。`pstree` は親子関係を木の形で、`pgrep` は名前で探して PID を表示します。
 例: `ps aux | grep nginx`、`pstree -p`、`pgrep sshd`
@@ -1229,7 +1229,7 @@ sysstat パッケージに入っています。過去の記録を、あとから
 
 ### top コマンド
 別名: top
-試験: LinuC101、LinuC201
+試験: LinuC101、LinuC101v11、LinuC201
 要約: プロセスの状態を、一定の間隔で更新しながら表示するコマンドです。
 画面の上にロードアベレージ、CPU とメモリの使用率が出ます。下にプロセスの一覧があります。`k` でプロセスにシグナルを送り、`q` で `top` を抜けます。
 例: `top`、`top -b -n 1`(1 回だけ出力)
@@ -1238,7 +1238,7 @@ sysstat パッケージに入っています。過去の記録を、あとから
 
 ### pkill
 別名: killall
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: プロセスを、名前を指定して終了させるコマンドです。
 `kill` は PID を指定します。`pkill` は名前の一部で、`killall` は名前の全体で、一致したプロセスにシグナルを送ります。
 例: `pkill -f "python app.py"`、`killall nginx`
@@ -1351,7 +1351,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 ### root
 別名: スーパーユーザー
 読み: ルート
-試験: LinuC101、LinuC102、LinuC102v11、Docker、SC
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、Docker、SC
 要約: すべての操作が許される管理者のユーザーで、UID は 0 です。
 何でもできる管理者のユーザーです。UID は 0 です。危険なので、普段は一般ユーザーで作業し、必要なときだけ `sudo` を使います。
 例: `sudo -i`、`id -u` が 0
@@ -1360,7 +1360,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### UID
 別名: GID、ユーザー ID
-試験: LinuC101、LinuC102、LinuC102v11、Docker
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、Docker
 要約: ユーザーを区別する番号です。
 ユーザー(UID)とグループ(GID)を表す番号です。ファイルの持ち主は番号で記録されます。root の UID は 0 です。コンテナとホストで番号が合わないと、マウントしたファイルを書けないことがあります。
 例: `id sato`、`/etc/passwd` の 3 番目の項目
@@ -1378,7 +1378,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### パーミッション
 別名: アクセス権、chmod、chown、chgrp
-試験: LinuC101、LinuC102、LinuC102v11、Docker、SC
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、Docker、SC
 要約: ファイルを誰が読み書き、実行できるかの設定です。
 ファイルを誰が読み(r)、書き(w)、実行(x)できるかの設定です。所有者、グループ、その他の 3 つに分けて決めます。`chmod 755` のように数字でも書きます。
 例: `chmod 640 file`、`chmod u+x script.sh`、`ls -l` の `-rw-r-----`
@@ -1386,7 +1386,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 関連: root、SUID
 
 ### umask
-試験: LinuC101、LinuC102、LinuC102v11
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11
 要約: 新しく作るファイルとディレクトリから外す権限の値です。
 新しく作るファイルとディレクトリから、外す権限を決める値です。`022` なら、ファイルは 644、ディレクトリは 755 になります。
 例: `umask 022` → ファイル 644、ディレクトリ 755
@@ -1394,7 +1394,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 関連: パーミッション
 
 ### SUID
-試験: LinuC101、LinuC102、LinuC102v11
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11
 要約: 実行したユーザーではなく、ファイルの所有者の権限で動くようにする特別な権限です。
 実行したユーザーではなく、ファイルの所有者の権限で動く設定です。`passwd` などで使われますが、悪用されると危険なので、監査の対象になります。
 例: `/usr/bin/passwd` の `-rwsr-xr-x`、`find / -perm -4000`
@@ -1596,7 +1596,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 
 ### FHS
 別名: Filesystem Hierarchy Standard
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: Linux のディレクトリの役割を決めた標準です。
 Linux のディレクトリの役割を決めた標準です。設定は `/etc`、変わるデータは `/var`、プログラムは `/usr` のように決まっています。
 例: `/etc` 設定、`/var/log` ログ、`/usr/bin` コマンド、`/home` 利用者のデータ
@@ -1605,7 +1605,7 @@ Linux のディレクトリの役割を決めた標準です。設定は `/etc`�
 
 ### inode
 読み: アイノード
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: ファイルの属性とデータの場所を記録した管理の情報です。
 ファイルの所有者、パーミッション、時刻、データの場所を記録した管理の情報です。ファイル名は、ディレクトリの中で名前と inode の番号を結び付けているだけです。`ls -i` で番号を見られます。
 例: `ls -i`、`stat file`、`df -i`
@@ -1614,7 +1614,7 @@ Linux のディレクトリの役割を決めた標準です。設定は `/etc`�
 
 ### シンボリックリンク
 別名: ハードリンク
-試験: LinuC101、LinuC102、LinuC102v11
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11
 要約: 別のファイルのパスを指す、特別なファイルです。
 ファイルへの別名です。シンボリックリンクはパスを指す小さなファイルで、元を消すと切れます。ハードリンクは同じ中身(inode)に付けたもう 1 つの名前です。
 例: `ln -s /opt/app-2.1 /opt/app`、`ls -l` で `app -> /opt/app-2.1`
@@ -1631,7 +1631,7 @@ Linux のディレクトリの役割を決めた標準です。設定は `/etc`�
 
 ### fstab
 別名: /etc/fstab
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 起動のときに自動でマウントするものを書く設定ファイルです。
 起動のときに自動でマウントするファイルシステムを書く設定ファイルです。デバイス、マウントポイント、種類、オプション、dump、fsck の順番の 6 つの欄を書きます。
 例: `UUID=3f6e... /data xfs defaults 0 0`
@@ -1639,7 +1639,7 @@ Linux のディレクトリの役割を決めた標準です。設定は `/etc`�
 関連: マウント、UUID
 
 ### UUID
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: ファイルシステムを作ったときに付く、変わらない識別子です。
 ファイルシステムを作ったときに付く、変わらない識別子です。`/dev/sdb1` のような名前はディスクをつなぐ順番で変わることがあるので、`/etc/fstab` では UUID で指定するのが安全です。
 例: `blkid`、`lsblk -f`
@@ -1648,7 +1648,7 @@ Linux のディレクトリの役割を決めた標準です。設定は `/etc`�
 
 ### パーティション
 別名: MBR、GPT、fdisk、gdisk、parted
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: 1 台のディスクをいくつかの領域に分けたものです。
 1 台のディスクをいくつかの領域に分けたものです。分け方の方式には、古い MBR と、大きなディスクに対応した GPT があります。
 例: `fdisk -l`、`gdisk /dev/sdb`、`parted /dev/sdb print`
@@ -1657,7 +1657,7 @@ Linux のディレクトリの役割を決めた標準です。設定は `/etc`�
 
 ### LVM
 別名: 論理ボリューム、物理ボリューム、ボリュームグループ、lvextend、lvresize、vgcreate、vgchange、lvchange、lvm.conf
-試験: LinuC101、LinuC201
+試験: LinuC101、LinuC101v11、LinuC201
 要約: ディスクをまとめて、好きな大きさの領域を切り出す仕組みです。
 複数のディスクやパーティション(物理ボリューム)をまとめ(ボリュームグループ)、そこから好きな大きさの領域(論理ボリューム)を切り出す仕組みです。後から大きさを変えられます。
 例: `pvcreate` → `vgcreate` → `lvcreate` → `mkfs`、`lvextend -L +5G -r`
@@ -1665,7 +1665,7 @@ Linux のディレクトリの役割を決めた標準です。設定は `/etc`�
 関連: パーティション
 
 ### ジャーナル
-試験: LinuC101、SC
+試験: LinuC101、LinuC101v11、SC
 要約: ファイルシステムが、書き込みの前に変更の予定を記録しておく仕組みです。
 ファイルシステムが、書き込みの前に変更の予定を記録しておく仕組みです。途中で電源が落ちても、短い時間で整合性を取り戻せます。ext4 や XFS が持っています。
 例: ext4、XFS はジャーナルを持つ
@@ -1674,7 +1674,7 @@ Linux のディレクトリの役割を決めた標準です。設定は `/etc`�
 
 ### ext4
 別名: ext3、XFS、Btrfs、btrfs-convert
-試験: LinuC101、LinuC201
+試験: LinuC101、LinuC101v11、LinuC201
 要約: Linux で使われる主なファイルシステムの種類です。
 Linux で使われる主なファイルシステムの名前です。ext4 は広く使われ、XFS は大きな容量に強く RHEL の既定、Btrfs はスナップショットなどの機能を持ちます。
 例: `mkfs.ext4 /dev/sdb1`、`mkfs.xfs /dev/sdb2`
@@ -1683,7 +1683,7 @@ Linux で使われる主なファイルシステムの名前です。ext4 は広
 
 ### デバイスファイル
 別名: /dev
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: ハードウェアを、ファイルとして読み書きできるようにしたものです。
 ハードウェアを、ファイルとして読み書きできるようにしたものです。`/dev` の下にあり、`/dev/sda` は 1 台目のディスク、`/dev/null` は書いたものを捨てる特別なファイルです。
 例: `/dev/sda`、`/dev/nvme0n1p1`、`/dev/null`、`/dev/zero`
@@ -1692,7 +1692,7 @@ Linux で使われる主なファイルシステムの名前です。ext4 は広
 
 ### udev
 別名: udevadm
-試験: LinuC101、LinuC201
+試験: LinuC101、LinuC101v11、LinuC201
 要約: デバイスがつながったときに、デバイスファイルを自動で作る仕組みです。
 デバイスがつながったり外れたりしたときに、`/dev` のデバイスファイルを自動で作ったり消したりする仕組みです。
 例: `udevadm monitor`、規則は `/etc/udev/rules.d/`
@@ -1913,7 +1913,7 @@ S3、Google Drive などに対応します。`copy` は先のファイルを残�
 
 ### mkfs
 別名: mkfs.ext4、mkfs.xfs
-試験: LinuC101、LinuC201
+試験: LinuC101、LinuC101v11、LinuC201
 要約: パーティションなどに、ファイルシステムを作るコマンドです。
 `mkfs -t ext4 /dev/sdb1` のように、種類を指定します。`mkfs.ext4` や `mkfs.xfs` のように、種類ごとのコマンドもあります。
 例: `mkfs.ext4 /dev/sdb1`、`mkfs.xfs /dev/sdb1`
@@ -1922,7 +1922,7 @@ S3、Google Drive などに対応します。`copy` は先のファイルを残�
 
 ### df コマンド
 別名: df、du
-試験: LinuC101、SC
+試験: LinuC101、LinuC101v11、SC
 要約: ディスクの使用状況を調べる `df` と、ディレクトリの大きさを調べる `du` のコマンドです。
 `df` は、ファイルシステムごとの、使用量と空きを表示します。`du` は、ディレクトリの下の、ファイルの合計の大きさを表示します。
 例: `df -h`、`du -sh /var/log`
@@ -1930,7 +1930,7 @@ S3、Google Drive などに対応します。`copy` は先のファイルを残�
 関連: inode、ファイルシステム
 
 ### VFAT
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: Windows と共有しやすい、長いファイル名に対応した FAT のファイルシステムです。
 Linux では、FAT12、FAT16、FAT32 を、このドライバーで扱います。USB メモリや、UEFI の起動用の領域(ESP)で使われます。Linux のパーミッションや所有者を持たないのが特徴です。
 例: `mount -t vfat /dev/sdb1 /mnt/usb`
@@ -2091,7 +2091,7 @@ Ceph(CephFS)でも Lustre でも、メタデータの専用のサーバーがあ
 
 ### リポジトリ(パッケージ)
 別名: リポジトリ
-試験: LinuC101、SC
+試験: LinuC101、LinuC101v11、SC
 要約: パッケージを集めて配る場所です。
 パッケージを集めて配る場所(サーバー)です。apt や dnf は、設定したリポジトリからパッケージを探して入れます。
 例: `/etc/yum.repos.d/*.repo`、`/etc/apt/sources.list`
@@ -2099,7 +2099,7 @@ Ceph(CephFS)でも Lustre でも、メタデータの専用のサーバーがあ
 関連: パッケージ、apt
 
 ### 依存関係
-試験: LinuC101、SC
+試験: LinuC101、LinuC101v11、SC
 要約: パッケージが動くのに必要な、ほかのパッケージとの関係です。
 あるパッケージが動くのに必要な、ほかのパッケージとの関係です。apt や dnf は依存関係を調べて、必要なものも一緒に入れます。dpkg や rpm は自動では解決しません。
 例: `dnf deplist nginx`、`apt-cache depends nginx`
@@ -2108,7 +2108,7 @@ Ceph(CephFS)でも Lustre でも、メタデータの専用のサーバーがあ
 
 ### apt
 別名: apt-get、dpkg
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: Debian 系のパッケージを管理するコマンドです。
 Debian 系(Debian、Ubuntu)のパッケージを管理するコマンドです。apt はリポジトリから依存関係も含めて入れ、dpkg は手元の .deb のファイルを 1 つずつ扱います。
 例: `apt update`、`apt install nginx`、`apt purge nginx`、`dpkg -L nginx`
@@ -2117,7 +2117,7 @@ Debian 系(Debian、Ubuntu)のパッケージを管理するコマンドです�
 
 ### dnf
 別名: yum、rpm
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: Red Hat 系のパッケージを管理するコマンドです(yum の後継)。
 Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです。dnf は yum の後継で、リポジトリから依存関係も含めて入れます。rpm は手元の .rpm のファイルを 1 つずつ扱います。
 例: `dnf install nginx`、`dnf provides */ifconfig`、`rpm -qf /usr/sbin/nginx`
@@ -2126,7 +2126,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 
 ### オープンソース
 別名: OSS
-試験: LinuC102、FE、SC
+試験: LinuC102、FE、SC、LinuC101v11
 要約: ソースコードを公開し、利用、改変、再配布を認めるソフトウェアです。
 ソースコードが公開され、決められたライセンスの条件で、誰でも使い、改変し、配布できるソフトウェアです。Linux、Kubernetes などがあります。Terraform は 1.6 から BSL というライセンスに変わり、オープンソースではなくなりました(フォークの OpenTofu はオープンソースです)。
 例: Linux、Kubernetes、OpenTofu
@@ -2134,7 +2134,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 関連: ライセンス
 
 ### ライセンス
-試験: LinuC102、Terraform、FE、SC
+試験: LinuC102、Terraform、FE、SC、LinuC101v11
 要約: ソフトウェアを使う、変える、配るときの条件です。
 ソフトウェアを使う条件を決めた約束です。GPL のように派生物にも同じ条件を求めるもの(コピーレフト)と、MIT や Apache のように制約が少ないもの(寛容型)があります。
 例: GPL(改変したものも同じ条件で公開)、MIT、Apache 2.0(制限が少ない)
@@ -2143,7 +2143,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 
 ### apt-cache
 別名: apt-file
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: Debian 系で、パッケージの情報を、探したり確かめたりするコマンドです。
 `apt-cache` は、取得済みの一覧から、パッケージを探して情報を出します。`apt-file` は、ファイルのパスから、それを含むパッケージを探します。
 例: `apt-cache search nginx`、`apt-cache show nginx`、`apt-file search bin/dig`
@@ -2152,7 +2152,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 
 ### sources.list
 別名: /etc/apt/sources.list
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: Debian 系で、パッケージを取得する元のリポジトリを書く、設定ファイルです。
 `deb` で始まる行に、リポジトリの URL、ディストリビューションの名前、コンポーネントを書きます。変えたあとは `apt update` で、パッケージの一覧を取り直します。
 例: `/etc/apt/sources.list`、`/etc/apt/sources.list.d/`
@@ -2161,7 +2161,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 
 ### deb パッケージ
 別名: .deb、dpkg-reconfigure
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: Debian 系で使われる、パッケージのファイル形式です。
 `.deb` を、`dpkg -i` で入れます。`dpkg-reconfigure` は、入れたパッケージの設定の質問を、もう一度行います。
 例: `dpkg -i pkg.deb`、`dpkg -l`、`dpkg-reconfigure tzdata`
@@ -2170,7 +2170,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 
 ### rpm パッケージ
 別名: .rpm、rpm2cpio
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: RHEL 系で使われる、パッケージのファイル形式です。
 `rpm` コマンドで操作します。`-i` で入れ、`-U` で更新し、`-e` で削除します。問い合わせは `-q` で行い、`rpm2cpio` は、中身を取り出すための変換です。
 例: `rpm -ivh pkg.rpm`、`rpm -qa`、`rpm -qf /usr/bin/ls`、`rpm2cpio pkg.rpm | cpio -idv`
@@ -2179,7 +2179,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 
 ### yum.repos.d
 別名: /etc/yum.repos.d/、/etc/yum.conf、yumdownloader
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: RHEL 系で、パッケージのリポジトリを書く設定の置き場所です。
 `/etc/yum.repos.d/` に、`.repo` ファイルを置きます。全体の設定は `/etc/yum.conf` です。`yumdownloader` は、入れずにパッケージのファイルだけを取得します。
 例: `/etc/yum.repos.d/example.repo`、`yumdownloader nginx`
@@ -2207,7 +2207,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 
 ### SSH
 別名: Secure Shell
-試験: LinuC101、LinuC102、LinuC102v11、CCNA、SAA、LinuC202、SC
+試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、CCNA、SAA、LinuC202、SC
 要約: 暗号化した通信で、別のコンピューターにログインする仕組みです。
 ネットワーク越しに、暗号化してサーバーにログインし、操作するためのプロトコルです(TCP 22 番)。パスワードより、鍵の組(公開鍵と秘密鍵)での認証が安全です。
 例: `ssh -i ~/.ssh/id_ed25519 sato@server1`、`ssh-copy-id sato@server1`
@@ -2235,7 +2235,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 
 ### SSH の鍵ペア
 別名: id_rsa、id_rsa.pub、~/.ssh
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: SSH の公開鍵認証で使う、秘密鍵と公開鍵の組です。
 `id_rsa` が秘密鍵、`id_rsa.pub` が公開鍵です。公開鍵を、接続先の `authorized_keys` に登録します。秘密鍵は、他の人に渡しません。
 例: `~/.ssh/id_rsa`、`~/.ssh/id_rsa.pub`
@@ -2389,7 +2389,7 @@ HTTP のメソッド(GET、POST、PUT、DELETE)で、URL が表すリソース�
 
 ### X Window System
 別名: X11、X サーバー、X クライアント
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: Linux の GUI の基本の仕組みです。
 Linux の GUI の基本の仕組みです。画面とキーボードを持つ手元の側が X サーバー、表示したいアプリが X クライアントです。
 例: `startx`、`echo $DISPLAY`、`ssh -X server1`
@@ -2439,8 +2439,8 @@ Linux の GUI の基本の仕組みです。画面とキーボードを持つ手
 関連: 文字コード、iconv
 
 ### ディスプレイマネージャー
-別名: GDM、LightDM
-試験: LinuC101
+別名: GDM、LightDM、SDDM
+試験: LinuC101、LinuC101v11
 要約: グラフィカルなログイン画面を出して、デスクトップを始めるプログラムです。
 ログインの認証を行ったあと、X サーバーとデスクトップの環境を起動します。GDM や LightDM が代表です。
 例: `systemctl status gdm`
@@ -2448,7 +2448,7 @@ Linux の GUI の基本の仕組みです。画面とキーボードを持つ手
 関連: X Window System、ウィンドウマネージャー
 
 ### ウィンドウマネージャー
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: X の画面で、ウィンドウの枠、移動、重なりを管理するプログラムです。
 ウィンドウの枠を付け、移動や大きさの変更、重なりの順序を担当します。デスクトップ環境には、ウィンドウマネージャーが含まれます。
 例: Mutter(GNOME)、KWin(KDE)
@@ -2456,7 +2456,7 @@ Linux の GUI の基本の仕組みです。画面とキーボードを持つ手
 関連: X Window System、ディスプレイマネージャー
 
 ### startx
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: コンソールから、X のセッションを手動で始めるコマンドです。
 X サーバーと、`~/.xinitrc` に書いたクライアントを起動します。ディスプレイマネージャーを使わない環境で使います。
 例: `startx`
@@ -2465,12 +2465,21 @@ X サーバーと、`~/.xinitrc` に書いたクライアントを起動しま�
 
 ### DISPLAY
 別名: DISPLAY 変数、xauth
-試験: LinuC101
+試験: LinuC101、LinuC101v11
 要約: X のクライアントが、どの X サーバーの画面に表示するかを決める環境変数です。
 `ホスト:ディスプレイ番号.スクリーン` の形で書きます。`:0` は、同じ機械の最初の画面です。接続を許可する認証の情報は、`xauth` が管理します。
 例: `export DISPLAY=:0`、`xauth list`
 注意: `ssh -X` でつなぐと、`DISPLAY` が自動で設定され、画面を手元に転送できます。
 関連: X Window System、環境変数
+
+### Wayland
+別名: XWayland、WAYLAND_DISPLAY
+試験: LinuC101v11
+要約: X Window System に代わる、新しい画面の表示の仕組み(プロトコル)です。
+GNOME や KDE Plasma は、Wayland のセッションで動けます。Wayland のセッションでは、環境変数 `WAYLAND_DISPLAY` に値が入ります。X 向けに作られた古いアプリは、XWayland(Wayland の上で動く X サーバー)を通して表示します。
+例: `echo $XDG_SESSION_TYPE`(`wayland` か `x11` が表示されます)
+注意: Wayland のセッションでも、XWayland のために `DISPLAY` に値が入ることがあります。どちらのセッションかは `XDG_SESSION_TYPE` で見分けます。
+関連: X Window System、ディスプレイマネージャー、DISPLAY、環境変数
 
 ## 仮想化
 
@@ -2725,7 +2734,7 @@ Windows、macOS、Linux で動き、無料で使えます。学習用の Linux �
 
 ### GPL
 別名: GNU General Public License
-試験: LinuC102、SC
+試験: LinuC102、SC、LinuC101v11
 要約: 改変したものを配るときに、同じ条件でソースコードも公開する義務がある、ライセンスです。
 利用、改変、再配布が自由です。ただし、GPL のソフトウェアを元にしたものを配るときは、同じ GPL で、ソースコードを渡す必要があります。Linux カーネルが使っています。
 例: Linux カーネル、GNU のコマンド群
@@ -2734,7 +2743,7 @@ Windows、macOS、Linux で動き、無料で使えます。学習用の Linux �
 
 ### LGPL
 別名: GNU Lesser General Public License
-試験: LinuC102
+試験: LinuC102、LinuC101v11
 要約: ライブラリとして使うだけなら、自分のプログラムを公開しなくてよい、緩めた GPL です。
 ライブラリとして呼び出す側のプログラムには、GPL の公開の義務を求めません。ライブラリ自体を改変したときは、その部分を公開します。
 例: GNU C ライブラリ(glibc)
@@ -2743,7 +2752,7 @@ Windows、macOS、Linux で動き、無料で使えます。学習用の Linux �
 
 ### AGPL
 別名: GNU Affero General Public License
-試験: LinuC102
+試験: LinuC102、LinuC101v11
 要約: ネットワーク越しにサービスとして使わせる場合にも、ソースの公開を求める GPL です。
 GPL は、配布しなければ公開の義務が生じません。AGPL は、ネットワークで利用者に使わせるだけでも、改変したソースコードを公開する義務があります。
 例: 改変した AGPL のソフトウェアを、Web サービスとして公開する場合
@@ -2751,7 +2760,8 @@ GPL は、配布しなければ公開の義務が生じません。AGPL は、�
 関連: GPL、コピーレフト
 
 ### BSD ライセンス
-試験: LinuC102
+別名: MIT ライセンス
+試験: LinuC102、LinuC101v11
 要約: 著作権表示などを残せば、自由に使える、緩いライセンスです。
 改変して配布するときも、ソースコードの公開を求められません。ライセンスの文と、著作権の表示を残す必要があります。
 例: FreeBSD、OpenBSD
@@ -2759,9 +2769,18 @@ GPL は、配布しなければ公開の義務が生じません。AGPL は、�
 関連: GPL、パブリックドメイン
 
 ### パブリックドメイン
-試験: LinuC102
+試験: LinuC102、LinuC101v11
 要約: 著作権が消えたか、放棄されて、誰でも自由に使える状態です。
 権利者がいないか、権利を手放したものです。条件なしで使えます。
 例: 著作権の保護期間が終わった作品
 注意: オープンソースのライセンスは、権利を持ったうえで、利用を許す点が違います。
 関連: コピーレフト、BSD ライセンス
+
+### MPL
+別名: Mozilla Public License
+試験: LinuC101v11
+要約: 改変したファイルだけに、同じライセンスで公開することを求めるライセンスです。
+コピーレフトの強さは、GPL と寛容型のライセンスの中間です。ファイルの単位で考えるので、新しく足した別のファイルは、別のライセンスにできます。
+例: Firefox は MPL 2.0 で配布されています。
+注意: 改変したファイルを、配布するときに MPL で提供する義務があります。改変しないで使うだけなら、義務は生じません。
+関連: GPL、LGPL、コピーレフト、ライセンス

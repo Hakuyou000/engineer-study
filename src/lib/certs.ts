@@ -51,13 +51,13 @@ export const CERTS: Cert[] = [
       { name: '102: セキュリティ' },
       { name: '102: オープンソースの文化' },
     ],
-    domainsNote: '上は Version 10.0 の主題です。このアプリでは 101試験と 102試験を、別々の試験として学べます。Version 11.0 の 102試験は「LinuC 102(11.0)」で学べます。',
+    domainsNote: '上は Version 10.0 の主題です。このアプリでは 101試験と 102試験を、別々の試験として学べます。Version 11.0 は「LinuC 101(11.0)」と「LinuC 102(11.0)」で学べます。',
     tips: [
       'Linux を自分で動かせる環境(仮想マシンや WSL)を用意し、コマンドを実際に打ちながら覚えます。',
       'パーミッションや cron は計算ドリルで繰り返し練習できます。',
       '101試験から始め、「重要度」の高い項目から先に固めます。',
     ],
-    exams: ['LinuC101', 'LinuC102', 'LinuC102v11'],
+    exams: ['LinuC101', 'LinuC101v11', 'LinuC102', 'LinuC102v11'],
     official: { label: 'LinuCレベル1(LPI-Japan)', url: 'https://linuc.org/linuc1/' },
   },
   {

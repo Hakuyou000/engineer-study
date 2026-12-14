@@ -70,7 +70,7 @@
 | Obsidian の Vault(クロの倉庫) | `<Vault>\SRE\<科目>\` | テキストは `<科目>\`、図の画像は `<科目>\images\`、問題は `<科目>\問題\`、用語集は `用語集\` |
 | claude.ai の Project「SREエンジニアになるための知識定着」 | `<科目>/…`、`<科目>/問題/…`、`用語集/…` | 同上。図の画像(SVG)は `<科目>/images/…` に文書として置く |
 
-科目のフォルダの名前: `itpassport` → `ITパスポート`、`fe` → `基本情報`、`sc` → `情報処理安全確保支援士`、`linuc101` → `LinuC101`、`linuc102` → `LinuC102`、`linuc102v11` → `LinuC102v11`、`ccna` → `CCNA`、`aws-saa` → `AWS-SAA`、`aws-dop` → `AWS-DOP`、`terraform` → `Terraform`、`docker` → `Docker`、`k8s` → `Kubernetes`、`glossary` → `用語集`。調査の報告は `調査`。
+科目のフォルダの名前: `itpassport` → `ITパスポート`、`fe` → `基本情報`、`sc` → `情報処理安全確保支援士`、`linuc101` → `LinuC101`、`linuc101v11` → `LinuC101v11`、`linuc102` → `LinuC102`、`linuc102v11` → `LinuC102v11`、`ccna` → `CCNA`、`aws-saa` → `AWS-SAA`、`aws-dop` → `AWS-DOP`、`terraform` → `Terraform`、`docker` → `Docker`、`k8s` → `Kubernetes`、`glossary` → `用語集`。調査の報告は `調査`。
 
 - `<Vault>` はユーザーの PC にある Vault のフォルダ。リポジトリは公開なので、実際のパス(ユーザー名を含む)はここに書かない。プロジェクトのメモリにある。分からなければユーザーに訊く。
 - Vault への書き込みは、ユーザーの PC につながっているときだけできる。つながっていなければ、その旨を報告する。
