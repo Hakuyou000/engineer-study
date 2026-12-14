@@ -211,7 +211,7 @@
 - C. `newaliases`
 - D. `sendmail -q`
 
-**問31** `LinuC102-1.09-031` Debian 系のディストリビューションで、標準の MTA として使われてきたものはどれか。
+**問31** `LinuC102-1.09-031` Debian で、標準の MTA として使われてきたものはどれか。
 
 - A. sendmail
 - B. postfix
@@ -332,7 +332,7 @@ chrony の状態を確認するには chronyc を使い、`chronyc sources` で�
 セレクタでプライオリティを指定すると、そのプライオリティ「以上」のログがすべて対象になります。そのため err に加えて、より重要な crit、alert、emerg も記録されます。
 
 - A. err だけを対象にするには、`mail.=err` のように `=` を付けます。
-- C. err より低いものを対象にするには、`mail.!err` のように `!` を付けます。
+- C. err より低いものを対象にするには、`mail.*;mail.!err` のように書きます。`!` は、前に選んだものから、指定したプライオリティ以上を外します。
 - D. すべてのプライオリティを対象にするには、`mail.*` や `mail.debug` と書きます。
 
 ### 問10 `LinuC102-1.09-010`
@@ -341,9 +341,9 @@ chrony の状態を確認するには chronyc を使い、`chronyc sources` で�
 
 **テキスト**: 3. rsyslog の設定
 
-`mail.=err` のように `=` を付けると、そのプライオリティだけが対象になります。`mail.err` は err 以上すべて、`!` は指定したもの「未満」、`none` はそのファシリティを記録しない、という意味です。
+`mail.=err` のように `=` を付けると、そのプライオリティだけが対象になります。`mail.err` は err 以上すべて、`mail.*;mail.!err` は err 未満、`none` はそのファシリティを記録しない、という意味です。
 
-- A. `mail.!err` は、err 未満(err より重要度が低いもの)です。
+- A. `!` は、前に選んだものから、指定したプライオリティ以上を外します。`mail.!err` だけでは何も選ばれず、err 未満を選ぶには `mail.*;mail.!err` と書きます。
 - B. `mail.err` は、err 以上(err、crit、alert、emerg)です。
 - D. `mail.none` は、mail ファシリティのログを記録しない設定です。
 
@@ -383,11 +383,11 @@ chrony の状態を確認するには chronyc を使い、`chronyc sources` で�
 ③ `authpriv.none` … authpriv ファシリティも記録しない。
 ④ 右側の `/var/log/messages` … 対象のログを書き込むファイル。
 
-まとめると「info 以上のすべて。ただし mail と authpriv は除く」です。info だけを指定する書き方は `*.=info`、info 未満は `*.!info` です。mail と authpriv は除外されているので、それらだけが記録されることはありません。メールと認証のログは、`/var/log/maillog` や `/var/log/secure` に分けて記録するのが一般的です。
+まとめると「info 以上のすべて。ただし mail と authpriv は除く」です。info だけを指定する書き方は `*.=info`、info 未満は `*.*;*.!info` です。mail と authpriv は除外されているので、それらだけが記録されることはありません。メールと認証のログは、`/var/log/maillog` や `/var/log/secure` に分けて記録するのが一般的です。
 
 - B. info だけを対象にするには、`*.=info` と書きます。
 - C. mail と authpriv は `none` で除外しているので、これらだけが記録されることはありません。
-- D. info 未満を対象にするには、`*.!info` と書きます。
+- D. info 未満を対象にするには、`*.*;*.!info` と書きます。
 
 ### 問14 `LinuC102-1.09-014`
 
@@ -453,9 +453,12 @@ journalctl の `-u` でユニット、`-b` で今回の起動以降を指定し�
 
 **正解**: C
 
+**入力の別解**: `last -f /var/log/btmp`
+
 **テキスト**: 2. /var/log の主なファイル
 
 lastb は、ログインに失敗した記録(`/var/log/btmp`)を表示します。last はログインした履歴、lastlog は各ユーザーが最後にログインした日時、who は現在ログインしているユーザーを表示します。
+`last -f /var/log/btmp` でも同じ記録を表示できます。Debian 13 では last と lastb が入っていないので、`lslogins --failed` を使います。
 
 - A. `last` は、ログインした履歴を表示します。失敗した記録ではありません。
 - B. `lastlog` は、各ユーザーが最後にログインした日時を表示します。
@@ -519,7 +522,7 @@ MTA は、SMTP でメールを他のサーバーへ転送する役割を持ち�
 
 **正解**: A
 
-**入力の別解**: `sendmail -bi`、`sendmail -I`、`postalias /etc/aliases`
+**入力の別解**: `sendmail -bi`、`sendmail -I`、`postalias /etc/aliases`、`postalias hash:/etc/aliases`
 
 **テキスト**: 3. /etc/aliases(メールの別名)
 
@@ -545,7 +548,7 @@ sendmail や postfix は、`/etc/aliases` そのものではなく、変換し�
 
 **正解**: A
 
-**入力の別解**: `sendmail -bp`、`postqueue -p`
+**入力の別解**: `sendmail -bp`、`postqueue -p`、`exim -bp`、`exim4 -bp`
 
 **テキスト**: 6. mailq
 
