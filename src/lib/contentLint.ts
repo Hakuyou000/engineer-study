@@ -178,3 +178,27 @@ export function lintSvg(svg: string): string[] {
   if (/<image\b/.test(svg)) out.push('svg の中に画像を埋め込まない')
   return out
 }
+
+// 2026-12-07、2026-12-16 の表記ゆれの点検で見つかった書き方。試験名と区分は空白なしにそろえた
+const NOTATION: { pattern: RegExp; message: string }[] = [
+  { pattern: /LinuC\s+レベル\s*[1-3]|LinuCレベル\s+[1-3]/, message: '「LinuCレベル1」のように空白なしで書く' },
+  { pattern: /(?<![\w.-])(?:10[12]|20[12]|30[0-4])\s+試験/, message: '「101試験」のように空白なしで書く' },
+  { pattern: /IT\s+パスポート|ＩＴパスポート/, message: '「ITパスポート」と書く' },
+  { pattern: /情報処理安全確保支援士の試験/, message: '「情報処理安全確保支援士試験」と書く' },
+  { pattern: /科目\s+[AB](?![\w])/, message: '「科目A」「科目B」と空白なしで書く' },
+]
+
+/** 教材の Markdown の、コードブロックの外の試験名の表記を検査する。見つかった行の番号(1 から)と理由を返す */
+export function lintNotation(md: string): { line: number; message: string }[] {
+  const out: { line: number; message: string }[] = []
+  let fence = false
+  md.split('\n').forEach((l, i) => {
+    if (l.startsWith('```')) {
+      fence = !fence
+      return
+    }
+    if (fence) return
+    for (const r of NOTATION) if (r.pattern.test(l)) out.push({ line: i + 1, message: r.message })
+  })
+  return out
+}

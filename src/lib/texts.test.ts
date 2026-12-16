@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import questions from '../data/questions.json'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
-import { lintSvg, lintTextDiagrams, lintTextImages } from './contentLint'
+import { lintNotation, lintSvg, lintTextDiagrams, lintTextImages } from './contentLint'
 import { PAGE_MAX, PAGE_MIN, TEXTS, findSubsection, loadText, parseTextPath, sectionNumbers, splitPages, splitSections, textFor } from './texts'
 
 describe('parseTextPath', () => {
@@ -149,6 +149,14 @@ describe('同梱のテキスト', () => {
   it('図は README の「テキストの追加」の書き方に従う', async () => {
     const found: string[] = []
     for (const t of TEXTS) for (const f of lintTextDiagrams(await loadText(t.id))) found.push(`${t.id}:${f.line} ${f.message}`)
+    expect(found).toEqual([])
+  })
+
+  it('教材の試験名の表記がそろっている(texts、content、glossary)', () => {
+    const found: string[] = []
+    const walk = (dir: string): string[] =>
+      readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : e.name.endsWith('.md') ? [`${dir}/${e.name}`] : []))
+    for (const f of ['texts', 'content', 'glossary'].flatMap(walk)) for (const x of lintNotation(readFileSync(f, 'utf8'))) found.push(`${f}:${x.line} ${x.message}`)
     expect(found).toEqual([])
   })
 
