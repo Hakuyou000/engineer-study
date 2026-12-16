@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { countByRule, lintQuestions, lintSvg, lintTextDiagrams, lintTextImages } from './contentLint'
+import { countByRule, lintNotation, lintQuestions, lintSvg, lintTextDiagrams, lintTextImages } from './contentLint'
 import type { Question } from './types'
 
 let n = 0
@@ -126,5 +126,12 @@ describe('lintSvg', () => {
   it('viewBox と title を求め、script と外の参照を禁じる', () => {
     expect(lintSvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><title>図</title><use href="#a"/></svg>')).toEqual([])
     expect(lintSvg('<svg><script>x</script><image href="a.png"/></svg>')).toHaveLength(5)
+  })
+})
+
+describe('lintNotation', () => {
+  it('試験名と区分の空白の揺れを見つけ、コードブロックの中は見ない', () => {
+    const md = ['LinuC レベル1 と 101 試験', 'LinuCレベル1 と 101試験、ランレベル 3、レベル 3', '情報処理安全確保支援士の試験では', '```text', '300 試験', '```', '科目 B と IT パスポート'].join('\n')
+    expect(lintNotation(md).map((f) => f.line)).toEqual([1, 1, 3, 7, 7])
   })
 })
