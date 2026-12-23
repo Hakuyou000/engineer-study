@@ -8,6 +8,8 @@ interface Props {
   groups: ExamStat[]
   /** 選んでいる試験。null は「すべての試験」 */
   current: string | null
+  /** まだ試験を選んでいない(初めて使うとき)。「すべての試験」に印を付けない */
+  unpicked?: boolean
   /** 問題演習と模擬試験の途中。切り替えると解いている回が消えるので、押せなくする */
   locked: boolean
   /** 試験を選んだ。今の画面のまま、試験だけを切り替える */
@@ -25,7 +27,7 @@ interface Item {
 }
 
 /** 上の帯の「試験の切り替え」。押すとその場に試験の一覧が開く */
-export function ExamSwitch({ groups, current, locked, onSelect, onToc, defaultOpen = false }: Props) {
+export function ExamSwitch({ groups, current, unpicked = false, locked, onSelect, onToc, defaultOpen = false }: Props) {
   const [open, setOpen] = useState(defaultOpen)
   const button = useRef<HTMLButtonElement>(null)
   const refs = useRef<(HTMLButtonElement | null)[]>([])
@@ -70,7 +72,7 @@ export function ExamSwitch({ groups, current, locked, onSelect, onToc, defaultOp
 
   const pick = (key: string | null) => {
     close(true)
-    if (key !== current) onSelect(key)
+    if (unpicked || key !== current) onSelect(key)
   }
 
   return (
@@ -91,7 +93,7 @@ export function ExamSwitch({ groups, current, locked, onSelect, onToc, defaultOp
           }
         }}>
         <span className="sr-only">試験: </span>
-        <span className="exam-switch-label">{current === null ? 'すべての試験' : examLabel(current)}</span>
+        <span className="exam-switch-label">{unpicked ? '試験を選ぶ' : current === null ? 'すべての試験' : examLabel(current)}</span>
         <span aria-hidden="true" className="caret" />
       </button>
       {open && (
@@ -110,9 +112,9 @@ export function ExamSwitch({ groups, current, locked, onSelect, onToc, defaultOp
                     refs.current[i] = el
                   }}
                   role="menuitemradio"
-                  aria-checked={it.key === current}
+                  aria-checked={!unpicked && it.key === current}
                   tabIndex={-1}
-                  className={it.key === current ? 'exam-menu-item on' : 'exam-menu-item'}
+                  className={!unpicked && it.key === current ? 'exam-menu-item on' : 'exam-menu-item'}
                   onClick={() => pick(it.key)}>
                   <span className={`lamp ${st}`} aria-hidden="true" />
                   <span className="exam-menu-name">{it.label}</span>
