@@ -1,4 +1,4 @@
-// ITパスポート試験 シラバス案 Ver.0.1(IPA、2026 年 8 月掲載)の中分類ごとの用語例。公式は配点を出していないので weight は null
+// ITパスポート試験 シラバス案 Ver.2.0.2(IPA、2026-12-22 掲載。用語例は Ver.0.1 と同じ)の中分類ごとの用語例。公式は配点を出していないので weight は null
 import type { Table } from '../types'
 
 export const exam = 'ITPassport'
