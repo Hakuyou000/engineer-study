@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" role="img" aria-labelledby="t">
+<title id="t">DFD の例(注文の受付と出荷)</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a666b"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="380" y="28" text-anchor="middle" font-size="18" fill="#1c2427" font-weight="bold">DFD の例(注文の受付と出荷)</text>
+<rect x="20" y="110" width="90" height="50" rx="0" fill="#fdf3e1" stroke="#b45309" stroke-width="2"/>
+<text x="65" y="140" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">顧客</text>
+<rect x="650" y="110" width="90" height="50" rx="0" fill="#fdf3e1" stroke="#b45309" stroke-width="2"/>
+<text x="695" y="140" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">倉庫</text>
+<circle cx="260" cy="135" r="52" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<text x="260" y="131" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">注文を</text>
+<text x="260" y="150" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">受け付ける</text>
+<circle cx="510" cy="135" r="52" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<text x="510" y="131" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">出荷を</text>
+<text x="510" y="150" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">指示する</text>
+<line x1="110" y1="135" x2="205" y2="135" stroke="#5a666b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="158" y="125" text-anchor="middle" font-size="14" fill="#1c2427">注文</text>
+<line x1="562" y1="135" x2="647" y2="135" stroke="#5a666b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="605" y="125" text-anchor="middle" font-size="14" fill="#1c2427">出荷指示</text>
+<rect x="325" y="247" width="120" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="0"/>
+<line x1="320" y1="245" x2="450" y2="245" stroke="#0f766e" stroke-width="2.5"/>
+<line x1="320" y1="285" x2="450" y2="285" stroke="#0f766e" stroke-width="2.5"/>
+<text x="385" y="270" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">注文データ</text>
+<line x1="290" y1="179" x2="345" y2="240" stroke="#5a666b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="300" y="222" text-anchor="end" font-size="14" fill="#1c2427">受注の内容</text>
+<line x1="425" y1="240" x2="480" y2="179" stroke="#5a666b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="470" y="222" text-anchor="start" font-size="14" fill="#1c2427">出荷する注文</text>
+<circle cx="60" cy="325" r="9" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<text x="76" y="330" text-anchor="start" font-size="14" fill="#1c2427">処理</text>
+<line x1="150" y1="319" x2="180" y2="319" stroke="#0f766e" stroke-width="2.5"/>
+<line x1="150" y1="331" x2="180" y2="331" stroke="#0f766e" stroke-width="2.5"/>
+<text x="188" y="330" text-anchor="start" font-size="14" fill="#1c2427">データストア(保存場所)</text>
+<rect x="385" y="316" width="22" height="18" rx="0" fill="#fdf3e1" stroke="#b45309" stroke-width="2"/>
+<text x="415" y="330" text-anchor="start" font-size="14" fill="#1c2427">源泉と吸収(外部)</text>
+<line x1="570" y1="325" x2="605" y2="325" stroke="#5a666b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="613" y="330" text-anchor="start" font-size="14" fill="#1c2427">データの流れ</text>
+</g>
+</svg>

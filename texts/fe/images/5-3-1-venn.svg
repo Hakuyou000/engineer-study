@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" width="720" height="410" role="img" aria-labelledby="t">
+<title id="t">ベン図(色の付いた部分が、式の表す範囲)</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a666b"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><clipPath id="c0"><circle cx="100" cy="108" r="40"/></clipPath><clipPath id="c1"><circle cx="335" cy="108" r="40"/></clipPath><clipPath id="c2"><circle cx="570" cy="108" r="40"/></clipPath><clipPath id="c3"><circle cx="100" cy="278" r="40"/></clipPath><clipPath id="c4"><circle cx="335" cy="278" r="40"/></clipPath><clipPath id="c5"><circle cx="570" cy="278" r="40"/></clipPath></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="360" y="28" text-anchor="middle" font-size="18" fill="#1c2427" font-weight="bold">ベン図(色の付いた部分が、式の表す範囲)</text>
+<circle cx="100" cy="108" r="40" fill="#8fcabf" /><circle cx="150" cy="108" r="40" fill="#8fcabf" />
+<rect x="20" y="50" width="210" height="116" rx="0" fill="none" stroke="#5a666b" stroke-width="1.5"/>
+<circle cx="100" cy="108" r="40" fill="none" stroke="#1c2427" stroke-width="2"/>
+<circle cx="150" cy="108" r="40" fill="none" stroke="#1c2427" stroke-width="2"/>
+<text x="78" y="113" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">A</text>
+<text x="172" y="113" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">B</text>
+<text x="125" y="186" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">A OR B(和集合)</text>
+<circle cx="385" cy="108" r="40" fill="#8fcabf" clip-path="url(#c1)"/>
+<rect x="255" y="50" width="210" height="116" rx="0" fill="none" stroke="#5a666b" stroke-width="1.5"/>
+<circle cx="335" cy="108" r="40" fill="none" stroke="#1c2427" stroke-width="2"/>
+<circle cx="385" cy="108" r="40" fill="none" stroke="#1c2427" stroke-width="2"/>
+<text x="313" y="113" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">A</text>
+<text x="407" y="113" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">B</text>
+<text x="360" y="186" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">A AND B(積集合)</text>
+<circle cx="570" cy="108" r="40" fill="#8fcabf" /><circle cx="620" cy="108" r="40" fill="#8fcabf" /><circle cx="620" cy="108" r="40" fill="#ffffff" clip-path="url(#c2)"/>
+<rect x="490" y="50" width="210" height="116" rx="0" fill="none" stroke="#5a666b" stroke-width="1.5"/>
+<circle cx="570" cy="108" r="40" fill="none" stroke="#1c2427" stroke-width="2"/>
+<circle cx="620" cy="108" r="40" fill="none" stroke="#1c2427" stroke-width="2"/>
+<text x="548" y="113" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">A</text>
+<text x="642" y="113" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">B</text>
+<text x="595" y="186" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">A XOR B(排他的論理和)</text>
+<rect x="20" y="220" width="210" height="116" fill="#8fcabf"/><circle cx="100" cy="278" r="40" fill="#ffffff" />
+<rect x="20" y="220" width="210" height="116" rx="0" fill="none" stroke="#5a666b" stroke-width="1.5"/>
+<circle cx="100" cy="278" r="40" fill="none" stroke="#1c2427" stroke-width="2"/>
+<circle cx="150" cy="278" r="40" fill="none" stroke="#1c2427" stroke-width="2"/>
+<text x="78" y="283" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">A</text>
+<text x="172" y="283" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">B</text>
+<text x="125" y="356" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">NOT A(補集合)</text>
+<rect x="255" y="220" width="210" height="116" fill="#8fcabf"/><circle cx="335" cy="278" r="40" fill="#ffffff" /><circle cx="385" cy="278" r="40" fill="#ffffff" />
+<rect x="255" y="220" width="210" height="116" rx="0" fill="none" stroke="#5a666b" stroke-width="1.5"/>
+<circle cx="335" cy="278" r="40" fill="none" stroke="#1c2427" stroke-width="2"/>
+<circle cx="385" cy="278" r="40" fill="none" stroke="#1c2427" stroke-width="2"/>
+<text x="313" y="283" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">A</text>
+<text x="407" y="283" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">B</text>
+<text x="360" y="356" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">NOT (A OR B)</text>
+<text x="360" y="374" text-anchor="middle" font-size="14" fill="#1c2427">= (NOT A) AND (NOT B)</text>
+<rect x="490" y="220" width="210" height="116" fill="#8fcabf"/><circle cx="620" cy="278" r="40" fill="#ffffff" clip-path="url(#c5)"/>
+<rect x="490" y="220" width="210" height="116" rx="0" fill="none" stroke="#5a666b" stroke-width="1.5"/>
+<circle cx="570" cy="278" r="40" fill="none" stroke="#1c2427" stroke-width="2"/>
+<circle cx="620" cy="278" r="40" fill="none" stroke="#1c2427" stroke-width="2"/>
+<text x="548" y="283" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">A</text>
+<text x="642" y="283" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">B</text>
+<text x="595" y="356" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">NOT (A AND B)</text>
+<text x="595" y="374" text-anchor="middle" font-size="14" fill="#1c2427">= (NOT A) OR (NOT B)</text>
+<text x="360" y="398" text-anchor="middle" font-size="14" fill="#1c2427">四角の枠は全体の集合です。</text>
+</g>
+</svg>

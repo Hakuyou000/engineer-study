@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" width="720" height="540" role="img" aria-labelledby="t">
+<title id="t">グラフの種類と見え方(値は例)</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a666b"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="360" y="28" text-anchor="middle" font-size="18" fill="#1c2427" font-weight="bold">グラフの種類と見え方(値は例)</text>
+<rect x="20" y="45" width="330" height="225" rx="8" fill="#ffffff" stroke="#c9d1d4" stroke-width="1.5"/>
+<text x="185" y="69" text-anchor="middle" font-size="15" fill="#0f766e" font-weight="bold">棒グラフ</text>
+<text x="185" y="257" text-anchor="middle" font-size="14" fill="#1c2427">支店ごとの売上のように、量を比べる</text>
+<line x1="65" y1="215" x2="315" y2="215" stroke="#5a666b" stroke-width="2"/>
+<rect x="82" y="95" width="36" height="120" rx="0" fill="#8fcabf" stroke="#0f766e" stroke-width="1.5"/>
+<text x="100" y="233" text-anchor="middle" font-size="14" fill="#1c2427">東京</text>
+<rect x="142" y="130" width="36" height="85" rx="0" fill="#8fcabf" stroke="#0f766e" stroke-width="1.5"/>
+<text x="160" y="233" text-anchor="middle" font-size="14" fill="#1c2427">大阪</text>
+<rect x="202" y="155" width="36" height="60" rx="0" fill="#8fcabf" stroke="#0f766e" stroke-width="1.5"/>
+<text x="220" y="233" text-anchor="middle" font-size="14" fill="#1c2427">名古屋</text>
+<rect x="262" y="170" width="36" height="45" rx="0" fill="#8fcabf" stroke="#0f766e" stroke-width="1.5"/>
+<text x="280" y="233" text-anchor="middle" font-size="14" fill="#1c2427">福岡</text>
+<rect x="370" y="45" width="330" height="225" rx="8" fill="#ffffff" stroke="#c9d1d4" stroke-width="1.5"/>
+<text x="535" y="69" text-anchor="middle" font-size="15" fill="#0f766e" font-weight="bold">折れ線グラフ</text>
+<text x="535" y="257" text-anchor="middle" font-size="14" fill="#1c2427">月ごとの売上のように、推移を見る</text>
+<line x1="415" y1="215" x2="665" y2="215" stroke="#5a666b" stroke-width="2"/>
+<line x1="415" y1="215" x2="415" y2="90" stroke="#5a666b" stroke-width="2"/>
+<path d="M435,170 L477,155 L519,162 L561,135 L603,120 L645,98" fill="none" stroke="#0f766e" stroke-width="2.5" />
+<circle cx="435" cy="170" r="4" fill="#0f766e" stroke="#0f766e" stroke-width="1"/>
+<text x="435" y="233" text-anchor="middle" font-size="14" fill="#1c2427">1 月</text>
+<circle cx="477" cy="155" r="4" fill="#0f766e" stroke="#0f766e" stroke-width="1"/>
+<text x="477" y="233" text-anchor="middle" font-size="14" fill="#1c2427">2 月</text>
+<circle cx="519" cy="162" r="4" fill="#0f766e" stroke="#0f766e" stroke-width="1"/>
+<text x="519" y="233" text-anchor="middle" font-size="14" fill="#1c2427">3 月</text>
+<circle cx="561" cy="135" r="4" fill="#0f766e" stroke="#0f766e" stroke-width="1"/>
+<text x="561" y="233" text-anchor="middle" font-size="14" fill="#1c2427">4 月</text>
+<circle cx="603" cy="120" r="4" fill="#0f766e" stroke="#0f766e" stroke-width="1"/>
+<text x="603" y="233" text-anchor="middle" font-size="14" fill="#1c2427">5 月</text>
+<circle cx="645" cy="98" r="4" fill="#0f766e" stroke="#0f766e" stroke-width="1"/>
+<text x="645" y="233" text-anchor="middle" font-size="14" fill="#1c2427">6 月</text>
+<rect x="20" y="285" width="330" height="225" rx="8" fill="#ffffff" stroke="#c9d1d4" stroke-width="1.5"/>
+<text x="185" y="309" text-anchor="middle" font-size="15" fill="#0f766e" font-weight="bold">ヒートマップ</text>
+<text x="185" y="497" text-anchor="middle" font-size="14" fill="#1c2427">混んでいるほど、濃い色で表す</text>
+<text x="128" y="337" text-anchor="middle" font-size="14" fill="#1c2427">月</text>
+<text x="170" y="337" text-anchor="middle" font-size="14" fill="#1c2427">火</text>
+<text x="212" y="337" text-anchor="middle" font-size="14" fill="#1c2427">水</text>
+<text x="254" y="337" text-anchor="middle" font-size="14" fill="#1c2427">木</text>
+<text x="296" y="337" text-anchor="middle" font-size="14" fill="#1c2427">金</text>
+<text x="90" y="367" text-anchor="middle" font-size="14" fill="#1c2427">朝</text>
+<rect x="107" y="345" width="42" height="38" rx="0" fill="#eef6f4" stroke="#ffffff" stroke-width="2"/>
+<rect x="149" y="345" width="42" height="38" rx="0" fill="#c5e3dd" stroke="#ffffff" stroke-width="2"/>
+<rect x="191" y="345" width="42" height="38" rx="0" fill="#c5e3dd" stroke="#ffffff" stroke-width="2"/>
+<rect x="233" y="345" width="42" height="38" rx="0" fill="#c5e3dd" stroke="#ffffff" stroke-width="2"/>
+<rect x="275" y="345" width="42" height="38" rx="0" fill="#8fcabf" stroke="#ffffff" stroke-width="2"/>
+<text x="90" y="407" text-anchor="middle" font-size="14" fill="#1c2427">昼</text>
+<rect x="107" y="385" width="42" height="38" rx="0" fill="#c5e3dd" stroke="#ffffff" stroke-width="2"/>
+<rect x="149" y="385" width="42" height="38" rx="0" fill="#8fcabf" stroke="#ffffff" stroke-width="2"/>
+<rect x="191" y="385" width="42" height="38" rx="0" fill="#c5e3dd" stroke="#ffffff" stroke-width="2"/>
+<rect x="233" y="385" width="42" height="38" rx="0" fill="#8fcabf" stroke="#ffffff" stroke-width="2"/>
+<rect x="275" y="385" width="42" height="38" rx="0" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>
+<text x="90" y="447" text-anchor="middle" font-size="14" fill="#1c2427">夜</text>
+<rect x="107" y="425" width="42" height="38" rx="0" fill="#8fcabf" stroke="#ffffff" stroke-width="2"/>
+<rect x="149" y="425" width="42" height="38" rx="0" fill="#45a090" stroke="#ffffff" stroke-width="2"/>
+<rect x="191" y="425" width="42" height="38" rx="0" fill="#8fcabf" stroke="#ffffff" stroke-width="2"/>
+<rect x="233" y="425" width="42" height="38" rx="0" fill="#45a090" stroke="#ffffff" stroke-width="2"/>
+<rect x="275" y="425" width="42" height="38" rx="0" fill="#45a090" stroke="#ffffff" stroke-width="2"/>
+<rect x="370" y="285" width="330" height="225" rx="8" fill="#ffffff" stroke="#c9d1d4" stroke-width="1.5"/>
+<text x="535" y="309" text-anchor="middle" font-size="15" fill="#0f766e" font-weight="bold">レーダーチャート</text>
+<text x="535" y="497" text-anchor="middle" font-size="14" fill="#1c2427">5 教科の点数のように、バランスを見る</text>
+<path d="M535.0,387.0 L554.0,400.8 L546.8,423.2 L523.2,423.2 L516.0,400.8 Z" fill="none" stroke="#c9d1d4" stroke-width="1.2" />
+<path d="M535.0,367.0 L573.0,394.6 L558.5,439.4 L511.5,439.4 L497.0,394.6 Z" fill="none" stroke="#c9d1d4" stroke-width="1.2" />
+<path d="M535.0,347.0 L592.1,388.5 L570.3,455.5 L499.7,455.5 L477.9,388.5 Z" fill="none" stroke="#c9d1d4" stroke-width="1.2" />
+<line x1="535" y1="407" x2="535" y2="347" stroke="#c9d1d4" stroke-width="1.2"/>
+<text x="535" y="341" text-anchor="middle" font-size="14" fill="#1c2427">国語</text>
+<line x1="535" y1="407" x2="592.063" y2="388.459" stroke="#c9d1d4" stroke-width="1.2"/>
+<text x="612.063" y="391.459" text-anchor="middle" font-size="14" fill="#1c2427">数学</text>
+<line x1="535" y1="407" x2="570.267" y2="455.541" stroke="#c9d1d4" stroke-width="1.2"/>
+<text x="588.267" y="469.541" text-anchor="middle" font-size="14" fill="#1c2427">理科</text>
+<line x1="535" y1="407" x2="499.733" y2="455.541" stroke="#c9d1d4" stroke-width="1.2"/>
+<text x="481.733" y="469.541" text-anchor="middle" font-size="14" fill="#1c2427">社会</text>
+<line x1="535" y1="407" x2="477.937" y2="388.459" stroke="#c9d1d4" stroke-width="1.2"/>
+<text x="457.937" y="391.459" text-anchor="middle" font-size="14" fill="#1c2427">英語</text>
+<path d="M535.0,353.0 L563.5,397.7 L557.3,437.7 L505.6,447.5 L481.7,389.7 Z" fill="#8fcabf" stroke="#0f766e" stroke-width="2.5" fill-opacity="0.5"/>
+</g>
+</svg>

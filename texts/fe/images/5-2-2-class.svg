@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 390" width="700" height="390" role="img" aria-labelledby="t">
+<title id="t">クラス図の例(会員と注文)</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a666b"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="350" y="28" text-anchor="middle" font-size="18" fill="#1c2427" font-weight="bold">クラス図の例(会員と注文)</text>
+<rect x="140" y="55" width="170" height="30" rx="0" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<text x="225" y="76" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">会員</text>
+<rect x="140" y="85" width="170" height="52" rx="0" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="150" y="105" text-anchor="start" font-size="14" fill="#1c2427">会員番号</text>
+<text x="150" y="127" text-anchor="start" font-size="14" fill="#1c2427">氏名</text>
+<rect x="140" y="137" width="170" height="30" rx="0" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="150" y="157" text-anchor="start" font-size="14" fill="#1c2427">注文する()</text>
+<rect x="480" y="55" width="170" height="30" rx="0" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<text x="565" y="76" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">注文</text>
+<rect x="480" y="85" width="170" height="52" rx="0" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="490" y="105" text-anchor="start" font-size="14" fill="#1c2427">注文番号</text>
+<text x="490" y="127" text-anchor="start" font-size="14" fill="#1c2427">注文日</text>
+<rect x="480" y="137" width="170" height="30" rx="0" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="490" y="157" text-anchor="start" font-size="14" fill="#1c2427">取り消す()</text>
+<rect x="30" y="260" width="170" height="30" rx="0" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<text x="115" y="281" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">個人会員</text>
+<rect x="30" y="290" width="170" height="30" rx="0" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="40" y="310" text-anchor="start" font-size="14" fill="#1c2427">生年月日</text>
+<rect x="30" y="320" width="170" height="8" rx="0" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<rect x="250" y="260" width="170" height="30" rx="0" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<text x="335" y="281" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">法人会員</text>
+<rect x="250" y="290" width="170" height="30" rx="0" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="260" y="310" text-anchor="start" font-size="14" fill="#1c2427">会社名</text>
+<rect x="250" y="320" width="170" height="8" rx="0" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<line x1="310" y1="112" x2="480" y2="112" stroke="#5a666b" stroke-width="2"/>
+<text x="322" y="105" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">1</text>
+<text x="462" y="105" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">0..*</text>
+<path d="M225,168 L214,190 L236,190 Z" fill="#ffffff" stroke="#5a666b" stroke-width="2" />
+<path d="M225,190 V222 M115,260 V222 H335 V260" fill="none" stroke="#5a666b" stroke-width="2" />
+<text x="248" y="206" text-anchor="start" font-size="14" fill="#b45309" font-weight="bold">継承(汎化)</text>
+<text x="490" y="205" text-anchor="start" font-size="14" fill="#1c2427">上から、クラス名、</text>
+<text x="490" y="227" text-anchor="start" font-size="14" fill="#1c2427">属性、操作(メソッド)</text>
+<text x="350" y="372" text-anchor="middle" font-size="14" fill="#1c2427">0..* は 0 以上の数です。白い三角は、継承の元(スーパークラス)を指します。</text>
+</g>
+</svg>

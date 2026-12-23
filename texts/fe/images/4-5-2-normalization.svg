@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 560" width="770" height="560" role="img" aria-labelledby="t">
+<title id="t">正規化で表を分ける例</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a666b"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="385" y="28" text-anchor="middle" font-size="18" fill="#1c2427" font-weight="bold">正規化で表を分ける例</text>
+<text x="20" y="62" text-anchor="start" font-size="15" fill="#0f766e" font-weight="bold">第 2 正規形にする: 主キーの一部だけで決まる項目を分ける</text>
+<text x="20" y="92" text-anchor="start" font-size="15" fill="#1c2427" font-weight="bold">注文明細(分ける前)</text>
+<rect x="20" y="100" width="80" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="60" y="118" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">注文番号</text>
+<line x1="32" y1="122" x2="88" y2="122" stroke="#1c2427" stroke-width="1.2"/>
+<rect x="20" y="126" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="60" y="144" text-anchor="middle" font-size="14" fill="#1c2427">1001</text>
+<rect x="20" y="152" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="60" y="170" text-anchor="middle" font-size="14" fill="#1c2427">1001</text>
+<rect x="20" y="178" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="60" y="196" text-anchor="middle" font-size="14" fill="#1c2427">1002</text>
+<rect x="100" y="100" width="90" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="145" y="118" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">商品コード</text>
+<line x1="110" y1="122" x2="180" y2="122" stroke="#1c2427" stroke-width="1.2"/>
+<rect x="100" y="126" width="90" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="145" y="144" text-anchor="middle" font-size="14" fill="#1c2427">P01</text>
+<rect x="100" y="152" width="90" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="145" y="170" text-anchor="middle" font-size="14" fill="#1c2427">P02</text>
+<rect x="100" y="178" width="90" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="145" y="196" text-anchor="middle" font-size="14" fill="#1c2427">P01</text>
+<rect x="190" y="100" width="80" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="230" y="118" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">商品名</text>
+<rect x="190" y="126" width="80" height="26" rx="0" fill="#fdf3e1" stroke="#5a666b" stroke-width="1.5"/>
+<text x="230" y="144" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">ペン</text>
+<rect x="190" y="152" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="230" y="170" text-anchor="middle" font-size="14" fill="#1c2427">ノート</text>
+<rect x="190" y="178" width="80" height="26" rx="0" fill="#fdf3e1" stroke="#5a666b" stroke-width="1.5"/>
+<text x="230" y="196" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">ペン</text>
+<rect x="270" y="100" width="55" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="297.5" y="118" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">数量</text>
+<rect x="270" y="126" width="55" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="297.5" y="144" text-anchor="middle" font-size="14" fill="#1c2427">10</text>
+<rect x="270" y="152" width="55" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="297.5" y="170" text-anchor="middle" font-size="14" fill="#1c2427">5</text>
+<rect x="270" y="178" width="55" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="297.5" y="196" text-anchor="middle" font-size="14" fill="#1c2427">3</text>
+<line x1="335" y1="152" x2="375" y2="152" stroke="#b45309" stroke-width="3" marker-end="url(#arrowO)"/>
+<text x="390" y="92" text-anchor="start" font-size="15" fill="#1c2427" font-weight="bold">注文明細</text>
+<rect x="390" y="100" width="75" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="427.5" y="118" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">注文番号</text>
+<line x1="399.5" y1="122" x2="455.5" y2="122" stroke="#1c2427" stroke-width="1.2"/>
+<rect x="390" y="126" width="75" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="427.5" y="144" text-anchor="middle" font-size="14" fill="#1c2427">1001</text>
+<rect x="390" y="152" width="75" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="427.5" y="170" text-anchor="middle" font-size="14" fill="#1c2427">1001</text>
+<rect x="390" y="178" width="75" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="427.5" y="196" text-anchor="middle" font-size="14" fill="#1c2427">1002</text>
+<rect x="465" y="100" width="85" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="507.5" y="118" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">商品コード</text>
+<line x1="472.5" y1="122" x2="542.5" y2="122" stroke="#1c2427" stroke-width="1.2"/>
+<rect x="465" y="126" width="85" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="507.5" y="144" text-anchor="middle" font-size="14" fill="#1c2427">P01</text>
+<rect x="465" y="152" width="85" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="507.5" y="170" text-anchor="middle" font-size="14" fill="#1c2427">P02</text>
+<rect x="465" y="178" width="85" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="507.5" y="196" text-anchor="middle" font-size="14" fill="#1c2427">P01</text>
+<rect x="550" y="100" width="45" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="572.5" y="118" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">数量</text>
+<rect x="550" y="126" width="45" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="572.5" y="144" text-anchor="middle" font-size="14" fill="#1c2427">10</text>
+<rect x="550" y="152" width="45" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="572.5" y="170" text-anchor="middle" font-size="14" fill="#1c2427">5</text>
+<rect x="550" y="178" width="45" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="572.5" y="196" text-anchor="middle" font-size="14" fill="#1c2427">3</text>
+<text x="605" y="92" text-anchor="start" font-size="15" fill="#1c2427" font-weight="bold">商品</text>
+<rect x="605" y="100" width="80" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="645" y="118" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">商品コード</text>
+<line x1="610" y1="122" x2="680" y2="122" stroke="#1c2427" stroke-width="1.2"/>
+<rect x="605" y="126" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="645" y="144" text-anchor="middle" font-size="14" fill="#1c2427">P01</text>
+<rect x="605" y="152" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="645" y="170" text-anchor="middle" font-size="14" fill="#1c2427">P02</text>
+<rect x="685" y="100" width="65" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="717.5" y="118" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">商品名</text>
+<rect x="685" y="126" width="65" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="717.5" y="144" text-anchor="middle" font-size="14" fill="#1c2427">ペン</text>
+<rect x="685" y="152" width="65" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="717.5" y="170" text-anchor="middle" font-size="14" fill="#1c2427">ノート</text>
+<text x="20" y="232" text-anchor="start" font-size="14" fill="#1c2427">商品名は、商品コードだけで決まります。「ペン」が 2 回出てきます。</text>
+<line x1="20" y1="258" x2="750" y2="258" stroke="#5a666b" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="20" y="292" text-anchor="start" font-size="15" fill="#0f766e" font-weight="bold">第 3 正規形にする: 主キー以外の項目で決まる項目を分ける</text>
+<text x="20" y="322" text-anchor="start" font-size="15" fill="#1c2427" font-weight="bold">社員(分ける前)</text>
+<rect x="20" y="330" width="80" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="60" y="348" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">社員番号</text>
+<line x1="32" y1="352" x2="88" y2="352" stroke="#1c2427" stroke-width="1.2"/>
+<rect x="20" y="356" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="60" y="374" text-anchor="middle" font-size="14" fill="#1c2427">E1</text>
+<rect x="20" y="382" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="60" y="400" text-anchor="middle" font-size="14" fill="#1c2427">E2</text>
+<rect x="20" y="408" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="60" y="426" text-anchor="middle" font-size="14" fill="#1c2427">E3</text>
+<rect x="100" y="330" width="55" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="127.5" y="348" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">氏名</text>
+<rect x="100" y="356" width="55" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="127.5" y="374" text-anchor="middle" font-size="14" fill="#1c2427">佐藤</text>
+<rect x="100" y="382" width="55" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="127.5" y="400" text-anchor="middle" font-size="14" fill="#1c2427">鈴木</text>
+<rect x="100" y="408" width="55" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="127.5" y="426" text-anchor="middle" font-size="14" fill="#1c2427">田中</text>
+<rect x="155" y="330" width="90" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="200" y="348" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">部署コード</text>
+<rect x="155" y="356" width="90" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="200" y="374" text-anchor="middle" font-size="14" fill="#1c2427">D1</text>
+<rect x="155" y="382" width="90" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="200" y="400" text-anchor="middle" font-size="14" fill="#1c2427">D2</text>
+<rect x="155" y="408" width="90" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="200" y="426" text-anchor="middle" font-size="14" fill="#1c2427">D1</text>
+<rect x="245" y="330" width="75" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="282.5" y="348" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">部署名</text>
+<rect x="245" y="356" width="75" height="26" rx="0" fill="#fdf3e1" stroke="#5a666b" stroke-width="1.5"/>
+<text x="282.5" y="374" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">営業部</text>
+<rect x="245" y="382" width="75" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="282.5" y="400" text-anchor="middle" font-size="14" fill="#1c2427">開発部</text>
+<rect x="245" y="408" width="75" height="26" rx="0" fill="#fdf3e1" stroke="#5a666b" stroke-width="1.5"/>
+<text x="282.5" y="426" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">営業部</text>
+<line x1="335" y1="382" x2="375" y2="382" stroke="#b45309" stroke-width="3" marker-end="url(#arrowO)"/>
+<text x="390" y="322" text-anchor="start" font-size="15" fill="#1c2427" font-weight="bold">社員</text>
+<rect x="390" y="330" width="75" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="427.5" y="348" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">社員番号</text>
+<line x1="399.5" y1="352" x2="455.5" y2="352" stroke="#1c2427" stroke-width="1.2"/>
+<rect x="390" y="356" width="75" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="427.5" y="374" text-anchor="middle" font-size="14" fill="#1c2427">E1</text>
+<rect x="390" y="382" width="75" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="427.5" y="400" text-anchor="middle" font-size="14" fill="#1c2427">E2</text>
+<rect x="390" y="408" width="75" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="427.5" y="426" text-anchor="middle" font-size="14" fill="#1c2427">E3</text>
+<rect x="465" y="330" width="45" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="487.5" y="348" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">氏名</text>
+<rect x="465" y="356" width="45" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="487.5" y="374" text-anchor="middle" font-size="14" fill="#1c2427">佐藤</text>
+<rect x="465" y="382" width="45" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="487.5" y="400" text-anchor="middle" font-size="14" fill="#1c2427">鈴木</text>
+<rect x="465" y="408" width="45" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="487.5" y="426" text-anchor="middle" font-size="14" fill="#1c2427">田中</text>
+<rect x="510" y="330" width="85" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="552.5" y="348" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">部署コード</text>
+<rect x="510" y="356" width="85" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="552.5" y="374" text-anchor="middle" font-size="14" fill="#1c2427">D1</text>
+<rect x="510" y="382" width="85" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="552.5" y="400" text-anchor="middle" font-size="14" fill="#1c2427">D2</text>
+<rect x="510" y="408" width="85" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="552.5" y="426" text-anchor="middle" font-size="14" fill="#1c2427">D1</text>
+<text x="605" y="322" text-anchor="start" font-size="15" fill="#1c2427" font-weight="bold">部署</text>
+<rect x="605" y="330" width="80" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="645" y="348" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">部署コード</text>
+<line x1="610" y1="352" x2="680" y2="352" stroke="#1c2427" stroke-width="1.2"/>
+<rect x="605" y="356" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="645" y="374" text-anchor="middle" font-size="14" fill="#1c2427">D1</text>
+<rect x="605" y="382" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="645" y="400" text-anchor="middle" font-size="14" fill="#1c2427">D2</text>
+<rect x="685" y="330" width="65" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="717.5" y="348" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">部署名</text>
+<rect x="685" y="356" width="65" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="717.5" y="374" text-anchor="middle" font-size="14" fill="#1c2427">営業部</text>
+<rect x="685" y="382" width="65" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="717.5" y="400" text-anchor="middle" font-size="14" fill="#1c2427">開発部</text>
+<text x="20" y="462" text-anchor="start" font-size="14" fill="#1c2427">部署名は、部署コードで決まります。「営業部」が 2 回出てきます。</text>
+<text x="20" y="500" text-anchor="start" font-size="14" fill="#1c2427">下線は主キーです。色の付いた値が、重複しています。</text>
+<text x="20" y="524" text-anchor="start" font-size="14" fill="#1c2427">分けた後は、商品名や部署名を直す場所が 1 か所になり、直し忘れによる矛盾を防げます。</text>
+<text x="20" y="548" text-anchor="start" font-size="14" fill="#1c2427">表の値は例です。</text>
+</g>
+</svg>

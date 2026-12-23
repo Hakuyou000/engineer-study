@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340" role="img" aria-labelledby="t">
+<title id="t">論理回路の記号</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a666b"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="350" y="28" text-anchor="middle" font-size="18" fill="#1c2427" font-weight="bold">論理回路の記号</text>
+<line x1="70" y1="97" x2="97" y2="97" stroke="#5a666b" stroke-width="2"/>
+<line x1="70" y1="123" x2="97" y2="123" stroke="#5a666b" stroke-width="2"/>
+<path d="M97,82 H129 A28,28 0 0 1 129,138 H97 Z" fill="#e1efec" stroke="#0f766e" stroke-width="2.5" />
+<line x1="157" y1="110" x2="191" y2="110" stroke="#5a666b" stroke-width="2"/>
+<text x="125" y="68" text-anchor="middle" font-size="16" fill="#1c2427" font-weight="bold">AND</text>
+<text x="125" y="164" text-anchor="middle" font-size="14" fill="#1c2427">どちらも 1 なら 1</text>
+<line x1="295" y1="97" x2="328" y2="97" stroke="#5a666b" stroke-width="2"/>
+<line x1="295" y1="123" x2="328" y2="123" stroke="#5a666b" stroke-width="2"/>
+<path d="M322,82 H336 Q366,84 382,110 Q366,136 336,138 H322 Q336,110 322,82 Z" fill="#e1efec" stroke="#0f766e" stroke-width="2.5" />
+<line x1="382" y1="110" x2="416" y2="110" stroke="#5a666b" stroke-width="2"/>
+<text x="350" y="68" text-anchor="middle" font-size="16" fill="#1c2427" font-weight="bold">OR</text>
+<text x="350" y="164" text-anchor="middle" font-size="14" fill="#1c2427">1 つでも 1 なら 1</text>
+<line x1="520" y1="97" x2="544" y2="97" stroke="#5a666b" stroke-width="2"/>
+<line x1="520" y1="123" x2="544" y2="123" stroke="#5a666b" stroke-width="2"/>
+<path d="M547,82 H561 Q591,84 607,110 Q591,136 561,138 H547 Q561,110 547,82 Z" fill="#e1efec" stroke="#0f766e" stroke-width="2.5" />
+<path d="M538,82 Q552,110 538,138" fill="none" stroke="#0f766e" stroke-width="2.5" />
+<line x1="607" y1="110" x2="641" y2="110" stroke="#5a666b" stroke-width="2"/>
+<text x="575" y="68" text-anchor="middle" font-size="16" fill="#1c2427" font-weight="bold">XOR</text>
+<text x="575" y="164" text-anchor="middle" font-size="14" fill="#1c2427">2 つが異なれば 1</text>
+<line x1="70" y1="232" x2="97" y2="232" stroke="#5a666b" stroke-width="2"/>
+<line x1="70" y1="258" x2="97" y2="258" stroke="#5a666b" stroke-width="2"/>
+<path d="M97,217 H129 A28,28 0 0 1 129,273 H97 Z" fill="#e1efec" stroke="#0f766e" stroke-width="2.5" />
+<circle cx="163" cy="245" r="6" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+<line x1="169" y1="245" x2="191" y2="245" stroke="#5a666b" stroke-width="2"/>
+<text x="125" y="203" text-anchor="middle" font-size="16" fill="#1c2427" font-weight="bold">NAND</text>
+<text x="125" y="299" text-anchor="middle" font-size="14" fill="#1c2427">どちらも 1 のとき以外は 1</text>
+<line x1="295" y1="232" x2="328" y2="232" stroke="#5a666b" stroke-width="2"/>
+<line x1="295" y1="258" x2="328" y2="258" stroke="#5a666b" stroke-width="2"/>
+<path d="M322,217 H336 Q366,219 382,245 Q366,271 336,273 H322 Q336,245 322,217 Z" fill="#e1efec" stroke="#0f766e" stroke-width="2.5" />
+<circle cx="388" cy="245" r="6" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+<line x1="394" y1="245" x2="416" y2="245" stroke="#5a666b" stroke-width="2"/>
+<text x="350" y="203" text-anchor="middle" font-size="16" fill="#1c2427" font-weight="bold">NOR</text>
+<text x="350" y="299" text-anchor="middle" font-size="14" fill="#1c2427">どちらも 0 なら 1</text>
+<line x1="520" y1="245" x2="547" y2="245" stroke="#5a666b" stroke-width="2"/>
+<path d="M547,219 L607,245 L547,271 Z" fill="#e1efec" stroke="#0f766e" stroke-width="2.5" />
+<circle cx="613" cy="245" r="6" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+<line x1="619" y1="245" x2="641" y2="245" stroke="#5a666b" stroke-width="2"/>
+<text x="575" y="203" text-anchor="middle" font-size="16" fill="#1c2427" font-weight="bold">NOT</text>
+<text x="575" y="299" text-anchor="middle" font-size="14" fill="#1c2427">0 と 1 を反転する</text>
+<text x="350" y="328" text-anchor="middle" font-size="14" fill="#1c2427">左が入力、右が出力です。先の小さな丸は、結果の反転を表します。</text>
+</g>
+</svg>

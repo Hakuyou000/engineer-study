@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 300" width="770" height="300" role="img" aria-labelledby="t">
+<title id="t">正規化で表を分ける例(社員と部署)</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a666b"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="385" y="28" text-anchor="middle" font-size="18" fill="#1c2427" font-weight="bold">正規化で表を分ける例(社員と部署)</text>
+<text x="20" y="77" text-anchor="start" font-size="15" fill="#1c2427" font-weight="bold">社員表(分ける前)</text>
+<rect x="20" y="85" width="80" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="60" y="103" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">社員番号</text>
+<line x1="32" y1="107" x2="88" y2="107" stroke="#1c2427" stroke-width="1.2"/>
+<rect x="20" y="111" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="60" y="129" text-anchor="middle" font-size="14" fill="#1c2427">E1</text>
+<rect x="20" y="137" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="60" y="155" text-anchor="middle" font-size="14" fill="#1c2427">E2</text>
+<rect x="20" y="163" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="60" y="181" text-anchor="middle" font-size="14" fill="#1c2427">E3</text>
+<rect x="100" y="85" width="55" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="127.5" y="103" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">氏名</text>
+<rect x="100" y="111" width="55" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="127.5" y="129" text-anchor="middle" font-size="14" fill="#1c2427">佐藤</text>
+<rect x="100" y="137" width="55" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="127.5" y="155" text-anchor="middle" font-size="14" fill="#1c2427">鈴木</text>
+<rect x="100" y="163" width="55" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="127.5" y="181" text-anchor="middle" font-size="14" fill="#1c2427">田中</text>
+<rect x="155" y="85" width="90" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="200" y="103" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">部署コード</text>
+<rect x="155" y="111" width="90" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="200" y="129" text-anchor="middle" font-size="14" fill="#1c2427">D1</text>
+<rect x="155" y="137" width="90" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="200" y="155" text-anchor="middle" font-size="14" fill="#1c2427">D2</text>
+<rect x="155" y="163" width="90" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="200" y="181" text-anchor="middle" font-size="14" fill="#1c2427">D1</text>
+<rect x="245" y="85" width="75" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="282.5" y="103" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">部署名</text>
+<rect x="245" y="111" width="75" height="26" rx="0" fill="#fdf3e1" stroke="#5a666b" stroke-width="1.5"/>
+<text x="282.5" y="129" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">営業部</text>
+<rect x="245" y="137" width="75" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="282.5" y="155" text-anchor="middle" font-size="14" fill="#1c2427">開発部</text>
+<rect x="245" y="163" width="75" height="26" rx="0" fill="#fdf3e1" stroke="#5a666b" stroke-width="1.5"/>
+<text x="282.5" y="181" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">営業部</text>
+<line x1="335" y1="137" x2="375" y2="137" stroke="#b45309" stroke-width="3" marker-end="url(#arrowO)"/>
+<text x="390" y="77" text-anchor="start" font-size="15" fill="#1c2427" font-weight="bold">社員表</text>
+<rect x="390" y="85" width="75" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="427.5" y="103" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">社員番号</text>
+<line x1="399.5" y1="107" x2="455.5" y2="107" stroke="#1c2427" stroke-width="1.2"/>
+<rect x="390" y="111" width="75" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="427.5" y="129" text-anchor="middle" font-size="14" fill="#1c2427">E1</text>
+<rect x="390" y="137" width="75" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="427.5" y="155" text-anchor="middle" font-size="14" fill="#1c2427">E2</text>
+<rect x="390" y="163" width="75" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="427.5" y="181" text-anchor="middle" font-size="14" fill="#1c2427">E3</text>
+<rect x="465" y="85" width="45" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="487.5" y="103" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">氏名</text>
+<rect x="465" y="111" width="45" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="487.5" y="129" text-anchor="middle" font-size="14" fill="#1c2427">佐藤</text>
+<rect x="465" y="137" width="45" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="487.5" y="155" text-anchor="middle" font-size="14" fill="#1c2427">鈴木</text>
+<rect x="465" y="163" width="45" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="487.5" y="181" text-anchor="middle" font-size="14" fill="#1c2427">田中</text>
+<rect x="510" y="85" width="85" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="552.5" y="103" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">部署コード</text>
+<rect x="510" y="111" width="85" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="552.5" y="129" text-anchor="middle" font-size="14" fill="#1c2427">D1</text>
+<rect x="510" y="137" width="85" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="552.5" y="155" text-anchor="middle" font-size="14" fill="#1c2427">D2</text>
+<rect x="510" y="163" width="85" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="552.5" y="181" text-anchor="middle" font-size="14" fill="#1c2427">D1</text>
+<text x="605" y="77" text-anchor="start" font-size="15" fill="#1c2427" font-weight="bold">部署表</text>
+<rect x="605" y="85" width="80" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="645" y="103" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">部署コード</text>
+<line x1="610" y1="107" x2="680" y2="107" stroke="#1c2427" stroke-width="1.2"/>
+<rect x="605" y="111" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="645" y="129" text-anchor="middle" font-size="14" fill="#1c2427">D1</text>
+<rect x="605" y="137" width="80" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="645" y="155" text-anchor="middle" font-size="14" fill="#1c2427">D2</text>
+<rect x="685" y="85" width="65" height="26" rx="0" fill="#e1efec" stroke="#5a666b" stroke-width="1.5"/>
+<text x="717.5" y="103" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">部署名</text>
+<rect x="685" y="111" width="65" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="717.5" y="129" text-anchor="middle" font-size="14" fill="#1c2427">営業部</text>
+<rect x="685" y="137" width="65" height="26" rx="0" fill="#ffffff" stroke="#5a666b" stroke-width="1.5"/>
+<text x="717.5" y="155" text-anchor="middle" font-size="14" fill="#1c2427">開発部</text>
+<text x="20" y="225" text-anchor="start" font-size="14" fill="#1c2427">下線は主キーです。分ける前は、「営業部」が 2 回出てきます(色の付いた値)。</text>
+<text x="20" y="250" text-anchor="start" font-size="14" fill="#1c2427">分けた後は、部署名を直す場所が 1 か所になります。直し忘れによる矛盾を防げます。</text>
+<text x="20" y="275" text-anchor="start" font-size="14" fill="#1c2427">表の値は例です。</text>
+</g>
+</svg>

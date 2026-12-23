@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-labelledby="t">
+<title id="t">E-R 図の例(注文の管理)</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a666b"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="380" y="28" text-anchor="middle" font-size="18" fill="#1c2427" font-weight="bold">E-R 図の例(注文の管理)</text>
+<rect x="20" y="60" width="130" height="32" rx="0" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<text x="85" y="82" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">顧客</text>
+<rect x="20" y="92" width="130" height="84" rx="0" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="32" y="114" text-anchor="start" font-size="14" fill="#1c2427">顧客番号</text>
+<line x1="32" y1="118" x2="88" y2="118" stroke="#1c2427" stroke-width="1.2"/>
+<text x="32" y="138" text-anchor="start" font-size="14" fill="#1c2427">氏名</text>
+<rect x="210" y="60" width="130" height="32" rx="0" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<text x="275" y="82" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">注文</text>
+<rect x="210" y="92" width="130" height="84" rx="0" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="222" y="114" text-anchor="start" font-size="14" fill="#1c2427">注文番号</text>
+<line x1="222" y1="118" x2="278" y2="118" stroke="#1c2427" stroke-width="1.2"/>
+<text x="222" y="138" text-anchor="start" font-size="14" fill="#1c2427">注文日</text>
+<text x="222" y="162" text-anchor="start" font-size="14" fill="#1c2427">顧客番号</text>
+<rect x="400" y="60" width="130" height="32" rx="0" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<text x="465" y="82" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">注文明細</text>
+<rect x="400" y="92" width="130" height="84" rx="0" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="412" y="114" text-anchor="start" font-size="14" fill="#1c2427">注文番号</text>
+<line x1="412" y1="118" x2="468" y2="118" stroke="#1c2427" stroke-width="1.2"/>
+<text x="412" y="138" text-anchor="start" font-size="14" fill="#1c2427">商品コード</text>
+<line x1="412" y1="142" x2="482" y2="142" stroke="#1c2427" stroke-width="1.2"/>
+<text x="412" y="162" text-anchor="start" font-size="14" fill="#1c2427">数量</text>
+<rect x="610" y="60" width="130" height="32" rx="0" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<text x="675" y="82" text-anchor="middle" font-size="15" fill="#1c2427" font-weight="bold">商品</text>
+<rect x="610" y="92" width="130" height="84" rx="0" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="622" y="114" text-anchor="start" font-size="14" fill="#1c2427">商品コード</text>
+<line x1="622" y1="118" x2="692" y2="118" stroke="#1c2427" stroke-width="1.2"/>
+<text x="622" y="138" text-anchor="start" font-size="14" fill="#1c2427">商品名</text>
+<line x1="150" y1="120" x2="210" y2="120" stroke="#5a666b" stroke-width="2.5"/>
+<text x="161" y="113" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">1</text>
+<text x="199" y="113" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">多</text>
+<line x1="340" y1="120" x2="400" y2="120" stroke="#5a666b" stroke-width="2.5"/>
+<text x="351" y="113" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">1</text>
+<text x="389" y="113" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">多</text>
+<line x1="530" y1="120" x2="610" y2="120" stroke="#5a666b" stroke-width="2.5"/>
+<text x="541" y="113" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">多</text>
+<text x="599" y="113" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">1</text>
+<text x="380" y="212" text-anchor="middle" font-size="14" fill="#1c2427">四角が実体(エンティティ)、線が関連(リレーションシップ)です。下線は主キーです。</text>
+<text x="380" y="238" text-anchor="middle" font-size="14" fill="#1c2427">「1」と「多」の線は、たとえば、1 人の顧客が複数の注文をできることを表します。</text>
+</g>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 360" width="700" height="360" role="img" aria-labelledby="t">
+<title id="t">箱ひげ図の読み方(テストの点数の例)</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a666b"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="350" y="28" text-anchor="middle" font-size="18" fill="#1c2427" font-weight="bold">箱ひげ図の読み方(テストの点数の例)</text>
+<line x1="294" y1="165" x2="378" y2="165" stroke="#0f766e" stroke-width="2.5"/>
+<line x1="490" y1="165" x2="602" y2="165" stroke="#0f766e" stroke-width="2.5"/>
+<line x1="294" y1="148" x2="294" y2="182" stroke="#0f766e" stroke-width="2.5"/>
+<line x1="602" y1="148" x2="602" y2="182" stroke="#0f766e" stroke-width="2.5"/>
+<rect x="378" y="130" width="112" height="70" rx="0" fill="#e1efec" stroke="#0f766e" stroke-width="2.5"/>
+<line x1="434" y1="130" x2="434" y2="200" stroke="#b45309" stroke-width="4"/>
+<circle cx="154" cy="165" r="5" fill="#ffffff" stroke="#b45309" stroke-width="2.5"/>
+<text x="154" y="145" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">外れ値</text>
+<text x="249" y="118" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">最小値(外れ値を除く)</text>
+<line x1="294" y1="123" x2="294" y2="144" stroke="#5a666b" stroke-width="1"/>
+<text x="364" y="84" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">第 1 四分位数</text>
+<line x1="378" y1="89" x2="378" y2="126" stroke="#5a666b" stroke-width="1"/>
+<text x="434" y="62" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">中央値</text>
+<line x1="434" y1="67" x2="434" y2="126" stroke="#5a666b" stroke-width="1"/>
+<text x="504" y="84" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">第 3 四分位数</text>
+<line x1="490" y1="89" x2="490" y2="126" stroke="#5a666b" stroke-width="1"/>
+<text x="622" y="118" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">最大値(外れ値を除く)</text>
+<line x1="602" y1="123" x2="602" y2="144" stroke="#5a666b" stroke-width="1"/>
+<line x1="70" y1="250" x2="650" y2="250" stroke="#5a666b" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="70" y1="250" x2="70" y2="256" stroke="#5a666b" stroke-width="2"/>
+<text x="70" y="273" text-anchor="middle" font-size="14" fill="#1c2427">0</text>
+<line x1="126" y1="250" x2="126" y2="256" stroke="#5a666b" stroke-width="2"/>
+<text x="126" y="273" text-anchor="middle" font-size="14" fill="#1c2427">10</text>
+<line x1="182" y1="250" x2="182" y2="256" stroke="#5a666b" stroke-width="2"/>
+<text x="182" y="273" text-anchor="middle" font-size="14" fill="#1c2427">20</text>
+<line x1="238" y1="250" x2="238" y2="256" stroke="#5a666b" stroke-width="2"/>
+<text x="238" y="273" text-anchor="middle" font-size="14" fill="#1c2427">30</text>
+<line x1="294" y1="250" x2="294" y2="256" stroke="#5a666b" stroke-width="2"/>
+<text x="294" y="273" text-anchor="middle" font-size="14" fill="#1c2427">40</text>
+<line x1="350" y1="250" x2="350" y2="256" stroke="#5a666b" stroke-width="2"/>
+<text x="350" y="273" text-anchor="middle" font-size="14" fill="#1c2427">50</text>
+<line x1="406" y1="250" x2="406" y2="256" stroke="#5a666b" stroke-width="2"/>
+<text x="406" y="273" text-anchor="middle" font-size="14" fill="#1c2427">60</text>
+<line x1="462" y1="250" x2="462" y2="256" stroke="#5a666b" stroke-width="2"/>
+<text x="462" y="273" text-anchor="middle" font-size="14" fill="#1c2427">70</text>
+<line x1="518" y1="250" x2="518" y2="256" stroke="#5a666b" stroke-width="2"/>
+<text x="518" y="273" text-anchor="middle" font-size="14" fill="#1c2427">80</text>
+<line x1="574" y1="250" x2="574" y2="256" stroke="#5a666b" stroke-width="2"/>
+<text x="574" y="273" text-anchor="middle" font-size="14" fill="#1c2427">90</text>
+<line x1="630" y1="250" x2="630" y2="256" stroke="#5a666b" stroke-width="2"/>
+<text x="630" y="273" text-anchor="middle" font-size="14" fill="#1c2427">100</text>
+<text x="378" y="222" text-anchor="middle" font-size="14" fill="#1c2427">55</text>
+<text x="434" y="222" text-anchor="middle" font-size="14" fill="#b45309">65</text>
+<text x="490" y="222" text-anchor="middle" font-size="14" fill="#1c2427">75</text>
+<text x="294" y="222" text-anchor="middle" font-size="14" fill="#1c2427">40</text>
+<text x="602" y="222" text-anchor="middle" font-size="14" fill="#1c2427">95</text>
+<text x="350" y="310" text-anchor="middle" font-size="14" fill="#1c2427">箱の中(55 点から 75 点)に、真ん中の約半分のデータが入ります。</text>
+<text x="350" y="334" text-anchor="middle" font-size="14" fill="#1c2427">外れ値を別の点で示すとき、ひげの端は、外れ値を除いた最小値と最大値です。</text>
+</g>
+</svg>
