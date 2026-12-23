@@ -731,6 +731,10 @@ v1 と v2 には互換性がありません。
 
 1つのグループの中で、Active が1台、Standby が1台です。3台目以降は Listen になります。
 
+Active が止まってから、復旧するまでの動きです。
+
+![HSRP の切り替わりの図。R1(プライオリティ 110)が Active、R2(100)が Standby。R1 が止まると、R2 は Hello が 10 秒届かないことで気づき、Active になって仮想 IP と仮想 MAC を引き継ぎ、Gratuitous ARP を送る。R1 が復旧しても、プリエンプトは既定で無効なので、R1 は Standby のまま](images/3-4-hsrp-failover.svg)
+
 ### 4. 設定(読み取りのための参考)
 
 ```

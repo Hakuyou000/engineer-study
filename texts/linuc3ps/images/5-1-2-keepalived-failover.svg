@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450" role="img" aria-labelledby="t d">
+<title id="t">keepalived の切り替わり</title>
+<desc id="d">lb1 が MASTER、lb2 が BACKUP。lb1 が止まると、lb2 は広告が約 3 秒届かないことで気づき、MASTER になって VIP を引き継ぐ。lb1 が復帰すると、優先度が高いので VIP を取り戻す。</desc>
+<style>#e0{transform:translate(420px,260px);opacity:0}#e1{transform:translate(420px,260px);opacity:0}#e2{transform:translate(420px,260px);opacity:0}#e3{transform:translate(420px,260px);opacity:0}#e4{transform:translate(420px,100px);opacity:0}#e5{transform:translate(420px,100px);opacity:0}#e6{transform:translate(420px,100px);opacity:0}#e7{transform:translate(420px,260px);opacity:0}#e8{transform:translate(420px,260px);opacity:0}#e9{transform:translate(420px,260px);opacity:0}#e10{transform:translate(420px,260px);opacity:0}#e11{transform:translate(420px,260px);opacity:0}#e12{transform:translate(420px,100px);opacity:0}#e13{transform:translate(420px,100px);opacity:0}#e14{transform:translate(420px,100px);opacity:0}#e15{transform:translate(420px,100px);opacity:0}#e16{transform:translate(630px,180px);opacity:0}#e17{transform:translate(630px,180px);opacity:0}#e18{transform:translate(630px,180px);opacity:0}#e19{transform:translate(630px,180px);opacity:0}#e20{transform:translate(630px,180px);opacity:0}#e21{opacity:0}#e22{transform:translate(354px,126px);opacity:0}#e23{opacity:0}#e24{transform:translate(354px,126px);opacity:0}#e25{opacity:0}#e26{transform:translate(354px,126px);opacity:0}#e27{opacity:0}#e28{transform:translate(354px,126px);opacity:0}#e29{opacity:0}#e30{transform:translate(354px,126px);opacity:0}#e31{opacity:0}#e32{transform:translate(354px,126px);opacity:0}#e33{opacity:0}#e34{transform:translate(354px,126px);opacity:0}#e35{opacity:0}#e36{transform:translate(354px,126px);opacity:0}#e37{opacity:0}#e38{transform:translate(354px,126px);opacity:0}#e39{transform:translate(630px,180px);opacity:0}#e40{transform:translate(420px,260px);opacity:1}#e41{transform:translate(215px,180px);opacity:1}#e42{transform:translate(70px,180px);opacity:0}#e43{transform:translate(70px,180px);opacity:0}#e44{transform:translate(70px,180px);opacity:0}#e45{transform:translate(70px,180px);opacity:0}#e46{transform:translate(70px,180px);opacity:0}#e47{transform:translate(70px,180px);opacity:0}#e48{transform:translate(70px,180px);opacity:0}#e49{transform:translate(70px,180px);opacity:0}#e50{transform:translate(70px,180px);opacity:0}#e51{transform:translate(70px,180px);opacity:0}#e52{opacity:0}#e53{transform:translate(420px,100px);opacity:0}#e54{opacity:0}#e55{fill:#e9c3b3}#e56{opacity:0}#e57{opacity:1}#e58{opacity:0}#e59{fill:#a9d8cd}#e60{opacity:0}#e61{opacity:1}#e62{opacity:0}#e63{opacity:1}#e64{opacity:0}#e65{opacity:0}#e66{opacity:0}#e67{opacity:1}#e68{opacity:0}#e69{opacity:0}
+@media (prefers-reduced-motion:no-preference){#e0{animation:e0a 47.93s linear infinite,e0b 47.93s step-end infinite}#e1{animation:e1a 47.93s linear infinite,e1b 47.93s step-end infinite}#e2{animation:e2a 47.93s linear infinite,e2b 47.93s step-end infinite}#e3{animation:e3a 47.93s linear infinite,e3b 47.93s step-end infinite}#e4{animation:e4a 47.93s linear infinite,e4b 47.93s step-end infinite}#e5{animation:e5a 47.93s linear infinite,e5b 47.93s step-end infinite}#e6{animation:e6a 47.93s linear infinite,e6b 47.93s step-end infinite}#e7{animation:e7a 47.93s linear infinite,e7b 47.93s step-end infinite}#e8{animation:e8a 47.93s linear infinite,e8b 47.93s step-end infinite}#e9{animation:e9a 47.93s linear infinite,e9b 47.93s step-end infinite}#e10{animation:e10a 47.93s linear infinite,e10b 47.93s step-end infinite}#e11{animation:e11a 47.93s linear infinite,e11b 47.93s step-end infinite}#e12{animation:e12a 47.93s linear infinite,e12b 47.93s step-end infinite}#e13{animation:e13a 47.93s linear infinite,e13b 47.93s step-end infinite}#e14{animation:e14a 47.93s linear infinite,e14b 47.93s step-end infinite}#e15{animation:e15a 47.93s linear infinite,e15b 47.93s step-end infinite}#e16{animation:e16a 47.93s linear infinite,e16b 47.93s step-end infinite}#e17{animation:e17a 47.93s linear infinite,e17b 47.93s step-end infinite}#e18{animation:e18a 47.93s linear infinite,e18b 47.93s step-end infinite}#e19{animation:e19a 47.93s linear infinite,e19b 47.93s step-end infinite}#e20{animation:e20a 47.93s linear infinite,e20b 47.93s step-end infinite}#e21{animation:e21a 47.93s step-end infinite}#e22{animation:e22a 47.93s linear infinite,e22b 47.93s step-end infinite}#e23{animation:e23a 47.93s step-end infinite}#e24{animation:e24a 47.93s linear infinite,e24b 47.93s step-end infinite}#e25{animation:e25a 47.93s step-end infinite}#e26{animation:e26a 47.93s linear infinite,e26b 47.93s step-end infinite}#e27{animation:e27a 47.93s step-end infinite}#e28{animation:e28a 47.93s linear infinite,e28b 47.93s step-end infinite}#e29{animation:e29a 47.93s step-end infinite}#e30{animation:e30a 47.93s linear infinite,e30b 47.93s step-end infinite}#e31{animation:e31a 47.93s step-end infinite}#e32{animation:e32a 47.93s linear infinite,e32b 47.93s step-end infinite}#e33{animation:e33a 47.93s step-end infinite}#e34{animation:e34a 47.93s linear infinite,e34b 47.93s step-end infinite}#e35{animation:e35a 47.93s step-end infinite}#e36{animation:e36a 47.93s linear infinite,e36b 47.93s step-end infinite}#e37{animation:e37a 47.93s step-end infinite}#e38{animation:e38a 47.93s linear infinite,e38b 47.93s step-end infinite}#e39{animation:e39a 47.93s linear infinite,e39b 47.93s step-end infinite}#e40{animation:e40a 47.93s linear infinite,e40b 47.93s step-end infinite}#e41{animation:e41a 47.93s linear infinite,e41b 47.93s step-end infinite}#e42{animation:e42a 47.93s linear infinite,e42b 47.93s step-end infinite}#e43{animation:e43a 47.93s linear infinite,e43b 47.93s step-end infinite}#e44{animation:e44a 47.93s linear infinite,e44b 47.93s step-end infinite}#e45{animation:e45a 47.93s linear infinite,e45b 47.93s step-end infinite}#e46{animation:e46a 47.93s linear infinite,e46b 47.93s step-end infinite}#e47{animation:e47a 47.93s linear infinite,e47b 47.93s step-end infinite}#e48{animation:e48a 47.93s linear infinite,e48b 47.93s step-end infinite}#e49{animation:e49a 47.93s linear infinite,e49b 47.93s step-end infinite}#e50{animation:e50a 47.93s linear infinite,e50b 47.93s step-end infinite}#e51{animation:e51a 47.93s linear infinite,e51b 47.93s step-end infinite}#e52{animation:e52a 47.93s step-end infinite}#e53{animation:e53a 47.93s linear infinite,e53b 47.93s step-end infinite}#e54{animation:e54a 47.93s step-end infinite}#e55{animation:e55a 47.93s step-end infinite}#e56{animation:e56a 47.93s step-end infinite}#e57{animation:e57a 47.93s step-end infinite}#e58{animation:e58a 47.93s step-end infinite}#e59{animation:e59a 47.93s step-end infinite}#e60{animation:e60a 47.93s step-end infinite}#e61{animation:e61a 47.93s step-end infinite}#e62{animation:e62a 47.93s step-end infinite}#e63{animation:e63a 47.93s step-end infinite}#e64{animation:e64a 47.93s step-end infinite}#e65{animation:e65a 47.93s step-end infinite}#e66{animation:e66a 47.93s step-end infinite}#e67{animation:e67a 47.93s step-end infinite}#e68{animation:e68a 47.93s step-end infinite}#e69{animation:e69a 47.93s step-end infinite}#e70{animation:e70 47.93s linear infinite}}
+@keyframes e0a{0%{transform:translate(420px,100px)}1.043%{transform:translate(420px,100px)}3.547%{transform:translate(420px,260px)}100%{transform:translate(420px,260px)}}
+@keyframes e0b{0%{opacity:0}1.043%{opacity:1}3.547%{opacity:0}100%{opacity:0}}
+@keyframes e1a{0%{transform:translate(420px,100px)}5.216%{transform:translate(420px,100px)}7.72%{transform:translate(420px,260px)}100%{transform:translate(420px,260px)}}
+@keyframes e1b{0%{opacity:0}5.216%{opacity:1}7.72%{opacity:0}100%{opacity:0}}
+@keyframes e2a{0%{transform:translate(420px,100px)}9.389%{transform:translate(420px,100px)}11.893%{transform:translate(420px,260px)}100%{transform:translate(420px,260px)}}
+@keyframes e2b{0%{opacity:0}9.389%{opacity:1}11.893%{opacity:0}100%{opacity:0}}
+@keyframes e3a{0%{transform:translate(420px,100px)}13.562%{transform:translate(420px,100px)}16.066%{transform:translate(420px,260px)}100%{transform:translate(420px,260px)}}
+@keyframes e3b{0%{opacity:0}13.562%{opacity:1}16.066%{opacity:0}100%{opacity:0}}
+@keyframes e4a{0%{transform:translate(420px,260px)}41.593%{transform:translate(420px,260px)}45.658%{transform:translate(420px,100px)}100%{transform:translate(420px,100px)}}
+@keyframes e4b{0%{opacity:0}41.593%{opacity:1}45.658%{opacity:0}100%{opacity:0}}
+@keyframes e5a{0%{transform:translate(420px,260px)}48.367%{transform:translate(420px,260px)}52.432%{transform:translate(420px,100px)}100%{transform:translate(420px,100px)}}
+@keyframes e5b{0%{opacity:0}48.367%{opacity:1}52.432%{opacity:0}100%{opacity:0}}
+@keyframes e6a{0%{transform:translate(420px,260px)}55.142%{transform:translate(420px,260px)}57.645%{transform:translate(420px,100px)}100%{transform:translate(420px,100px)}}
+@keyframes e6b{0%{opacity:0}55.142%{opacity:1}57.645%{opacity:0}100%{opacity:0}}
+@keyframes e7a{0%{transform:translate(420px,260px)}59.314%{transform:translate(420px,260px)}61.818%{transform:translate(420px,100px)}100%{transform:translate(420px,100px)}}
+@keyframes e7b{0%{opacity:0}59.314%{opacity:1}61.818%{opacity:0}100%{opacity:0}}
+@keyframes e8a{0%{transform:translate(420px,260px)}63.487%{transform:translate(420px,260px)}65.991%{transform:translate(420px,100px)}100%{transform:translate(420px,100px)}}
+@keyframes e8b{0%{opacity:0}63.487%{opacity:1}65.991%{opacity:0}100%{opacity:0}}
+@keyframes e9a{0%{transform:translate(420px,260px)}67.66%{transform:translate(420px,260px)}70.164%{transform:translate(420px,100px)}100%{transform:translate(420px,100px)}}
+@keyframes e9b{0%{opacity:0}67.66%{opacity:1}70.164%{opacity:0}100%{opacity:0}}
+@keyframes e10a{0%{transform:translate(420px,260px)}71.833%{transform:translate(420px,260px)}74.337%{transform:translate(420px,100px)}100%{transform:translate(420px,100px)}}
+@keyframes e10b{0%{opacity:0}71.833%{opacity:1}74.337%{opacity:0}100%{opacity:0}}
+@keyframes e11a{0%{transform:translate(420px,260px)}76.006%{transform:translate(420px,260px)}78.51%{transform:translate(420px,100px)}100%{transform:translate(420px,100px)}}
+@keyframes e11b{0%{opacity:0}76.006%{opacity:1}78.51%{opacity:0}100%{opacity:0}}
+@keyframes e12a{0%{transform:translate(420px,100px)}80.179%{transform:translate(420px,100px)}82.683%{transform:translate(420px,260px)}100%{transform:translate(420px,260px)}}
+@keyframes e12b{0%{opacity:0}80.179%{opacity:1}82.683%{opacity:0}100%{opacity:0}}
+@keyframes e13a{0%{transform:translate(420px,100px)}84.352%{transform:translate(420px,100px)}86.855%{transform:translate(420px,260px)}100%{transform:translate(420px,260px)}}
+@keyframes e13b{0%{opacity:0}84.352%{opacity:1}86.855%{opacity:0}100%{opacity:0}}
+@keyframes e14a{0%{transform:translate(420px,100px)}88.525%{transform:translate(420px,100px)}91.028%{transform:translate(420px,260px)}100%{transform:translate(420px,260px)}}
+@keyframes e14b{0%{opacity:0}88.525%{opacity:1}91.028%{opacity:0}100%{opacity:0}}
+@keyframes e15a{0%{transform:translate(420px,100px)}92.697%{transform:translate(420px,100px)}95.201%{transform:translate(420px,260px)}100%{transform:translate(420px,260px)}}
+@keyframes e15b{0%{opacity:0}92.697%{opacity:1}95.201%{opacity:0}100%{opacity:0}}
+@keyframes e16a{0%{transform:translate(70px,180px)}2.086%{transform:translate(70px,180px)}3.338%{transform:translate(215px,180px)}5.425%{transform:translate(420px,100px)}7.511%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e16b{0%{opacity:0}2.086%{opacity:1}7.511%{opacity:0}100%{opacity:0}}
+@keyframes e17a{0%{transform:translate(70px,180px)}5.007%{transform:translate(70px,180px)}6.259%{transform:translate(215px,180px)}8.346%{transform:translate(420px,100px)}10.432%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e17b{0%{opacity:0}5.007%{opacity:1}10.432%{opacity:0}100%{opacity:0}}
+@keyframes e18a{0%{transform:translate(70px,180px)}7.928%{transform:translate(70px,180px)}9.18%{transform:translate(215px,180px)}11.267%{transform:translate(420px,100px)}13.353%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e18b{0%{opacity:0}7.928%{opacity:1}13.353%{opacity:0}100%{opacity:0}}
+@keyframes e19a{0%{transform:translate(70px,180px)}10.849%{transform:translate(70px,180px)}12.101%{transform:translate(215px,180px)}14.188%{transform:translate(420px,100px)}16.274%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e19b{0%{opacity:0}10.849%{opacity:1}16.274%{opacity:0}100%{opacity:0}}
+@keyframes e20a{0%{transform:translate(70px,180px)}13.77%{transform:translate(70px,180px)}15.022%{transform:translate(215px,180px)}17.109%{transform:translate(420px,100px)}19.221%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e20b{0%{opacity:0}13.77%{opacity:1}19.221%{opacity:0}100%{opacity:0}}
+@keyframes e21a{0%{opacity:0}19.443%{opacity:1}20.995%{opacity:0}100%{opacity:0}}
+@keyframes e22a{0%{transform:translate(70px,180px)}16.692%{transform:translate(70px,180px)}17.943%{transform:translate(215px,180px)}19.443%{transform:translate(354px,126px)}100%{transform:translate(354px,126px)}}
+@keyframes e22b{0%{opacity:0}16.692%{opacity:1}19.443%{opacity:0}100%{opacity:0}}
+@keyframes e23a{0%{opacity:0}22.547%{opacity:1}24.098%{opacity:0}100%{opacity:0}}
+@keyframes e24a{0%{transform:translate(70px,180px)}19.665%{transform:translate(70px,180px)}20.995%{transform:translate(215px,180px)}22.547%{transform:translate(354px,126px)}100%{transform:translate(354px,126px)}}
+@keyframes e24b{0%{opacity:0}19.665%{opacity:1}22.547%{opacity:0}100%{opacity:0}}
+@keyframes e25a{0%{opacity:0}25.65%{opacity:1}27.202%{opacity:0}100%{opacity:0}}
+@keyframes e26a{0%{transform:translate(70px,180px)}22.768%{transform:translate(70px,180px)}24.098%{transform:translate(215px,180px)}25.65%{transform:translate(354px,126px)}100%{transform:translate(354px,126px)}}
+@keyframes e26b{0%{opacity:0}22.768%{opacity:1}25.65%{opacity:0}100%{opacity:0}}
+@keyframes e27a{0%{opacity:0}28.754%{opacity:1}30.306%{opacity:0}100%{opacity:0}}
+@keyframes e28a{0%{transform:translate(70px,180px)}25.872%{transform:translate(70px,180px)}27.202%{transform:translate(215px,180px)}28.754%{transform:translate(354px,126px)}100%{transform:translate(354px,126px)}}
+@keyframes e28b{0%{opacity:0}25.872%{opacity:1}28.754%{opacity:0}100%{opacity:0}}
+@keyframes e29a{0%{opacity:0}31.857%{opacity:1}33.409%{opacity:0}100%{opacity:0}}
+@keyframes e30a{0%{transform:translate(70px,180px)}28.975%{transform:translate(70px,180px)}30.306%{transform:translate(215px,180px)}31.857%{transform:translate(354px,126px)}100%{transform:translate(354px,126px)}}
+@keyframes e30b{0%{opacity:0}28.975%{opacity:1}31.857%{opacity:0}100%{opacity:0}}
+@keyframes e31a{0%{opacity:0}34.961%{opacity:1}36.513%{opacity:0}100%{opacity:0}}
+@keyframes e32a{0%{transform:translate(70px,180px)}32.079%{transform:translate(70px,180px)}33.409%{transform:translate(215px,180px)}34.961%{transform:translate(354px,126px)}100%{transform:translate(354px,126px)}}
+@keyframes e32b{0%{opacity:0}32.079%{opacity:1}34.961%{opacity:0}100%{opacity:0}}
+@keyframes e33a{0%{opacity:0}38.884%{opacity:1}41.255%{opacity:0}100%{opacity:0}}
+@keyframes e34a{0%{transform:translate(70px,180px)}35.183%{transform:translate(70px,180px)}36.513%{transform:translate(215px,180px)}38.884%{transform:translate(354px,126px)}100%{transform:translate(354px,126px)}}
+@keyframes e34b{0%{opacity:0}35.183%{opacity:1}38.884%{opacity:0}100%{opacity:0}}
+@keyframes e35a{0%{opacity:0}43.626%{opacity:1}45.996%{opacity:0}100%{opacity:0}}
+@keyframes e36a{0%{transform:translate(70px,180px)}39.222%{transform:translate(70px,180px)}41.255%{transform:translate(215px,180px)}43.626%{transform:translate(354px,126px)}100%{transform:translate(354px,126px)}}
+@keyframes e36b{0%{opacity:0}39.222%{opacity:1}43.626%{opacity:0}100%{opacity:0}}
+@keyframes e37a{0%{opacity:0}48.367%{opacity:1}50.738%{opacity:0}100%{opacity:0}}
+@keyframes e38a{0%{transform:translate(70px,180px)}43.964%{transform:translate(70px,180px)}45.996%{transform:translate(215px,180px)}48.367%{transform:translate(354px,126px)}100%{transform:translate(354px,126px)}}
+@keyframes e38b{0%{opacity:0}43.964%{opacity:1}48.367%{opacity:0}100%{opacity:0}}
+@keyframes e39a{0%{transform:translate(70px,180px)}48.706%{transform:translate(70px,180px)}50.738%{transform:translate(215px,180px)}54.125%{transform:translate(420px,260px)}56.602%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e39b{0%{opacity:0}48.706%{opacity:1}56.602%{opacity:0}100%{opacity:0}}
+@keyframes e40a{0%{transform:translate(70px,180px)}53.448%{transform:translate(70px,180px)}55.35%{transform:translate(215px,180px)}57.437%{transform:translate(420px,260px)}59.523%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e40b{0%{opacity:0}53.448%{opacity:1}59.523%{opacity:0}100%{opacity:0}}
+@keyframes e41a{0%{transform:translate(70px,180px)}57.019%{transform:translate(70px,180px)}58.271%{transform:translate(215px,180px)}60.358%{transform:translate(420px,260px)}62.444%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e41b{0%{opacity:0}57.019%{opacity:1}62.444%{opacity:0}100%{opacity:0}}
+@keyframes e42a{0%{transform:translate(70px,180px)}59.94%{transform:translate(70px,180px)}61.192%{transform:translate(215px,180px)}63.279%{transform:translate(420px,260px)}65.365%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e42b{0%{opacity:0}59.94%{opacity:1}65.365%{opacity:0}100%{opacity:0}}
+@keyframes e43a{0%{transform:translate(70px,180px)}62.861%{transform:translate(70px,180px)}64.113%{transform:translate(215px,180px)}66.2%{transform:translate(420px,260px)}68.286%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e43b{0%{opacity:0}62.861%{opacity:1}68.286%{opacity:0}100%{opacity:0}}
+@keyframes e44a{0%{transform:translate(70px,180px)}65.782%{transform:translate(70px,180px)}67.034%{transform:translate(215px,180px)}69.121%{transform:translate(420px,260px)}71.207%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e44b{0%{opacity:0}65.782%{opacity:1}71.207%{opacity:0}100%{opacity:0}}
+@keyframes e45a{0%{transform:translate(70px,180px)}68.703%{transform:translate(70px,180px)}69.955%{transform:translate(215px,180px)}72.042%{transform:translate(420px,260px)}74.128%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e45b{0%{opacity:0}68.703%{opacity:1}74.128%{opacity:0}100%{opacity:0}}
+@keyframes e46a{0%{transform:translate(70px,180px)}71.624%{transform:translate(70px,180px)}72.876%{transform:translate(215px,180px)}74.963%{transform:translate(420px,260px)}77.049%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e46b{0%{opacity:0}71.624%{opacity:1}77.049%{opacity:0}100%{opacity:0}}
+@keyframes e47a{0%{transform:translate(70px,180px)}74.545%{transform:translate(70px,180px)}75.797%{transform:translate(215px,180px)}77.884%{transform:translate(420px,260px)}79.97%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e47b{0%{opacity:0}74.545%{opacity:1}79.97%{opacity:0}100%{opacity:0}}
+@keyframes e48a{0%{transform:translate(70px,180px)}86.23%{transform:translate(70px,180px)}87.481%{transform:translate(215px,180px)}89.568%{transform:translate(420px,100px)}91.654%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e48b{0%{opacity:0}86.23%{opacity:1}91.654%{opacity:0}100%{opacity:0}}
+@keyframes e49a{0%{transform:translate(70px,180px)}89.151%{transform:translate(70px,180px)}90.402%{transform:translate(215px,180px)}92.489%{transform:translate(420px,100px)}94.575%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e49b{0%{opacity:0}89.151%{opacity:1}94.575%{opacity:0}100%{opacity:0}}
+@keyframes e50a{0%{transform:translate(70px,180px)}92.072%{transform:translate(70px,180px)}93.323%{transform:translate(215px,180px)}95.41%{transform:translate(420px,100px)}97.496%{transform:translate(630px,180px)}100%{transform:translate(630px,180px)}}
+@keyframes e50b{0%{opacity:0}92.072%{opacity:1}97.496%{opacity:0}100%{opacity:0}}
+@keyframes e51a{0%{transform:translate(420px,260px)}36.513%{transform:translate(420px,260px)}41.932%{transform:translate(215px,180px)}44.642%{transform:translate(70px,180px)}100%{transform:translate(70px,180px)}}
+@keyframes e51b{0%{opacity:0}36.513%{opacity:1}44.642%{opacity:0}100%{opacity:0}}
+@keyframes e52a{0%{opacity:0}36.513%{opacity:1}46.674%{opacity:0}100%{opacity:0}}
+@keyframes e53a{0%{transform:translate(420px,100px)}79.136%{transform:translate(420px,100px)}82.474%{transform:translate(215px,180px)}84.143%{transform:translate(70px,180px)}100%{transform:translate(70px,180px)}}
+@keyframes e53b{0%{opacity:0}79.136%{opacity:1}84.143%{opacity:0}100%{opacity:0}}
+@keyframes e54a{0%{opacity:0}79.136%{opacity:1}85.395%{opacity:0}100%{opacity:0}}
+@keyframes e55a{0%{fill:#a9d8cd}18.778%{fill:#e9c3b3}66.617%{fill:#eef2f7}79.136%{fill:#a9d8cd}100%{fill:#a9d8cd}}
+@keyframes e56a{0%{opacity:1}18.778%{opacity:0}79.136%{opacity:1}100%{opacity:1}}
+@keyframes e57a{0%{opacity:0}18.778%{opacity:1}66.617%{opacity:0}100%{opacity:0}}
+@keyframes e58a{0%{opacity:0}66.617%{opacity:1}79.136%{opacity:0}100%{opacity:0}}
+@keyframes e59a{0%{fill:#eef2f7}36.513%{fill:#a9d8cd}79.136%{fill:#eef2f7}100%{fill:#eef2f7}}
+@keyframes e60a{0%{opacity:1}36.513%{opacity:0}79.136%{opacity:1}100%{opacity:1}}
+@keyframes e61a{0%{opacity:0}36.513%{opacity:1}79.136%{opacity:0}100%{opacity:0}}
+@keyframes e62a{0%{opacity:1}18.778%{opacity:0}79.136%{opacity:1}100%{opacity:1}}
+@keyframes e63a{0%{opacity:0}36.513%{opacity:1}79.136%{opacity:0}100%{opacity:0}}
+@keyframes e64a{0%{opacity:1}18.778%{opacity:0}100%{opacity:0}}
+@keyframes e65a{0%{opacity:0}18.778%{opacity:1}36.513%{opacity:0}100%{opacity:0}}
+@keyframes e66a{0%{opacity:0}36.513%{opacity:1}55.142%{opacity:0}100%{opacity:0}}
+@keyframes e67a{0%{opacity:0}55.142%{opacity:1}66.617%{opacity:0}100%{opacity:0}}
+@keyframes e68a{0%{opacity:0}66.617%{opacity:1}79.136%{opacity:0}100%{opacity:0}}
+@keyframes e69a{0%{opacity:0}79.136%{opacity:1}100%{opacity:1}}
+@keyframes e70{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="350" y="28" font-size="18" text-anchor="middle" font-weight="bold">keepalived の切り替わり</text>
+<line x1="70" y1="180" x2="215" y2="180" stroke="#5a666b" stroke-width="2.5"/>
+<line x1="215" y1="180" x2="420" y2="100" stroke="#5a666b" stroke-width="2.5"/>
+<line x1="215" y1="180" x2="420" y2="260" stroke="#5a666b" stroke-width="2.5"/>
+<line x1="420" y1="100" x2="630" y2="180" stroke="#5a666b" stroke-width="2.5"/>
+<line x1="420" y1="260" x2="630" y2="180" stroke="#5a666b" stroke-width="2.5"/>
+<line x1="420" y1="100" x2="420" y2="260" stroke="#a9b5b9" stroke-width="2" stroke-dasharray="5 5"/>
+<g id="e0"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e1"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e2"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e3"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e4"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e5"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e6"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e7"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e8"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e9"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e10"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e11"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e12"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e13"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e14"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e15"><circle r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/></g>
+<text x="434" y="176" font-size="14">広告</text>
+<text x="434" y="195" font-size="14">(見張りの合図)</text>
+<g id="e16"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e17"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e18"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e19"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e20"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e21"><line x1="340" y1="122" x2="356" y2="138" stroke="#c2410c" stroke-width="5"/><line x1="340" y1="138" x2="356" y2="122" stroke="#c2410c" stroke-width="5"/></g>
+<g id="e22"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e23"><line x1="340" y1="122" x2="356" y2="138" stroke="#c2410c" stroke-width="5"/><line x1="340" y1="138" x2="356" y2="122" stroke="#c2410c" stroke-width="5"/></g>
+<g id="e24"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e25"><line x1="340" y1="122" x2="356" y2="138" stroke="#c2410c" stroke-width="5"/><line x1="340" y1="138" x2="356" y2="122" stroke="#c2410c" stroke-width="5"/></g>
+<g id="e26"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e27"><line x1="340" y1="122" x2="356" y2="138" stroke="#c2410c" stroke-width="5"/><line x1="340" y1="138" x2="356" y2="122" stroke="#c2410c" stroke-width="5"/></g>
+<g id="e28"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e29"><line x1="340" y1="122" x2="356" y2="138" stroke="#c2410c" stroke-width="5"/><line x1="340" y1="138" x2="356" y2="122" stroke="#c2410c" stroke-width="5"/></g>
+<g id="e30"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e31"><line x1="340" y1="122" x2="356" y2="138" stroke="#c2410c" stroke-width="5"/><line x1="340" y1="138" x2="356" y2="122" stroke="#c2410c" stroke-width="5"/></g>
+<g id="e32"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e33"><line x1="340" y1="122" x2="356" y2="138" stroke="#c2410c" stroke-width="5"/><line x1="340" y1="138" x2="356" y2="122" stroke="#c2410c" stroke-width="5"/></g>
+<g id="e34"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e35"><line x1="340" y1="122" x2="356" y2="138" stroke="#c2410c" stroke-width="5"/><line x1="340" y1="138" x2="356" y2="122" stroke="#c2410c" stroke-width="5"/></g>
+<g id="e36"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e37"><line x1="340" y1="122" x2="356" y2="138" stroke="#c2410c" stroke-width="5"/><line x1="340" y1="138" x2="356" y2="122" stroke="#c2410c" stroke-width="5"/></g>
+<g id="e38"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e39"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e40"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e41"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e42"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e43"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e44"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e45"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e46"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e47"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e48"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e49"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e50"><rect x="-10" y="-7" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/></g>
+<g id="e51"><circle r="9" fill="#0f766e"/></g>
+<g id="e52"><text x="286" y="250" font-size="14" text-anchor="end" font-weight="bold" fill="#0f766e">Gratuitous ARP</text></g>
+<g id="e53"><circle r="9" fill="#0f766e"/></g>
+<g id="e54"><text x="286" y="118" font-size="14" text-anchor="end" font-weight="bold" fill="#0f766e">Gratuitous ARP</text></g>
+<rect x="26" y="158" width="88" height="44" rx="8" fill="#fff" stroke="#5a666b" stroke-width="2"/>
+<text x="70" y="186" font-size="16" text-anchor="middle" font-weight="bold">client</text>
+<rect x="181" y="158" width="68" height="44" rx="8" fill="#fff" stroke="#5a666b" stroke-width="2"/>
+<text x="215" y="186" font-size="16" text-anchor="middle" font-weight="bold">SW</text>
+<rect x="574" y="158" width="112" height="44" rx="8" fill="#fff" stroke="#5a666b" stroke-width="2"/>
+<text x="630" y="186" font-size="16" text-anchor="middle" font-weight="bold">web</text>
+<g id="e55"><rect x="358" y="68" width="124" height="60" rx="8" stroke="#5a666b" stroke-width="2"/></g>
+<text x="420" y="91" font-size="17" text-anchor="middle" font-weight="bold">lb1</text>
+<g id="e56"><text x="420" y="115" font-size="16" text-anchor="middle" font-weight="bold" fill="#1c2427">MASTER</text></g>
+<g id="e57"><text x="420" y="115" font-size="16" text-anchor="middle" font-weight="bold" fill="#c2410c">停止</text></g>
+<g id="e58"><text x="420" y="115" font-size="16" text-anchor="middle" font-weight="bold" fill="#1c2427">BACKUP</text></g>
+<text x="492" y="84" font-size="14">優先度 100</text>
+<g id="e59"><rect x="358" y="228" width="124" height="60" rx="8" stroke="#5a666b" stroke-width="2"/></g>
+<text x="420" y="251" font-size="17" text-anchor="middle" font-weight="bold">lb2</text>
+<g id="e60"><text x="420" y="275" font-size="16" text-anchor="middle" font-weight="bold" fill="#1c2427">BACKUP</text></g>
+<g id="e61"><text x="420" y="275" font-size="16" text-anchor="middle" font-weight="bold" fill="#1c2427">MASTER</text></g>
+<text x="492" y="286" font-size="14">優先度 90</text>
+<g id="e62"><rect x="356" y="40" width="128" height="24" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="420" y="57" font-size="14" text-anchor="middle" font-weight="bold">VIP を担当</text></g>
+<g id="e63"><rect x="356" y="296" width="128" height="24" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="420" y="313" font-size="14" text-anchor="middle" font-weight="bold">VIP を担当</text></g>
+<rect x="10" y="340" width="680" height="60" rx="8" fill="#fdf3e1" stroke="#b45309" stroke-width="1.5"/>
+<g id="e64"><text x="24" y="364" font-size="16">lb1 が MASTER で、VIP(仮想 IP アドレス)を持っています。</text><text x="24" y="387" font-size="16">lb1 は、1 秒ごとに VRRP の広告を送ります(advert_int 1)。</text></g>
+<g id="e65"><text x="24" y="364" font-size="16">lb1 が故障で突然止まりました。client からの通信は、届きません。</text><text x="24" y="387" font-size="16">lb2 は、広告が約 3 秒続けて届かないと、止まったと判断します。</text></g>
+<g id="e66"><text x="24" y="364" font-size="16">lb2 が MASTER になり、VIP を引き継ぎます。Gratuitous ARP で、</text><text x="24" y="387" font-size="16">VIP の MAC アドレスが変わったことを、周りの機器(client など)に知らせます。</text></g>
+<g id="e67"><text x="24" y="375.5" font-size="16">通信は lb2 を通ります。client は、同じ VIP を使い続けます。</text></g>
+<g id="e68"><text x="24" y="364" font-size="16">lb1 が復帰しました。</text><text x="24" y="387" font-size="16">優先度は、lb1 が 100、lb2 が 90 です。</text></g>
+<g id="e69"><text x="24" y="364" font-size="16">VRRP のプリエンプトは既定で有効なので、lb1 が MASTER に戻ります。</text><text x="24" y="387" font-size="16">戻したくないときは、nopreempt を書き、両方の state を BACKUP にします。</text></g>
+<rect x="10" y="408" width="680" height="4" fill="#e2e8ea"/>
+<g transform="translate(10 0)"><rect id="e70" y="408" width="680" height="4" fill="#5a666b"/></g>
+<rect x="12" y="422" width="20" height="14" rx="3" fill="#f59e0b" stroke="#1c2427" stroke-width="1.2"/>
+<text x="40" y="434" font-size="14">client からの通信</text>
+<circle cx="222" cy="429" r="7" fill="#a78bfa" stroke="#1c2427" stroke-width="1.2"/>
+<text x="236" y="434" font-size="14">広告(動いている知らせ)</text>
+<text x="688" y="434" font-size="14" text-anchor="end">時間は短縮しています</text>
+</g>
+</svg>

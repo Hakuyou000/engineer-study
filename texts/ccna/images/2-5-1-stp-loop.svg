@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" width="700" height="520" role="img" aria-labelledby="t d">
+<title id="t">ループで回り続けるフレームと、STP の働き</title>
+<desc id="d">スイッチ 3 台の三角形。STP がないと、ブロードキャストが 2 方向に回り続け、送るたびに増える。STP が SW3 のポートを 1 つブロックすると止まる。SW1 と SW3 の間が切れると、ブロックを解いて迂回する。</desc>
+<style>#e0{opacity:1}#e1{opacity:0}#e2{transform:translate(170px,270px);opacity:0}#e3{transform:translate(525.12px,275.019px);opacity:0}#e4{transform:translate(438px,277px);opacity:0}#e5{transform:translate(170px,270px);opacity:0}#e6{transform:translate(525.12px,275.019px);opacity:0}#e7{transform:translate(438px,277px);opacity:0}#e8{transform:translate(170px,270px);opacity:0}#e9{transform:translate(525.12px,275.019px);opacity:0}#e10{transform:translate(438px,277px);opacity:0}#e11{transform:translate(170px,345px);opacity:0}#e12{transform:translate(174.88px,275.019px);opacity:0}#e13{transform:translate(170px,277px);opacity:0}#e14{transform:translate(170px,345px);opacity:0}#e15{transform:translate(174.88px,275.019px);opacity:0}#e16{transform:translate(170px,277px);opacity:0}#e17{opacity:1}#e18{opacity:1}#e19{opacity:0}#e20{opacity:1}#e21{opacity:0}#e22{opacity:1}#e23{opacity:1}#e24{opacity:0}#e25{opacity:0}#e26{opacity:0}#e27{opacity:0}#e28{opacity:0}#e29{opacity:0}#e30{opacity:0}#e31{opacity:0}#e32{opacity:0}#e33{opacity:0}#e34{opacity:0}#e35{opacity:0}#e36{opacity:0}#e37{opacity:0}#e38{opacity:0}#e39{opacity:0}#e40{opacity:0}#e41{opacity:0}#e42{opacity:0}#e43{opacity:0}#e44{opacity:0}#e45{opacity:0}#e46{opacity:0}#e47{opacity:0}#e48{opacity:1}#e49{opacity:0}#e50{opacity:0}#e51{opacity:0}#e52{opacity:1}#e53{opacity:0}#e54{opacity:0}#e55{opacity:0}
+@media (prefers-reduced-motion:no-preference){#e0{animation:e0a 60.27s step-end infinite}#e1{animation:e1a 60.27s step-end infinite}#e2{animation:e2a 60.27s linear infinite,e2b 60.27s step-end infinite}#e3{animation:e3a 60.27s linear infinite,e3b 60.27s step-end infinite}#e4{animation:e4a 60.27s linear infinite,e4b 60.27s step-end infinite}#e5{animation:e5a 60.27s linear infinite,e5b 60.27s step-end infinite}#e6{animation:e6a 60.27s linear infinite,e6b 60.27s step-end infinite}#e7{animation:e7a 60.27s linear infinite,e7b 60.27s step-end infinite}#e8{animation:e8a 60.27s linear infinite,e8b 60.27s step-end infinite}#e9{animation:e9a 60.27s linear infinite,e9b 60.27s step-end infinite}#e10{animation:e10a 60.27s linear infinite,e10b 60.27s step-end infinite}#e11{animation:e11a 60.27s linear infinite,e11b 60.27s step-end infinite}#e12{animation:e12a 60.27s linear infinite,e12b 60.27s step-end infinite}#e13{animation:e13a 60.27s linear infinite,e13b 60.27s step-end infinite}#e14{animation:e14a 60.27s linear infinite,e14b 60.27s step-end infinite}#e15{animation:e15a 60.27s linear infinite,e15b 60.27s step-end infinite}#e16{animation:e16a 60.27s linear infinite,e16b 60.27s step-end infinite}#e17{animation:e17a 60.27s step-end infinite}#e18{animation:e18a 60.27s step-end infinite}#e19{animation:e19a 60.27s step-end infinite}#e20{animation:e20a 60.27s step-end infinite}#e21{animation:e21a 60.27s step-end infinite}#e22{animation:e22a 60.27s step-end infinite}#e23{animation:e23a 60.27s step-end infinite}#e24{animation:e24a 60.27s step-end infinite}#e25{animation:e25a 60.27s step-end infinite}#e26{animation:e26a 60.27s step-end infinite}#e27{animation:e27a 60.27s step-end infinite}#e28{animation:e28a 60.27s step-end infinite}#e29{animation:e29a 60.27s step-end infinite}#e30{animation:e30a 60.27s step-end infinite}#e31{animation:e31a 60.27s step-end infinite}#e32{animation:e32a 60.27s step-end infinite}#e33{animation:e33a 60.27s step-end infinite}#e34{animation:e34a 60.27s step-end infinite}#e35{animation:e35a 60.27s step-end infinite}#e36{animation:e36a 60.27s step-end infinite}#e37{animation:e37a 60.27s step-end infinite}#e38{animation:e38a 60.27s step-end infinite}#e39{animation:e39a 60.27s step-end infinite}#e40{animation:e40a 60.27s step-end infinite}#e41{animation:e41a 60.27s step-end infinite}#e42{animation:e42a 60.27s step-end infinite}#e43{animation:e43a 60.27s step-end infinite}#e44{animation:e44a 60.27s step-end infinite}#e45{animation:e45a 60.27s step-end infinite}#e46{animation:e46a 60.27s step-end infinite}#e47{animation:e47a 60.27s step-end infinite}#e48{animation:e48a 60.27s step-end infinite}#e49{animation:e49a 60.27s step-end infinite}#e50{animation:e50a 60.27s step-end infinite}#e51{animation:e51a 60.27s step-end infinite}#e52{animation:e52a 60.27s step-end infinite}#e53{animation:e53a 60.27s step-end infinite}#e54{animation:e54a 60.27s step-end infinite}#e55{animation:e55a 60.27s step-end infinite}#e56{animation:e56 60.27s linear infinite}}
+@keyframes e0a{0%{opacity:1}76.416%{opacity:0}100%{opacity:0}}
+@keyframes e1a{0%{opacity:0}76.416%{opacity:1}100%{opacity:1}}
+@keyframes e2a{0%{transform:translate(170px,345px)}12.477%{transform:translate(170px,345px)}14.695%{transform:translate(170px,270px)}100%{transform:translate(170px,270px)}}
+@keyframes e2b{0%{opacity:0}12.477%{opacity:1}14.695%{opacity:0}100%{opacity:0}}
+@keyframes e3a{0%{transform:translate(174.88px,275.019px)}14.747%{transform:translate(174.88px,275.019px)}18.579%{transform:translate(354.88px,100.019px)}18.631%{transform:translate(345.12px,100.019px)}22.462%{transform:translate(525.12px,275.019px)}22.514%{transform:translate(530px,263px)}26.346%{transform:translate(170px,263px)}26.398%{transform:translate(174.88px,275.019px)}30.23%{transform:translate(354.88px,100.019px)}30.281%{transform:translate(345.12px,100.019px)}33.183%{transform:translate(525.12px,275.019px)}33.216%{transform:translate(530px,263px)}35.672%{transform:translate(170px,263px)}35.705%{transform:translate(174.88px,275.019px)}38.161%{transform:translate(354.88px,100.019px)}38.194%{transform:translate(345.12px,100.019px)}40.649%{transform:translate(525.12px,275.019px)}40.683%{transform:translate(530px,263px)}43.138%{transform:translate(170px,263px)}43.171%{transform:translate(174.88px,275.019px)}45.627%{transform:translate(354.88px,100.019px)}45.66%{transform:translate(345.12px,100.019px)}48.116%{transform:translate(525.12px,275.019px)}48.149%{transform:translate(530px,263px)}50.628%{transform:translate(170px,263px)}50.663%{transform:translate(174.88px,275.019px)}53.238%{transform:translate(354.88px,100.019px)}53.272%{transform:translate(345.12px,100.019px)}55.847%{transform:translate(525.12px,275.019px)}100%{transform:translate(525.12px,275.019px)}}
+@keyframes e3b{0%{opacity:0}14.695%{opacity:1}55.847%{opacity:0}100%{opacity:0}}
+@keyframes e4a{0%{transform:translate(170px,277px)}14.747%{transform:translate(170px,277px)}18.579%{transform:translate(530px,277px)}18.631%{transform:translate(534.88px,264.981px)}22.462%{transform:translate(354.88px,89.981px)}22.514%{transform:translate(345.12px,89.981px)}26.346%{transform:translate(165.12px,264.981px)}26.398%{transform:translate(170px,277px)}30.23%{transform:translate(530px,277px)}30.281%{transform:translate(534.88px,264.981px)}33.183%{transform:translate(354.88px,89.981px)}33.216%{transform:translate(345.12px,89.981px)}35.672%{transform:translate(165.12px,264.981px)}35.705%{transform:translate(170px,277px)}38.161%{transform:translate(530px,277px)}38.194%{transform:translate(534.88px,264.981px)}40.649%{transform:translate(354.88px,89.981px)}40.683%{transform:translate(345.12px,89.981px)}43.138%{transform:translate(165.12px,264.981px)}43.171%{transform:translate(170px,277px)}45.627%{transform:translate(530px,277px)}45.66%{transform:translate(534.88px,264.981px)}48.116%{transform:translate(354.88px,89.981px)}48.149%{transform:translate(345.12px,89.981px)}50.628%{transform:translate(165.12px,264.981px)}50.663%{transform:translate(170px,277px)}52.571%{transform:translate(438px,277px)}100%{transform:translate(438px,277px)}}
+@keyframes e4b{0%{opacity:0}14.695%{opacity:1}53.093%{opacity:0}100%{opacity:0}}
+@keyframes e5a{0%{transform:translate(170px,345px)}29.453%{transform:translate(170px,345px)}31.524%{transform:translate(170px,270px)}100%{transform:translate(170px,270px)}}
+@keyframes e5b{0%{opacity:0}29.453%{opacity:1}31.524%{opacity:0}100%{opacity:0}}
+@keyframes e6a{0%{transform:translate(174.88px,275.019px)}31.557%{transform:translate(174.88px,275.019px)}34.013%{transform:translate(354.88px,100.019px)}34.046%{transform:translate(345.12px,100.019px)}36.502%{transform:translate(525.12px,275.019px)}36.535%{transform:translate(530px,263px)}38.99%{transform:translate(170px,263px)}39.023%{transform:translate(174.88px,275.019px)}41.479%{transform:translate(354.88px,100.019px)}41.512%{transform:translate(345.12px,100.019px)}43.968%{transform:translate(525.12px,275.019px)}44.001%{transform:translate(530px,263px)}46.457%{transform:translate(170px,263px)}46.49%{transform:translate(174.88px,275.019px)}48.945%{transform:translate(354.88px,100.019px)}48.978%{transform:translate(345.12px,100.019px)}51.498%{transform:translate(525.12px,275.019px)}100%{transform:translate(525.12px,275.019px)}}
+@keyframes e6b{0%{opacity:0}31.524%{opacity:1}51.498%{opacity:0}100%{opacity:0}}
+@keyframes e7a{0%{transform:translate(170px,277px)}31.557%{transform:translate(170px,277px)}34.013%{transform:translate(530px,277px)}34.046%{transform:translate(534.88px,264.981px)}36.502%{transform:translate(354.88px,89.981px)}36.535%{transform:translate(345.12px,89.981px)}38.99%{transform:translate(165.12px,264.981px)}39.023%{transform:translate(170px,277px)}41.479%{transform:translate(530px,277px)}41.512%{transform:translate(534.88px,264.981px)}43.968%{transform:translate(354.88px,89.981px)}44.001%{transform:translate(345.12px,89.981px)}46.457%{transform:translate(165.12px,264.981px)}46.49%{transform:translate(170px,277px)}48.945%{transform:translate(530px,277px)}48.978%{transform:translate(534.88px,264.981px)}51.498%{transform:translate(354.88px,89.981px)}51.533%{transform:translate(345.12px,89.981px)}54.107%{transform:translate(165.12px,264.981px)}54.142%{transform:translate(170px,277px)}56.05%{transform:translate(438px,277px)}100%{transform:translate(438px,277px)}}
+@keyframes e7b{0%{opacity:0}31.524%{opacity:1}56.572%{opacity:0}100%{opacity:0}}
+@keyframes e8a{0%{transform:translate(170px,345px)}40.981%{transform:translate(170px,345px)}42.309%{transform:translate(170px,270px)}100%{transform:translate(170px,270px)}}
+@keyframes e8b{0%{opacity:0}40.981%{opacity:1}42.309%{opacity:0}100%{opacity:0}}
+@keyframes e9a{0%{transform:translate(174.88px,275.019px)}42.342%{transform:translate(174.88px,275.019px)}44.797%{transform:translate(354.88px,100.019px)}44.831%{transform:translate(345.12px,100.019px)}47.286%{transform:translate(525.12px,275.019px)}47.319%{transform:translate(530px,263px)}49.775%{transform:translate(170px,263px)}49.808%{transform:translate(174.88px,275.019px)}52.368%{transform:translate(354.88px,100.019px)}52.403%{transform:translate(345.12px,100.019px)}54.977%{transform:translate(525.12px,275.019px)}100%{transform:translate(525.12px,275.019px)}}
+@keyframes e9b{0%{opacity:0}42.309%{opacity:1}54.977%{opacity:0}100%{opacity:0}}
+@keyframes e10a{0%{transform:translate(170px,277px)}42.342%{transform:translate(170px,277px)}44.797%{transform:translate(530px,277px)}44.831%{transform:translate(534.88px,264.981px)}47.286%{transform:translate(354.88px,89.981px)}47.319%{transform:translate(345.12px,89.981px)}49.775%{transform:translate(165.12px,264.981px)}49.808%{transform:translate(170px,277px)}51.701%{transform:translate(438px,277px)}100%{transform:translate(438px,277px)}}
+@keyframes e10b{0%{opacity:0}42.309%{opacity:1}52.223%{opacity:0}100%{opacity:0}}
+@keyframes e11a{0%{transform:translate(170px,345px)}62.718%{transform:translate(170px,345px)}64.544%{transform:translate(170px,270px)}100%{transform:translate(170px,270px)}}
+@keyframes e11b{0%{opacity:0}62.718%{opacity:1}64.544%{opacity:0}100%{opacity:0}}
+@keyframes e12a{0%{transform:translate(174.88px,275.019px)}64.59%{transform:translate(174.88px,275.019px)}67.969%{transform:translate(354.88px,100.019px)}68.014%{transform:translate(345.12px,100.019px)}71.393%{transform:translate(525.12px,275.019px)}100%{transform:translate(525.12px,275.019px)}}
+@keyframes e12b{0%{opacity:0}64.544%{opacity:1}71.393%{opacity:0}100%{opacity:0}}
+@keyframes e13a{0%{transform:translate(170px,277px)}64.59%{transform:translate(170px,277px)}67.094%{transform:translate(438px,277px)}100%{transform:translate(438px,277px)}}
+@keyframes e13b{0%{opacity:0}64.544%{opacity:1}67.779%{opacity:0}100%{opacity:0}}
+@keyframes e14a{0%{transform:translate(170px,345px)}86.727%{transform:translate(170px,345px)}88.054%{transform:translate(170px,270px)}100%{transform:translate(170px,270px)}}
+@keyframes e14b{0%{opacity:0}86.727%{opacity:1}88.054%{opacity:0}100%{opacity:0}}
+@keyframes e15a{0%{transform:translate(174.88px,275.019px)}88.087%{transform:translate(174.88px,275.019px)}90.543%{transform:translate(354.88px,100.019px)}100%{transform:translate(354.88px,100.019px)}}
+@keyframes e15b{0%{opacity:0}88.054%{opacity:1}90.543%{opacity:0}100%{opacity:0}}
+@keyframes e16a{0%{transform:translate(170px,277px)}88.087%{transform:translate(170px,277px)}90.543%{transform:translate(530px,277px)}100%{transform:translate(530px,277px)}}
+@keyframes e16b{0%{opacity:0}88.054%{opacity:1}90.543%{opacity:0}100%{opacity:0}}
+@keyframes e17a{0%{opacity:0}50.107%{opacity:1}82.86%{opacity:0}100%{opacity:0}}
+@keyframes e18a{0%{opacity:0}50.107%{opacity:1}82.86%{opacity:0}100%{opacity:0}}
+@keyframes e19a{0%{opacity:0}82.86%{opacity:1}100%{opacity:1}}
+@keyframes e20a{0%{opacity:0}50.107%{opacity:1}100%{opacity:1}}
+@keyframes e21a{0%{opacity:1}50.107%{opacity:0}100%{opacity:0}}
+@keyframes e22a{0%{opacity:0}50.107%{opacity:1}100%{opacity:1}}
+@keyframes e23a{0%{opacity:1}14.695%{opacity:0}56.572%{opacity:1}64.544%{opacity:0}71.393%{opacity:1}88.054%{opacity:0}90.543%{opacity:1}100%{opacity:1}}
+@keyframes e24a{0%{opacity:0}14.695%{opacity:1}31.524%{opacity:0}54.977%{opacity:1}55.847%{opacity:0}64.544%{opacity:1}67.779%{opacity:0}88.054%{opacity:1}90.543%{opacity:0}100%{opacity:0}}
+@keyframes e25a{0%{opacity:0}31.524%{opacity:1}42.309%{opacity:0}52.223%{opacity:1}53.093%{opacity:0}100%{opacity:0}}
+@keyframes e26a{0%{opacity:0}42.309%{opacity:1}51.498%{opacity:0}100%{opacity:0}}
+@keyframes e27a{0%{opacity:0}51.498%{opacity:1}52.223%{opacity:0}100%{opacity:0}}
+@keyframes e28a{0%{opacity:0}53.093%{opacity:1}54.977%{opacity:0}100%{opacity:0}}
+@keyframes e29a{0%{opacity:0}55.847%{opacity:1}56.572%{opacity:0}67.779%{opacity:1}71.393%{opacity:0}100%{opacity:0}}
+@keyframes e30a{0%{opacity:1}18.579%{opacity:0}60.891%{opacity:1}71.393%{opacity:0}86.727%{opacity:1}90.543%{opacity:0}100%{opacity:0}}
+@keyframes e31a{0%{opacity:0}18.579%{opacity:1}22.462%{opacity:0}71.393%{opacity:1}86.727%{opacity:0}90.543%{opacity:1}100%{opacity:1}}
+@keyframes e32a{0%{opacity:0}22.462%{opacity:1}30.23%{opacity:0}100%{opacity:0}}
+@keyframes e33a{0%{opacity:0}30.23%{opacity:1}33.183%{opacity:0}100%{opacity:0}}
+@keyframes e34a{0%{opacity:0}33.183%{opacity:1}34.013%{opacity:0}100%{opacity:0}}
+@keyframes e35a{0%{opacity:0}34.013%{opacity:1}36.502%{opacity:0}100%{opacity:0}}
+@keyframes e36a{0%{opacity:0}36.502%{opacity:1}38.161%{opacity:0}100%{opacity:0}}
+@keyframes e37a{0%{opacity:0}38.161%{opacity:1}40.649%{opacity:0}100%{opacity:0}}
+@keyframes e38a{0%{opacity:0}40.649%{opacity:1}41.479%{opacity:0}100%{opacity:0}}
+@keyframes e39a{0%{opacity:0}41.479%{opacity:1}43.968%{opacity:0}100%{opacity:0}}
+@keyframes e40a{0%{opacity:0}43.968%{opacity:1}44.797%{opacity:0}100%{opacity:0}}
+@keyframes e41a{0%{opacity:0}44.797%{opacity:1}45.627%{opacity:0}100%{opacity:0}}
+@keyframes e42a{0%{opacity:0}45.627%{opacity:1}47.286%{opacity:0}100%{opacity:0}}
+@keyframes e43a{0%{opacity:0}47.286%{opacity:1}48.116%{opacity:0}100%{opacity:0}}
+@keyframes e44a{0%{opacity:0}48.116%{opacity:1}48.945%{opacity:0}100%{opacity:0}}
+@keyframes e45a{0%{opacity:0}48.945%{opacity:1}51.498%{opacity:0}100%{opacity:0}}
+@keyframes e46a{0%{opacity:0}51.498%{opacity:1}54.977%{opacity:0}100%{opacity:0}}
+@keyframes e47a{0%{opacity:0}54.977%{opacity:1}55.847%{opacity:0}100%{opacity:0}}
+@keyframes e48a{0%{opacity:0}55.847%{opacity:1}60.891%{opacity:0}100%{opacity:0}}
+@keyframes e49a{0%{opacity:1}14.695%{opacity:0}100%{opacity:0}}
+@keyframes e50a{0%{opacity:0}14.695%{opacity:1}31.524%{opacity:0}100%{opacity:0}}
+@keyframes e51a{0%{opacity:0}31.524%{opacity:1}50.107%{opacity:0}100%{opacity:0}}
+@keyframes e52a{0%{opacity:0}50.107%{opacity:1}60.891%{opacity:0}100%{opacity:0}}
+@keyframes e53a{0%{opacity:0}60.891%{opacity:1}76.416%{opacity:0}100%{opacity:0}}
+@keyframes e54a{0%{opacity:0}76.416%{opacity:1}86.727%{opacity:0}100%{opacity:0}}
+@keyframes e55a{0%{opacity:0}86.727%{opacity:1}100%{opacity:1}}
+@keyframes e56{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="350" y="28" font-size="18" text-anchor="middle" font-weight="bold">ループで回り続けるフレームと、STP の働き</text>
+<line x1="350" y1="95" x2="170" y2="270" stroke="#5a666b" stroke-width="3"/>
+<line x1="170" y1="270" x2="530" y2="270" stroke="#5a666b" stroke-width="3"/>
+<g id="e0"><line x1="350" y1="95" x2="530" y2="270" stroke="#5a666b" stroke-width="3"/></g>
+<g id="e1"><line x1="350" y1="95" x2="530" y2="270" stroke="#e3b7a5" stroke-width="3" stroke-dasharray="7 7"/><line x1="429" y1="171" x2="451" y2="193" stroke="#c2410c" stroke-width="5"/><line x1="429" y1="193" x2="451" y2="171" stroke="#c2410c" stroke-width="5"/></g>
+<line x1="170" y1="270" x2="170" y2="350" stroke="#5a666b" stroke-width="3"/>
+<line x1="530" y1="270" x2="530" y2="350" stroke="#5a666b" stroke-width="3"/>
+<g id="e2"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">1</text></g>
+<g id="e3"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">1</text></g>
+<g id="e4"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">1</text></g>
+<g id="e5"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">2</text></g>
+<g id="e6"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">2</text></g>
+<g id="e7"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">2</text></g>
+<g id="e8"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">3</text></g>
+<g id="e9"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">3</text></g>
+<g id="e10"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">3</text></g>
+<g id="e11"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">4</text></g>
+<g id="e12"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">4</text></g>
+<g id="e13"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">4</text></g>
+<g id="e14"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">5</text></g>
+<g id="e15"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">5</text></g>
+<g id="e16"><circle r="12" fill="#f59e0b" stroke="#1c2427" stroke-width="1.5"/><text x="0" y="5" font-size="14" text-anchor="middle" font-weight="bold">5</text></g>
+<g id="e17"><line x1="436" y1="260" x2="456" y2="280" stroke="#c2410c" stroke-width="5"/><line x1="436" y1="280" x2="456" y2="260" stroke="#c2410c" stroke-width="5"/></g>
+<g id="e18"><text x="424" y="306" text-anchor="middle" font-weight="bold" fill="#c2410c">ブロック</text></g>
+<g id="e19"><text x="424" y="306" text-anchor="middle" font-weight="bold" fill="#0f766e">開いた</text></g>
+<rect x="292" y="69" width="116" height="52" rx="8" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<text x="350" y="101" font-size="17" text-anchor="middle" font-weight="bold">SW1</text>
+<rect x="112" y="244" width="116" height="52" rx="8" fill="#eef2f7" stroke="#5a666b" stroke-width="2"/>
+<text x="170" y="276" font-size="17" text-anchor="middle" font-weight="bold">SW2</text>
+<rect x="472" y="244" width="116" height="52" rx="8" fill="#eef2f7" stroke="#5a666b" stroke-width="2"/>
+<text x="530" y="276" font-size="17" text-anchor="middle" font-weight="bold">SW3</text>
+<rect x="130" y="346" width="80" height="34" rx="8" fill="#fff" stroke="#5a666b" stroke-width="2"/>
+<text x="170" y="369" font-size="16" text-anchor="middle" font-weight="bold">PC1</text>
+<rect x="490" y="346" width="80" height="34" rx="8" fill="#fff" stroke="#5a666b" stroke-width="2"/>
+<text x="530" y="369" font-size="16" text-anchor="middle" font-weight="bold">PC2</text>
+<g id="e20"><text x="350" y="62" font-size="14" text-anchor="middle" font-weight="bold" fill="#0f766e">ルートブリッジ</text></g>
+<g id="e21"><rect x="14" y="48" width="112" height="36" rx="8" fill="#fde8df" stroke="#c2410c" stroke-width="2"/><text x="70" y="72" font-size="16" text-anchor="middle" font-weight="bold">STP なし</text></g>
+<g id="e22"><rect x="14" y="48" width="112" height="36" rx="8" fill="#cfe9e3" stroke="#0f766e" stroke-width="2"/><text x="70" y="72" font-size="16" text-anchor="middle" font-weight="bold">STP あり</text></g>
+<text x="490" y="66" font-size="14">スイッチ間のフレーム</text>
+<g id="e23"><text x="680" y="68" font-size="22" text-anchor="end" font-weight="bold">0</text></g>
+<g id="e24"><text x="680" y="68" font-size="22" text-anchor="end" font-weight="bold">2</text></g>
+<g id="e25"><text x="680" y="68" font-size="22" text-anchor="end" font-weight="bold">4</text></g>
+<g id="e26"><text x="680" y="68" font-size="22" text-anchor="end" font-weight="bold">6</text></g>
+<g id="e27"><text x="680" y="68" font-size="22" text-anchor="end" font-weight="bold">5</text></g>
+<g id="e28"><text x="680" y="68" font-size="22" text-anchor="end" font-weight="bold">3</text></g>
+<g id="e29"><text x="680" y="68" font-size="22" text-anchor="end" font-weight="bold">1</text></g>
+<text x="490" y="96" font-size="14">PC2 に届いた数</text>
+<g id="e30"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">0</text></g>
+<g id="e31"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">1</text></g>
+<g id="e32"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">2</text></g>
+<g id="e33"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">3</text></g>
+<g id="e34"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">4</text></g>
+<g id="e35"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">5</text></g>
+<g id="e36"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">6</text></g>
+<g id="e37"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">7</text></g>
+<g id="e38"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">8</text></g>
+<g id="e39"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">9</text></g>
+<g id="e40"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">10</text></g>
+<g id="e41"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">11</text></g>
+<g id="e42"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">12</text></g>
+<g id="e43"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">13</text></g>
+<g id="e44"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">14</text></g>
+<g id="e45"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">15</text></g>
+<g id="e46"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">16</text></g>
+<g id="e47"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">17</text></g>
+<g id="e48"><text x="680" y="98" font-size="22" text-anchor="end" font-weight="bold">18</text></g>
+<rect x="10" y="396" width="680" height="60" rx="8" fill="#fdf3e1" stroke="#b45309" stroke-width="1.5"/>
+<g id="e49"><text x="24" y="420" font-size="16">スイッチ 3 台を三角形につなぐと、道が輪になります(ループ)。</text><text x="24" y="443" font-size="16">PC1 がブロードキャストを送ります。数字は、何回目に送ったものかです。</text></g>
+<g id="e50"><text x="24" y="420" font-size="16">スイッチは、受け取ったポート以外のすべてのポートに送ります(フラッディング)。</text><text x="24" y="443" font-size="16">フレームは 2 方向に分かれ、輪を回り続けます。PC2 には何度も届きます。</text></g>
+<g id="e51"><text x="24" y="420" font-size="16">イーサネットのフレームには TTL がないので、いつまでも消えません。</text><text x="24" y="443" font-size="16">送るたびに回る数が増えます。これがブロードキャストストームです。</text></g>
+<g id="e52"><text x="24" y="420" font-size="16">STP が SW3 のポートを 1 つブロックすると、輪が切れます。</text><text x="24" y="443" font-size="16">回っていたフレームは、そこで止まります。</text></g>
+<g id="e53"><text x="24" y="420" font-size="16">数を 0 に戻して、もう一度送ります。PC2 には、SW1 を通って 1 回だけ届きます。</text><text x="24" y="443" font-size="16">SW2 から直接来たフレームは、ブロックしたポートで捨てられます。</text></g>
+<g id="e54"><text x="24" y="420" font-size="16">SW1 と SW3 の間が切れました。</text><text x="24" y="443" font-size="16">STP は、ブロックしていたポートを開けて、別の道に切り替えます。</text></g>
+<g id="e55"><text x="24" y="420" font-size="16">数を 0 に戻して、もう一度送ります。SW2 から SW3 へ直接届きます。</text><text x="24" y="443" font-size="16">冗長なリンクを残したまま、ループを防げます。</text></g>
+<rect x="10" y="464" width="680" height="4" fill="#e2e8ea"/>
+<g transform="translate(10 0)"><rect id="e56" y="464" width="680" height="4" fill="#5a666b"/></g>
+<text x="12" y="490" font-size="14">スイッチの間のフレームだけを描いています。PC に向かうフレームは、数だけを示しています。</text>
+<text x="12" y="511" font-size="14">時間は短縮しています。実際の切り替えは、STP で 30〜50 秒、RSTP で数秒以内です。</text>
+</g>
+</svg>
