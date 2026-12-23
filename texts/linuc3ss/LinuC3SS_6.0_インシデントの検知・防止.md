@@ -219,7 +219,7 @@ SecRule ARGS "@rx (?i)<script" \
 ```
 
 - ルールの書き方は `SecRule 見る場所 "条件" "動き"` です。`id` は必ず付けます。
-- **OWASP CRS(Core Rule Set)**は、ModSecurity で使う、公開されたルールの集まりです。SQL インジェクション、XSS、パス・トラバーサルなどを広く見ます。Debian 系は `modsecurity-crs`、RHEL 系は `mod_security_crs` パッケージで入ります。ただし、どちらも CRS 3.3 系です。CRS 4 を使うときは、公式(coreruleset.org や GitHub のリリース)から取ってきます。
+- **OWASP CRS**(Core Rule Set)は、ModSecurity で使う、公開されたルールの集まりです。SQL インジェクション、XSS、パス・トラバーサルなどを広く見ます。Debian 系は `modsecurity-crs`、RHEL 系は `mod_security_crs` パッケージで入ります。ただし、どちらも CRS 3.3 系です。CRS 4 を使うときは、公式(coreruleset.org や GitHub のリリース)から取ってきます。
 - CRS は、要求ごとに点数(異常スコア)を足して、合計がしきい値に達したら拒否する方式が基本です。点数は、検知のルールが足し、拒否の判定は 949110 のルールが行います。CRITICAL のルール 1 つが 5 点で、既定のしきい値は、要求が 5、応答が 4 です。【要確認】(CRS 4 の既定値)
 
 ### 8. 攻撃の種類と、見つけ方、防ぎ方
