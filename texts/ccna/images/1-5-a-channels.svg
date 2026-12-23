@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 330" width="740" height="330" role="img" aria-labelledby="t">
+<title id="t">2.4 GHz 帯のチャネルの重なり(幅 20 MHz)</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a666b"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="370" y="28" text-anchor="middle" font-size="18" fill="#1c2427" font-weight="bold">2.4 GHz 帯のチャネルの重なり(幅 20 MHz)</text>
+<path d="M118,210 C133.6,77 258.4,77 274,210" fill="none" stroke="#a9b4b8" stroke-width="1.3" fill-opacity="0.75"/>
+<path d="M157,210 C172.6,77 297.4,77 313,210" fill="none" stroke="#a9b4b8" stroke-width="1.3" fill-opacity="0.75"/>
+<path d="M196,210 C211.6,77 336.4,77 352,210" fill="none" stroke="#a9b4b8" stroke-width="1.3" fill-opacity="0.75"/>
+<path d="M235,210 C250.6,77 375.4,77 391,210" fill="none" stroke="#a9b4b8" stroke-width="1.3" fill-opacity="0.75"/>
+<path d="M313,210 C328.6,77 453.4,77 469,210" fill="none" stroke="#a9b4b8" stroke-width="1.3" fill-opacity="0.75"/>
+<path d="M352,210 C367.6,77 492.4,77 508,210" fill="none" stroke="#a9b4b8" stroke-width="1.3" fill-opacity="0.75"/>
+<path d="M391,210 C406.6,77 531.4,77 547,210" fill="none" stroke="#a9b4b8" stroke-width="1.3" fill-opacity="0.75"/>
+<path d="M430,210 C445.6,77 570.4,77 586,210" fill="none" stroke="#a9b4b8" stroke-width="1.3" fill-opacity="0.75"/>
+<path d="M508,210 C523.6,77 648.4,77 664,210" fill="none" stroke="#a9b4b8" stroke-width="1.3" fill-opacity="0.75"/>
+<path d="M547,210 C562.6,77 687.4,77 703,210" fill="none" stroke="#a9b4b8" stroke-width="1.3" fill-opacity="0.75"/>
+<path d="M79,210 C94.6,50.4 219.4,50.4 235,210" fill="#8fcabf" stroke="#0f766e" stroke-width="2.5" fill-opacity="0.75"/>
+<path d="M274,210 C289.6,50.4 414.4,50.4 430,210" fill="#8fcabf" stroke="#0f766e" stroke-width="2.5" fill-opacity="0.75"/>
+<path d="M469,210 C484.6,50.4 609.4,50.4 625,210" fill="#8fcabf" stroke="#0f766e" stroke-width="2.5" fill-opacity="0.75"/>
+<line x1="30" y1="210" x2="715" y2="210" stroke="#5a666b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="157" y="230" text-anchor="middle" font-size="15" fill="#0f766e" font-weight="bold">1</text>
+<text x="196" y="230" text-anchor="middle" font-size="14" fill="#1c2427">2</text>
+<text x="235" y="230" text-anchor="middle" font-size="14" fill="#1c2427">3</text>
+<text x="274" y="230" text-anchor="middle" font-size="14" fill="#1c2427">4</text>
+<text x="313" y="230" text-anchor="middle" font-size="14" fill="#1c2427">5</text>
+<text x="352" y="230" text-anchor="middle" font-size="15" fill="#0f766e" font-weight="bold">6</text>
+<text x="391" y="230" text-anchor="middle" font-size="14" fill="#1c2427">7</text>
+<text x="430" y="230" text-anchor="middle" font-size="14" fill="#1c2427">8</text>
+<text x="469" y="230" text-anchor="middle" font-size="14" fill="#1c2427">9</text>
+<text x="508" y="230" text-anchor="middle" font-size="14" fill="#1c2427">10</text>
+<text x="547" y="230" text-anchor="middle" font-size="15" fill="#0f766e" font-weight="bold">11</text>
+<text x="586" y="230" text-anchor="middle" font-size="14" fill="#1c2427">12</text>
+<text x="625" y="230" text-anchor="middle" font-size="14" fill="#1c2427">13</text>
+<text x="157" y="160" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">チャネル 1</text>
+<text x="157" y="250" text-anchor="middle" font-size="14" fill="#0f766e">2412 MHz</text>
+<text x="352" y="160" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">チャネル 6</text>
+<text x="352" y="250" text-anchor="middle" font-size="14" fill="#0f766e">2437 MHz</text>
+<text x="547" y="160" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">チャネル 11</text>
+<text x="547" y="250" text-anchor="middle" font-size="14" fill="#0f766e">2462 MHz</text>
+<text x="370" y="282" text-anchor="middle" font-size="14" fill="#1c2427">横軸は周波数、数字はチャネルの番号です。隣の番号とは 5 MHz しか離れていません。</text>
+<text x="370" y="306" text-anchor="middle" font-size="14" fill="#1c2427">幅が 20 MHz なので、1、6、11 なら重なりません。灰色の線は、ほかのチャネルです。</text>
+</g>
+</svg>

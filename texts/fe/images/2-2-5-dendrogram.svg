@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" width="680" height="380" role="img" aria-labelledby="t">
+<title id="t">デンドログラム(クラスタ分析の例)</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a666b"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="340" y="28" text-anchor="middle" font-size="18" fill="#1c2427" font-weight="bold">デンドログラム(クラスタ分析の例)</text>
+<path d="M170,300 V262 H260 V300" fill="none" stroke="#0f766e" stroke-width="2.5" />
+<path d="M460,300 V243 H550 V300" fill="none" stroke="#0f766e" stroke-width="2.5" />
+<path d="M370,300 V186 H505.0 V243" fill="none" stroke="#0f766e" stroke-width="2.5" />
+<path d="M215.0,262 V87.2 H437.5 V186" fill="none" stroke="#0f766e" stroke-width="2.5" />
+<path d="M326.25,87.2 V72" fill="none" stroke="#0f766e" stroke-width="2.5" />
+<text x="170" y="320" text-anchor="middle" font-size="14" fill="#1c2427">商品 P</text>
+<text x="260" y="320" text-anchor="middle" font-size="14" fill="#1c2427">商品 Q</text>
+<text x="370" y="320" text-anchor="middle" font-size="14" fill="#1c2427">商品 R</text>
+<text x="460" y="320" text-anchor="middle" font-size="14" fill="#1c2427">商品 S</text>
+<text x="550" y="320" text-anchor="middle" font-size="14" fill="#1c2427">商品 T</text>
+<line x1="110" y1="136.6" x2="650" y2="136.6" stroke="#b45309" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="450" y="128.6" text-anchor="start" font-size="14" fill="#b45309" font-weight="bold">ここで切ると 2 つに分かれる</text>
+<line x1="100" y1="300" x2="100" y2="68" stroke="#5a666b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="92" y="62" text-anchor="start" font-size="14" fill="#1c2427">違いの大きさ</text>
+<text x="215" y="346" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">グループ 1</text>
+<text x="460" y="346" text-anchor="middle" font-size="14" fill="#1c2427" font-weight="bold">グループ 2</text>
+<text x="340" y="370" text-anchor="middle" font-size="14" fill="#1c2427">低い位置でつながるものほど、似ています。</text>
+</g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" role="img" aria-labelledby="t">
+<title id="t">ニューラルネットワークの層</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a666b"/></marker><marker id="arrowO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="350" y="28" text-anchor="middle" font-size="18" fill="#1c2427" font-weight="bold">ニューラルネットワークの層</text>
+<line x1="110" y1="123" x2="270" y2="97" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="110" y1="123" x2="270" y2="149" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="110" y1="123" x2="270" y2="201" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="110" y1="123" x2="270" y2="253" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="110" y1="175" x2="270" y2="97" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="110" y1="175" x2="270" y2="149" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="110" y1="175" x2="270" y2="201" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="110" y1="175" x2="270" y2="253" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="110" y1="227" x2="270" y2="97" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="110" y1="227" x2="270" y2="149" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="110" y1="227" x2="270" y2="201" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="110" y1="227" x2="270" y2="253" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="97" x2="430" y2="97" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="97" x2="430" y2="149" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="97" x2="430" y2="201" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="97" x2="430" y2="253" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="149" x2="430" y2="97" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="149" x2="430" y2="149" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="149" x2="430" y2="201" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="149" x2="430" y2="253" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="201" x2="430" y2="97" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="201" x2="430" y2="149" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="201" x2="430" y2="201" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="201" x2="430" y2="253" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="253" x2="430" y2="97" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="253" x2="430" y2="149" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="253" x2="430" y2="201" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="270" y1="253" x2="430" y2="253" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="430" y1="97" x2="590" y2="149" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="430" y1="97" x2="590" y2="201" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="430" y1="149" x2="590" y2="149" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="430" y1="149" x2="590" y2="201" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="430" y1="201" x2="590" y2="149" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="430" y1="201" x2="590" y2="201" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="430" y1="253" x2="590" y2="149" stroke="#a9b4b8" stroke-width="1.2"/>
+<line x1="430" y1="253" x2="590" y2="201" stroke="#a9b4b8" stroke-width="1.2"/>
+<circle cx="110" cy="123" r="17" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<circle cx="110" cy="175" r="17" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<circle cx="110" cy="227" r="17" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<circle cx="270" cy="97" r="17" fill="#fdf3e1" stroke="#b45309" stroke-width="2"/>
+<circle cx="270" cy="149" r="17" fill="#fdf3e1" stroke="#b45309" stroke-width="2"/>
+<circle cx="270" cy="201" r="17" fill="#fdf3e1" stroke="#b45309" stroke-width="2"/>
+<circle cx="270" cy="253" r="17" fill="#fdf3e1" stroke="#b45309" stroke-width="2"/>
+<circle cx="430" cy="97" r="17" fill="#fdf3e1" stroke="#b45309" stroke-width="2"/>
+<circle cx="430" cy="149" r="17" fill="#fdf3e1" stroke="#b45309" stroke-width="2"/>
+<circle cx="430" cy="201" r="17" fill="#fdf3e1" stroke="#b45309" stroke-width="2"/>
+<circle cx="430" cy="253" r="17" fill="#fdf3e1" stroke="#b45309" stroke-width="2"/>
+<circle cx="590" cy="149" r="17" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<circle cx="590" cy="201" r="17" fill="#e1efec" stroke="#0f766e" stroke-width="2"/>
+<text x="110" y="70" text-anchor="middle" font-size="15" fill="#0f766e" font-weight="bold">入力層</text>
+<text x="350" y="70" text-anchor="middle" font-size="15" fill="#b45309" font-weight="bold">隠れ層(複数)</text>
+<text x="590" y="70" text-anchor="middle" font-size="15" fill="#0f766e" font-weight="bold">出力層</text>
+<line x1="35" y1="175" x2="85" y2="175" stroke="#5a666b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="55" y="162" text-anchor="middle" font-size="14" fill="#1c2427">入力</text>
+<line x1="615" y1="175" x2="665" y2="175" stroke="#5a666b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="645" y="162" text-anchor="middle" font-size="14" fill="#1c2427">出力</text>
+<line x1="180" y1="296" x2="520" y2="296" stroke="#5a666b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="350" y="287" text-anchor="middle" font-size="14" fill="#1c2427">予測するとき: 入力から出力へ計算する</text>
+<line x1="520" y1="336" x2="180" y2="336" stroke="#b45309" stroke-width="2.5" marker-end="url(#arrowO)"/>
+<text x="350" y="327" text-anchor="middle" font-size="14" fill="#b45309" font-weight="bold">学習するとき: 計算した後、誤差を出力側から入力側へ伝える</text>
+<text x="350" y="366" text-anchor="middle" font-size="14" fill="#1c2427">丸は神経細胞をまねた計算の単位、線はつながりです。つながりごとに、強さ(重み)があります。</text>
+<text x="350" y="390" text-anchor="middle" font-size="14" fill="#1c2427">隠れ層を多く重ねたものを使うのが、ディープラーニングです。</text>
+</g>
+</svg>
