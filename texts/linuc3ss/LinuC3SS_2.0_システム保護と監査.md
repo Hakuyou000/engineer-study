@@ -483,12 +483,12 @@ sudo cryptsetup close secure
 
 - ファイルシステムは、**開いた後の `/dev/mapper/secure` に作ります**。`/dev/vdb1` に直接 `mkfs` すると、LUKS のヘッダーを壊して、データが読めなくなります。
 - **キースロット**は、パスフレーズを入れる枠です。どのパスフレーズでも、開けば同じデータの鍵が取り出せます。管理者の交代や、紛失に備えて、2 つ目のパスフレーズを `luksAddKey` で足しておきます。最後の 1 つを消すと、二度と開けません。
-- **ヘッダーを上書きして壊すと、パスフレーズが分かっていても復号できません**。`cryptsetup luksHeaderBackup /dev/vdb1 --header-backup-file /safe/vdb1.img` で保存します。保存したファイルは、暗号化していない場所には置きません。
+- **ヘッダーを上書きして壊すと、パスフレーズが分かっていても復号できません**。`cryptsetup luksHeaderBackup /dev/vdb1 --header-backup-file /safe/vdb1.img` で保存します。保存したファイルは、元のディスクとは別の、暗号化した場所に移します。同じディスクに置くと、故障したときに両方を失います。
 
 ```bash
 sudo cryptsetup luksDump /dev/vdb1          # 版とキースロットを確認する
 sudo cryptsetup luksAddKey /dev/vdb1        # 予備のパスフレーズを追加する
-sudo cryptsetup luksHeaderBackup /dev/vdb1 --header-backup-file /root/vdb1-header.img
+sudo cryptsetup luksHeaderBackup /dev/vdb1 --header-backup-file /root/vdb1-header.img   # この後、別の暗号化した場所へ移す
 ```
 
 ### 4. /etc/crypttab と /etc/fstab
