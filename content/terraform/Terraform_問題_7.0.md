@@ -10,17 +10,17 @@
 
 **問1** `Terraform-7.0-001` import の説明として、正しいものはどれか。
 
-- A. state を別のバックエンドに移す
-- B. 別のクラウドのリソースを複製する
-- C. Terraform の外で作られた既存のリソースを、Terraform の state に取り込む
-- D. 設定に書いたリソースを新しく作る
+- A. 手元にある state のファイルを、別のバックエンドに移して引き継ぐ操作
+- B. 別のクラウドにあるリソースと同じ構成を、Terraform で複製して作る操作
+- C. Terraform の外で作られた既存のリソースを、state に取り込む操作
+- D. 設定ファイルに書いたリソースを、クラウドの側に新しく作成する操作
 
 **問2** `Terraform-7.0-002` Terraform 1.5 以降で推奨される、既存のリソースの取り込み方はどれか。
 
-- A. リソースを一度削除して、Terraform で作り直す
-- B. `import` ブロックを設定に書き、`plan` で確認してから `apply` する
-- C. state のファイルに、手でリソースの記述を追加する
-- D. `terraform state push` で取り込む
+- A. 既存のリソースを一度削除してから、同じ設定を書いて Terraform で作り直す
+- B. `import` ブロックを書き、`plan` で確認してから `apply` する
+- C. state のファイルをエディターで開き、リソースの ID や属性の記述を手で追加する
+- D. 手元で作った state を、`terraform state push` でバックエンドに上書きする
 
 **問3** `Terraform-7.0-003` 次の設定で `terraform plan` を実行した。表示される内容として正しいものはどれか。
 
@@ -42,17 +42,17 @@ resource "aws_s3_bucket" "logs" {
 
 **問4** `Terraform-7.0-004` 取り込みたいリソースの `resource` ブロックをまだ書いていない。`import` ブロックだけを書き、設定の下書きを Terraform に作らせたい。実行するコマンドはどれか。
 
-- A. `terraform import -generate`
+- A. `terraform import -generate-config-out=generated.tf`
 - B. `terraform fmt -generate`
 - C. `terraform plan -generate-config-out=generated.tf`
 - D. `terraform show -json > generated.tf`
 
 **問5** `Terraform-7.0-005` `import` ブロックの `id` に書く値について、正しいものはどれか。
 
-- A. どのリソースでも、Terraform が割り当てる連番である
-- B. 何を書いてもよい
-- C. 常にリソースの ARN である
-- D. リソースの種類ごとに決まっていて、プロバイダーのドキュメントの Import の節に書かれている
+- A. どのリソースでも、Terraform が取り込んだ順に割り当てる連番の番号である
+- B. 取り込み先の `resource` ブロックの名前など、区別できる値なら何を書いてもよい
+- C. どのリソースの種類でも、クラウド上で一意になる ARN の全体を書く必要がある
+- D. リソースの種類ごとに決まっていて、プロバイダーの文書で確認する
 
 **問6** `Terraform-7.0-006` `terraform import` コマンドと比べた、`import` ブロックの利点として正しいものはどれか。(2つ選べ)
 
@@ -71,10 +71,10 @@ resource "aws_s3_bucket" "logs" {
 
 **問8** `Terraform-7.0-008` `terraform import aws_instance.web i-0abc1234` を実行したが、エラーになった。設定にはまだ何も書いていない。原因として最も考えられるものはどれか。
 
-- A. インスタンスの ID の形式が誤っている
-- B. EC2 は import できない
-- C. `import` は HCP Terraform でしか使えない
-- D. `terraform import` コマンドは、取り込み先の `resource` ブロックが設定にないと実行できない
+- A. 指定したインスタンスの ID の形式が誤っていて、AWS 上で該当するものを特定できない
+- B. EC2 インスタンスは、`terraform import` で取り込めないリソースの種類である
+- C. `terraform import` コマンドは、HCP Terraform のワークスペースでしか使えない
+- D. 取り込み先の `resource` ブロックが、設定にまだ書かれていない
 
 ### 7.2 CLI で state を調べる
 
@@ -138,9 +138,9 @@ resource "aws_s3_bucket" "logs" {
 
 **問17** `Terraform-7.0-017` ログをファイル `./tf.log` に書き出したい。正しい設定はどれか。
 
-- A. `TF_LOG=DEBUG` と `TF_LOG_PATH=./tf.log` の両方を設定する
-- B. `terraform plan > ./tf.log` だけを実行する
-- C. `TF_LOG_PATH=./tf.log` だけを設定する
+- A. `TF_LOG=DEBUG` と `TF_LOG_PATH=./tf.log` を設定する
+- B. `terraform plan -no-color > ./tf.log` のように、出力をファイルにリダイレクトする
+- C. `TF_LOG_PATH=./tf.log` だけを設定して、`terraform plan` を実行する
 - D. `TF_LOG=./tf.log` を設定する
 
 **問18** `Terraform-7.0-018` プロバイダーと API のやり取りだけを詳しく見たい。Terraform 本体のログは減らしたい。使う環境変数はどれか。
@@ -152,10 +152,10 @@ resource "aws_s3_bucket" "logs" {
 
 **問19** `Terraform-7.0-019` 詳しいログを他の人に渡すときの注意として、正しいものはどれか。
 
-- A. ログには認証情報や機密の値が含まれることがあるので、渡す前に中身を確認する
-- B. ログは暗号化されているので、復号の鍵も渡す
-- C. ログには機密情報は入らないので、そのまま渡してよい
-- D. ログを渡すには HCP Terraform が必要である
+- A. 認証情報や機密の値が含まれうるので、渡す前に中身を確認する
+- B. ログは暗号化されて出力されるので、復号に使う鍵も一緒に相手に渡す
+- C. 機密の値は自動で伏せ字になるので、中身を確認せずにそのまま渡してよい
+- D. ログのファイルを他の人に渡すには、HCP Terraform を経由する必要がある
 
 **問20** `Terraform-7.0-020` `TF_LOG` を設定していないとき、Terraform の詳しいログはどうなるか。
 
@@ -308,7 +308,7 @@ import は state に記録するだけで、設定が実物と一致している
 
 **テキスト**: 4. いつ使うか
 
-詳しいログには、API への要求と応答が含まれ、認証情報や機密の値が入ることがあります。渡す前に中身を確認し、必要なら消します。ログは暗号化されておらず、渡すのに HCP Terraform は必要ありません。
+詳しいログには、API への要求と応答が含まれ、認証情報や機密の値が入ることがあります。渡す前に中身を確認し、必要なら消します。ログは暗号化されておらず、機密の値がすべて自動で伏せられるわけでもなく、渡すのに HCP Terraform は必要ありません。
 
 ### 問20 `Terraform-7.0-020`
 

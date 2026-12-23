@@ -17,9 +17,9 @@
 
 **問2** `Terraform-5.0-002` 公開の Terraform Registry のモジュールを指定する `source` の形式として、正しいものはどれか。
 
-- A. `"aws/vpc"`
-- B. `"hashicorp/vpc.zip"`
-- C. `"registry://vpc"`
+- A. `"プロバイダー/名前"`(例: `"aws/vpc"`)
+- B. `"名前空間/名前.zip"`(例: `"hashicorp/vpc.zip"`)
+- C. `"registry://名前空間/名前"`(例: `"registry://hashicorp/vpc"`)
 - D. `"名前空間/名前/プロバイダー"`(例: `"terraform-aws-modules/vpc/aws"`)
 
 **問3** `Terraform-5.0-003` 同じリポジトリの `modules/network` ディレクトリにあるモジュールを使いたい。`source` の書き方として正しいものはどれか。
@@ -32,7 +32,7 @@
 **問4** `Terraform-5.0-004` HCP Terraform の組織 `example-org` のプライベートレジストリにある `vpc` モジュール(AWS 用)を指定する `source` はどれか。
 
 - A. `"example-org/vpc/aws"`
-- B. `"hcp/example-org/vpc"`
+- B. `"registry.terraform.io/example-org/vpc/aws"`
 - C. `"app.terraform.io/example-org/vpc/aws"`
 - D. `"private::example-org/vpc"`
 
@@ -47,16 +47,16 @@
 
 **問6** `Terraform-5.0-006` ルートモジュールで `variable "env"` を定義している。子モジュールの中のリソースで、この値を使いたい。正しい方法はどれか。
 
-- A. 子モジュールにも `variable "env"` を定義し、親の `module` ブロックで `env = var.env` と渡す
-- B. 子モジュールの中で `var.env` と書けば、親の変数が自動で使われる
-- C. 環境変数 `TF_VAR_env` を設定すれば、子モジュールにも渡る
-- D. 子モジュールの中で `parent.var.env` と書く
+- A. 子にも `variable "env"` を定義し、`module` ブロックで `env = var.env` と渡す
+- B. 子モジュールの中で `var.env` と書けば、ルートの同じ名前の変数が自動で使われる
+- C. 環境変数 `TF_VAR_env` を設定すれば、ルートモジュールだけでなく子モジュールの中の `var.env` にも値が渡る
+- D. 子モジュールの中で、親のモジュールを指す `parent.var.env` という形で参照する
 
 **問7** `Terraform-5.0-007` 子モジュール `network` の中に `resource "aws_vpc" "this"` がある。呼び出し元で、この VPC の ID を使いたい。正しい方法はどれか。
 
-- A. 呼び出し元で `module.network.aws_vpc.this.id` と書く
-- B. 子モジュールに `output "vpc_id" { value = aws_vpc.this.id }` を書き、呼び出し元で `module.network.vpc_id` と書く
-- C. 呼び出し元で `data.network.vpc_id` と書く
+- A. 子モジュール側は変えずに、呼び出し元で `module.network.aws_vpc.this.id` と書いて中のリソースを直接参照する
+- B. 子で `output "vpc_id"` に ID を公開し、呼び出し元で `module.network.vpc_id` と書く
+- C. 呼び出し元に `data "aws_vpc"` を足さずに、`data.network.vpc_id` と書いて子モジュールの値を参照する
 - D. 呼び出し元で `aws_vpc.this.id` と書く
 
 **問8** `Terraform-5.0-008` `module "network"` と `module "app"` は、どちらもルートモジュールから呼ばれている。`app` で `network` のサブネットの ID を使いたい。正しい方法はどれか。
@@ -107,10 +107,10 @@ module "bucket" {
 
 **問13** `Terraform-5.0-013` 再利用するモジュールの書き方として、推奨されるものはどれか。
 
-- A. すべてのリソースを 1 つの巨大なモジュールにまとめる
-- B. プロバイダーの設定はルートモジュールで行い、子モジュールには引き継がせるか `providers` で渡す
+- A. 関連を問わず、すべてのリソースを 1 つの巨大なモジュールにまとめる
+- B. プロバイダーの設定はルートで行い、子には引き継ぐか `providers` で渡す
 - C. 変数を使わず、値をすべてモジュールの中に直接書く
-- D. モジュールの中に `provider` ブロックを書き、リージョンを固定する
+- D. モジュールの中に `provider` ブロックを書き、リージョンを固定値にしておく
 
 **問14** `Terraform-5.0-014` モジュールの標準の構成で、入力変数を書くファイルとして慣習的に使われる名前はどれか。
 
@@ -121,17 +121,17 @@ module "bucket" {
 
 **問15** `Terraform-5.0-015` モジュールの中のファイル名について、正しいものはどれか。
 
-- A. ファイル名のアルファベット順に処理され、順番が依存関係になる
-- B. `main.tf` という名前のファイルがないとエラーになる
+- A. ファイル名のアルファベット順に処理され、その順番がリソースの依存関係になる
+- B. `main.tf` という名前のファイルがないと、モジュールと認識されずエラーになる
 - C. 1 つのモジュールには `.tf` ファイルを 1 つしか置けない
-- D. Terraform はディレクトリの中の `.tf` ファイルをすべて読む。ファイル名は慣習である
+- D. ディレクトリの `.tf` ファイルはすべて読まれ、ファイル名は慣習である
 
 ### 5.4 モジュールのバージョンを管理する
 
 **問16** `Terraform-5.0-016` `module` ブロックの `version` 引数が使えるモジュールはどれか。
 
-- A. HTTP の URL のモジュール
-- B. Git のリポジトリのモジュール
+- A. HTTP の URL でアーカイブのファイルを指定して取得するモジュール
+- B. Git のリポジトリの URL を `source` に指定して取得するモジュール
 - C. ローカルのパスのモジュール
 - D. 公開またはプライベートの Registry のモジュール
 
@@ -151,17 +151,17 @@ module "bucket" {
 
 **問19** `Terraform-5.0-019` モジュールのバージョンについて、正しいものはどれか。
 
-- A. モジュールのバージョンは `.terraform.lock.hcl` に記録されない。記録されるのはプロバイダーだけである
-- B. モジュールにはバージョンを付けられない
-- C. モジュールのバージョンは state にだけ記録される
-- D. モジュールのバージョンは `.terraform.lock.hcl` に記録される
+- A. `.terraform.lock.hcl` に記録されるのはプロバイダーだけである
+- B. モジュールにはバージョンの考え方がなく、`version` で指定することもできない
+- C. モジュールのバージョンは state にだけ記録され、次の `init` でも同じ版が使われる
+- D. プロバイダーと同じく、モジュールのバージョンも `.terraform.lock.hcl` に記録される
 
 **問20** `Terraform-5.0-020` 本番の環境で、公開の Registry のモジュールを使う。推奨される `version` の書き方はどれか。
 
-- A. `version` を書かず、常に最新を使う
-- B. `version = ">= 0.0.0"` と書く
-- C. `version = "latest"` と書く
-- D. バージョンを固定するか、範囲を絞って書き、更新はテストしてから行う
+- A. `version` を書かずに、`init` のたびに常に最新のバージョンを使う
+- B. `version = ">= 0.0.0"` と書いて、どのバージョンも使えるようにする
+- C. `version = "latest"` と書いて、最新版を使うことを明示する
+- D. バージョンを固定するか範囲を絞り、更新はテストしてから行う
 
 ## 解答・解説
 
@@ -195,7 +195,7 @@ module "bucket" {
 
 **テキスト**: 2. source の書き方
 
-プライベートレジストリのモジュールは、`ホスト名/組織名/名前/プロバイダー` の形で、先頭に HCP Terraform のホスト名 `app.terraform.io` を付けます。ホスト名がない `example-org/vpc/aws` は、公開の Registry を意味します。
+プライベートレジストリのモジュールは、`ホスト名/組織名/名前/プロバイダー` の形で、先頭に HCP Terraform のホスト名 `app.terraform.io` を付けます。ホスト名がない `example-org/vpc/aws` は、公開の Registry を意味します。`registry.terraform.io` も公開の Registry のホスト名なので、同じ意味になります。
 
 ### 問5 `Terraform-5.0-005`
 
@@ -219,7 +219,7 @@ module "bucket" {
 
 **テキスト**: 1. モジュールは閉じた箱
 
-子モジュールの中のリソースは、外から直接は参照できません。子が `output` で公開した値だけを、`module.モジュール名.出力名` で参照できます。`aws_vpc.this` は子の中の名前なので、親から `aws_vpc.this.id` と書くと、親のリソースを探してエラーになります。
+子モジュールの中のリソースは、外から直接は参照できません。子に `output "vpc_id" { value = aws_vpc.this.id }` のように書き、子が `output` で公開した値だけを、`module.モジュール名.出力名` で参照できます。`aws_vpc.this` は子の中の名前なので、親から `aws_vpc.this.id` と書くと、親のリソースを探してエラーになります。
 
 ### 問8 `Terraform-5.0-008`
 

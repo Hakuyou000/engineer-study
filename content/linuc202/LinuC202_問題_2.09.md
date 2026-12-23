@@ -43,9 +43,9 @@
 **問7** `LinuC202-2.09-007` 1 つの IP アドレスの 80 番ポートで、`www.example.com` と `blog.example.com` を、別のサイトとして出している。名前ベースの仮想ホストで、Apache が、どのサイトのリクエストかを見分けるために見る情報はどれか。
 
 - A. HTTP リクエストの `Host` ヘッダー
-- B. クライアントの IP アドレス
-- C. URL の最後のファイルの拡張子
-- D. クライアントの送信元ポート番号
+- B. クライアントの送信元の IP アドレス
+- C. URL のパスの末尾にある、ファイルの拡張子
+- D. TCP 接続でのクライアントの送信元ポート番号
 
 **問8** `LinuC202-2.09-008` Apache 2.4 で、同時に処理するリクエスト数の上限を決めるディレクティブはどれか。
 
@@ -75,8 +75,8 @@
 **問12** `LinuC202-2.09-012` Apache で、SSLv3、TLS 1.0、TLS 1.1 を使わず、TLS 1.2 と TLS 1.3 だけを許可したい。OS の暗号ポリシーなどには頼らず、Apache の設定だけで制限する。正しい設定はどれか。
 
 - A. `SSLProtocol -all +TLSv1.2 +TLSv1.3`
-- B. `SSLProtocol all`
-- C. `SSLProtocol +SSLv3 +TLSv1`
+- B. `SSLProtocol all -SSLv3 -TLSv1`
+- C. `SSLProtocol +SSLv3 +TLSv1 +TLSv1.1`
 - D. `SSLEngine off`
 
 **問13** `LinuC202-2.09-013` 自己署名証明書について、正しいものを**2つ**選べ。
@@ -190,8 +190,8 @@ http_access deny  all
 **問27** `LinuC202-2.09-027` Squid 6 以前で、動いている Squid に接続して、キャッシュマネージャーの情報(`mgr:info`)を取得するコマンドはどれか。
 
 - A. `squidclient -h localhost mgr:info`
-- B. `squid -k parse`
-- C. `squid -z`
+- B. `squid -k parse -f /etc/squid/squid.conf`
+- C. `squid -z -f /etc/squid/squid.conf`
 - D. `squid -k shutdown`
 
 **問28** `LinuC202-2.09-028` `squid.conf` を変えたあと、Squid を止めずに設定を読み直す。`squid` コマンドを使って、オプションまで答えよ。
@@ -325,8 +325,8 @@ Apache 2.4 では `Require ip` で、アドレスの範囲を指定します(`mo
 
 `SSLProtocol -all +TLSv1.2 +TLSv1.3` は、すべてを外してから、使うものだけを足します。確実に、古いプロトコルを無効にできます。`SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1` のように、外すものを書く方法もあります。
 
-- B. `all` は、Apache の設定では古い版を外していません。OS やライブラリーの設定によっては止まりますが、Apache の設定で制限したことにはなりません。
-- C. SSLv3 と TLS 1.0 を許可する設定で、逆です。
+- B. SSLv3 と TLS 1.0 は外していますが、TLS 1.1 を外していません。OS やライブラリーの設定によっては止まりますが、Apache の設定で制限したことにはなりません。
+- C. SSLv3、TLS 1.0、TLS 1.1 を許可する設定で、逆です。
 - D. `SSLEngine off` は、SSL/TLS そのものを止めるもので、版の制限ではありません。暗号スイートを決めるのは `SSLCipherSuite` です。
 
 ### 問13 `LinuC202-2.09-013`

@@ -32,7 +32,7 @@
 
 **問4** `Terraform-6.0-004` local バックエンドで `terraform workspace new dev` を実行し、`apply` した。`dev` の state が保存される場所はどれか。
 
-- A. `dev/terraform.tfstate`
+- A. `.terraform/environments/dev/terraform.tfstate`
 - B. `terraform.tfstate`
 - C. `terraform.tfstate.d/dev/terraform.tfstate`
 - D. `.terraform/dev.tfstate`
@@ -48,10 +48,10 @@
 
 **問6** `Terraform-6.0-006` state のロックの目的として、正しいものはどれか。
 
-- A. プロバイダーのバージョンを固定する
-- B. 誤ってリソースが削除されるのを防ぐ
-- C. 複数の操作が同時に同じ state を書き換えて、壊したり変更を失ったりするのを防ぐ
-- D. state を暗号化する
+- A. プロバイダーのバージョンを固定して、実行する人による違いを防ぐ
+- B. 本番の重要なリソースが、誤った操作で削除されてしまうのを防ぐ
+- C. 同時の書き換えで、state が壊れたり変更が失われたりするのを防ぐ
+- D. state の中身を暗号化して、権限のない人に機密の値を読まれるのを防ぐ
 
 **問7** `Terraform-6.0-007` ロックに対応したバックエンドで、state のロックを有効にするために必要な作業はどれか。
 
@@ -110,9 +110,9 @@ terraform {
 
 **問13** `Terraform-6.0-013` S3 バックエンドの state のバケット名を、環境ごとに変えたい。backend ブロックでは変数を使えない。正しい方法はどれか。
 
-- A. `terraform apply -var="state_bucket=..."` で渡す
-- B. backend ブロックに `locals` の値を書く
-- C. backend ブロックの一部を空にし、`terraform init -backend-config=...` で値を渡す
+- A. `terraform apply -var="state_bucket=..."` を付けて、適用するときにバケット名を渡す
+- B. backend ブロックの `bucket` に、環境ごとの名前を入れた `locals` の値を書く
+- C. 一部を空にして、`terraform init -backend-config=...` で値を渡す
 - D. バケット名を変えることはできない
 
 **問14** `Terraform-6.0-014` バックエンドの設定を変えた後に必要な操作はどれか。
@@ -126,8 +126,8 @@ terraform {
 
 - A. `remote_state { … }`
 - B. `cloud { organization = "…" workspaces { name = "…" } }`
-- C. `backend "hcp" { … }`
-- D. `provider "hcp" { … }`
+- C. `backend "hcp" { organization = "…" workspaces { name = "…" } }`
+- D. `provider "hcp" { organization = "…" workspace = "…" }`
 
 **問16** `Terraform-6.0-016` ネットワークのチームの state(S3)の出力 `subnet_id` を、アプリのチームの設定で使いたい。使うものはどれか。
 
@@ -147,10 +147,10 @@ terraform {
 
 **問18** `Terraform-6.0-018` ドリフトの説明として、正しいものはどれか。
 
-- A. プロバイダーのバージョンが古いこと
-- B. state のロックが残っていること
-- C. 設定ファイルの書式が標準から外れていること
-- D. Terraform の外での変更で、実際のインフラが state や設定とずれていること
+- A. 設定で指定したプロバイダーのバージョンが、公開されている最新版より古くなっていること
+- B. 中断した操作の state のロックが解除されずに残り、次の操作ができなくなっていること
+- C. 設定ファイルの書式が、`terraform fmt` の標準の形から外れていること
+- D. Terraform の外の変更で、実際のインフラが state や設定とずれること
 
 **問19** `Terraform-6.0-019` 誰かが管理画面で EC2 のインスタンスタイプを変えた。設定の値が正しいので、元に戻したい。実行するコマンドはどれか。
 
@@ -168,17 +168,17 @@ terraform {
 
 **問21** `Terraform-6.0-021` `terraform plan -refresh-only` について、正しいものはどれか。
 
-- A. 確認なしで state を書き換える
-- B. インフラを設定どおりに直す計画を表示する
-- C. 実際のインフラを読み取り、state がどう更新されるかだけを表示する。インフラは変えない
+- A. 確認を求めずに、実際のインフラに合わせて state を書き換える
+- B. 実際のインフラを読み取り、設定どおりに直すための変更の計画を表示する
+- C. state がどう更新されるかを表示するだけで、インフラは変えない
 - D. state を削除する
 
 **問22** `Terraform-6.0-022` 設定で `resource "aws_instance" "web"` を `resource "aws_instance" "frontend"` に名前を変えた。そのまま `plan` すると、古いインスタンスの削除と新しいインスタンスの作成になった。実物はそのままにして、名前だけを変えたい。推奨される方法はどれか。
 
-- A. `terraform apply -replace=aws_instance.frontend`
-- B. 名前を元に戻すしかない
-- C. `lifecycle { prevent_destroy = true }` を追加する
-- D. `moved { from = aws_instance.web  to = aws_instance.frontend }` を設定に追加する
+- A. `terraform apply -replace=aws_instance.frontend` を実行して、新しい名前を指定する
+- B. 名前の変更は state に反映できないので、設定のリソース名を `web` に戻す
+- C. `lifecycle { prevent_destroy = true }` を新しい名前のリソースに追加する
+- D. `moved` ブロックで、`from` に古いアドレス、`to` に新しいアドレスを書く
 
 **問23** `Terraform-6.0-023` S3 バケットを Terraform の管理から外したい。バケットとデータは削除せず、AWS に残したい。推奨される方法はどれか。
 
@@ -381,7 +381,7 @@ HCP Terraform を使うときは、`terraform` ブロックに `cloud` ブロッ
 
 **テキスト**: 3. リソースの名前を変える: moved ブロック
 
-`moved` ブロックは、state の中のアドレスを古い名前から新しい名前に移し、実物の削除と作成をしません。設定に書くのでレビューでき、全員の環境に同じように反映されます。`-replace` は作り直しで、`prevent_destroy` は削除の計画をエラーにするだけで、名前の変更にはなりません。
+`moved { from = aws_instance.web  to = aws_instance.frontend }` を設定に追加します。`moved` ブロックは、state の中のアドレスを古い名前から新しい名前に移し、実物の削除と作成をしません。設定に書くのでレビューでき、全員の環境に同じように反映されます。`-replace` は作り直しで、`prevent_destroy` は削除の計画をエラーにするだけで、名前の変更にはなりません。
 
 ### 問23 `Terraform-6.0-023`
 

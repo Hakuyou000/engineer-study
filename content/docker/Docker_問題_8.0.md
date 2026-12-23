@@ -10,10 +10,10 @@
 
 **問1** `Docker-8.0-001` コンテナを root ユーザーで動かすことの危険として、最も適切なものはどれか。
 
-- A. ログが出なくなる
-- B. コンテナの起動が遅くなる
-- C. コンテナの中の root はホストの UID 0 と同じなので、コンテナから抜け出されたときの被害が大きい
-- D. ネットワークが使えなくなる
+- A. ログが root の権限で書かれ、Docker がログを集められなくなる
+- B. 起動のときに権限の確認が増え、コンテナの起動が遅くなる
+- C. コンテナから抜け出されると、ホストの root として操作される
+- D. ネットワークの権限が衝突して、通信が使えなくなる
 
 **問2** `Docker-8.0-002` Dockerfile で、アプリを root 以外のユーザーで動かすための命令はどれか。
 
@@ -24,17 +24,17 @@
 
 **問3** `Docker-8.0-003` 監視のツールのコンテナに `-v /var/run/docker.sock:/var/run/docker.sock` を付けるよう求められた。この設定の危険として正しいものはどれか。
 
-- A. コンテナから Docker デーモンを操作でき、ホストの root と同じ権限を渡すことになる
-- B. ログの量が増える
-- C. 危険はない
-- D. コンテナのメモリが不足する
+- A. コンテナに、ホストの root と同じ権限を渡すことになる
+- B. 監視のログがソケットに書き込まれ、ホストのディスクを圧迫する
+- C. 監視の用途なら読み取りしかできず、危険はない
+- D. ソケットの通信の分だけ、コンテナのメモリが不足する
 
 **問4** `Docker-8.0-004` `--privileged` について、正しいものはどれか。
 
-- A. ほぼすべての特権とホストのデバイスへのアクセスを与え、ホストを乗っ取られる危険がある
-- B. 読み取り専用で起動するオプションである
-- C. ログを詳しく出すオプションである
-- D. 安全性を高めるオプションで、本番で推奨される
+- A. ほぼすべての特権とホストのデバイスへのアクセスを与える
+- B. ファイルシステムを読み取り専用にして起動する
+- C. デーモンのログを詳しく出力するようにする
+- D. コンテナの権限を絞って安全性を高める、本番で推奨の指定である
 
 **問5** `Docker-8.0-005` Web アプリのコンテナで、改ざんやマルウェアの書き込みを防ぐため、ファイルシステムを書き込めなくしたい。一時ファイルを書く場所だけは必要である。正しい組み合わせはどれか。
 
@@ -52,23 +52,23 @@
 
 **問7** `Docker-8.0-007` 開発者を `docker` グループに入れて、sudo なしで `docker` コマンドを使えるようにした。このときの注意として正しいものはどれか。
 
-- A. 権限は変わらないので問題ない
+- A. 権限は一般ユーザーのままなので、特に注意はいらない
 - B. `docker` グループに入るとコンテナが自動で root 以外になる
 - C. `docker` グループのユーザーはイメージを pull できない
-- D. `docker` グループは実質的に root と同じ権限を持つので、信頼できるユーザーだけに限る
+- D. 実質 root と同じ権限になるので、信頼できる人に限る
 
 **問8** `Docker-8.0-008` npm のプライベートレジストリの認証トークンを、ビルドのときだけ使いたい。トークンをイメージのどの層にも残さない方法はどれか。
 
-- A. `ARG NPM_TOKEN` で渡す
-- B. `ENV NPM_TOKEN=…` を書く
-- C. BuildKit の `RUN --mount=type=secret` と `docker build --secret` を使う
-- D. `COPY .npmrc` で入れて、次の `RUN` で削除する
+- A. `ARG NPM_TOKEN` で受け取り、`--build-arg` で値を渡す
+- B. `ENV NPM_TOKEN=…` を書き、インストールの後で空にする
+- C. BuildKit の `RUN --mount=type=secret` を使う
+- D. `COPY .npmrc` で入れて、次の `RUN` で `.npmrc` を削除する
 
 **問9** `Docker-8.0-009` Dockerfile の `ENV DB_PASSWORD=secret` にパスワードを書いた。起こる問題として正しいものはどれか。
 
-- A. コンテナが起動しない
-- B. ビルドがエラーになる
-- C. パスワードがイメージに残り、`docker inspect` や `docker history` で誰でも見られる
+- A. コンテナの起動のときに、パスワードの形式の誤りで止まる
+- B. 秘密の値が含まれるので、ビルドがエラーになって止まる
+- C. パスワードがイメージに残り、中身を調べれば見られる
 - D. パスワードは自動で暗号化されるので問題ない
 
 **問10** `Docker-8.0-010` Docker デーモンを root 以外のユーザーで動かし、コンテナから抜け出されたときの被害を小さくする仕組みはどれか。
@@ -89,15 +89,15 @@
 
 **問12** `Docker-8.0-012` 長期間動いているコンテナのログで、ホストのディスクが一杯になった。ロギングドライバーは既定のままである。再発を防ぐ設定として正しいものはどれか。
 
-- A. `docker logs --tail 100` を毎日実行する
-- B. `/etc/docker/daemon.json` の `log-opts` で `max-size` と `max-file` を決める
-- C. `--restart always` を付ける
-- D. コンテナの `--memory` を増やす
+- A. `docker logs --tail 100` を毎日実行して、古い行を消す
+- B. `log-opts` で `max-size` と `max-file` を設定する
+- C. `--restart always` を付けて、定期的に再起動させる
+- D. コンテナの `--memory` を増やして、ログを保持させる
 
 **問13** `Docker-8.0-013` `daemon.json` でログのローテーションを設定し、デーモンを再起動した。すでに動いているコンテナへの適用として正しいものはどれか。
 
 - A. イメージを作り直す必要がある
-- B. 新しく作ったコンテナから適用される。既存のコンテナは作り直す必要がある
+- B. 新しく作ったコンテナから適用される
 - C. 適用されない。コンテナごとにしか設定できない
 - D. すぐにすべてのコンテナに適用される
 
@@ -128,24 +128,24 @@
 
 **問17** `Docker-8.0-017` arm64 の Mac でビルドしたイメージを、amd64 の本番サーバーで起動したところ、`exec format error` で終了した。原因と対処として正しいものはどれか。
 
-- A. メモリが足りない。`--memory` を増やす
-- B. ログのローテーションが必要である
-- C. CPU のアーキテクチャが合っていない。`--platform linux/amd64` でビルドし直す
-- D. ポートが重なっている。別のポートで公開する
+- A. メモリが足りない。`--memory` でメモリの上限を増やして、コンテナを起動し直す
+- B. ログが溢れている。`log-opts` でローテーションを設定する
+- C. CPU が合わない。`--platform linux/amd64` で作り直す
+- D. ポートが重なっている。`-p` で別のホストのポートを指定して起動し直す
 
 **問18** `Docker-8.0-018` `docker pull` で `toomanyrequests` のエラーが出た。Docker Hub から匿名で pull している。最も適切な対処はどれか。
 
-- A. イメージの名前を変える
-- B. Docker Hub にログインして pull する、または自社のレジストリやミラーを使う
-- C. `docker system prune` を実行する
-- D. `--privileged` を付ける
+- A. イメージの名前を変えて、もう一度 pull する
+- B. Docker Hub にログインするか、ミラーを使う
+- C. `docker system prune` で古いイメージを消す
+- D. `--privileged` を付けて、pull し直す
 
 **問19** `Docker-8.0-019` `docker ps` を実行すると、`permission denied while trying to connect to the Docker daemon socket` と表示された。最も考えられる原因はどれか。
 
-- A. 実行したユーザーに、Docker のソケットを使う権限がない(`docker` グループに入っていない、または sudo を使っていない)
-- B. コンテナがすべて止まっている
-- C. イメージが壊れている
-- D. ネットワークが none である
+- A. ユーザーに Docker のソケットを使う権限がない
+- B. コンテナがすべて停止していて、一覧を取得できない
+- C. 手元のイメージが壊れていて、デーモンが読み込めない
+- D. ネットワークが `none` で、デーモンと通信できない
 
 **問20** `Docker-8.0-020` 次の調査の結果から、最も考えられる原因はどれか。
 
@@ -163,33 +163,33 @@ true
 
 **問21** `Docker-8.0-021` `no space left on device` のエラーでビルドが失敗した。最初に確かめるべきものとして、最も適切なものはどれか。
 
-- A. `docker network ls`
-- B. `docker version`
-- C. `docker port`
-- D. `docker system df` で、イメージ、ビルドキャッシュ、ボリュームなどの使用量
+- A. `docker network ls` でネットワークの数を見る
+- B. `docker version` でバージョンを見る
+- C. `docker port` で公開ポートを見る
+- D. `docker system df` で使用量を見る
 
 **問22** `Docker-8.0-022` コンテナがすぐ終了する。原因を調べる最初の手順として、最も適切なものはどれか。
 
-- A. `docker exec` でコンテナの中に入る
-- B. イメージを削除して pull し直す
-- C. ホストを再起動する
-- D. `docker ps -a` で終了コードを見て、`docker logs` でアプリの出力を確かめる
+- A. `docker exec -it` で終了したコンテナに入り、中のファイルを調べる
+- B. イメージを削除して、レジストリから pull し直す
+- C. ホストを再起動して、もう一度コンテナを起動する
+- D. `docker ps -a` と `docker logs` で確かめる
 
 ### 8.5 別のホストの Docker を操作する: docker context
 
 **問23** `Docker-8.0-023` 手元の端末の docker コマンドで、ssh でつながるビルド用のサーバー `build01` の Docker を操作したい。正しい手順はどれか。
 
-- A. `docker context create build01 --docker "host=ssh://ops@build01"` で接続先を作り、`docker context use build01` で切り替える
-- B. `docker login build01` を実行する
-- C. `docker network connect build01` を実行する
-- D. build01 の Docker の API を TCP の 2375 番で TLS なしに公開し、誰でも接続できるようにする
+- A. `docker context` で `ssh://` の接続先を作って切り替える
+- B. `docker login build01` で認証して、接続先を切り替える
+- C. `docker network connect build01` で手元とつないで操作する
+- D. build01 の API を TLS なしでインターネットに公開して接続する
 
 **問24** `Docker-8.0-024` `docker context use default` を実行したのに、`docker ps` が手元ではなく別のホストのコンテナを表示する。原因として最も適切なものはどれか。
 
-- A. Docker Desktop の再起動が必要である
-- B. `docker context ls` の結果が古い
-- C. 手元のイメージが古い
-- D. 環境変数 `DOCKER_HOST` が設定されていて、context の設定より優先されている
+- A. Docker Desktop を再起動していないので、context の切り替えが反映されていない
+- B. `docker context ls` の結果が古いままで、更新されていない
+- C. 手元のイメージが古く、別のホストの一覧を表示している
+- D. 環境変数 `DOCKER_HOST` が設定され、context より優先されている
 
 
 ## 解答・解説
@@ -370,7 +370,7 @@ rootless モードは、Docker デーモンとコンテナを root 以外のユ�
 
 **テキスト**: まとめ: よく出る判断
 
-docker コマンドは、接続先の Docker デーモンに API で命令を送るだけです。`docker context` で接続先を登録して切り替えると、以降のコマンドはそのホストで実行されます。ssh で接続するので、build01 のユーザーが Docker を使える必要があります。一回だけなら `docker --context build01 ps` とも書けます。
+docker コマンドは、接続先の Docker デーモンに API で命令を送るだけです。`docker context` で接続先を登録して切り替えると、以降のコマンドはそのホストで実行されます。たとえば `docker context create build01 --docker "host=ssh://ops@build01"` で登録し、`docker context use build01` で切り替えます。ssh で接続するので、build01 のユーザーが Docker を使える必要があります。一回だけなら `docker --context build01 ps` とも書けます。
 
 - B. `docker login` はレジストリへのログインで、別のホストの Docker の操作とは関係ありません。
 - C. `docker network connect` は、コンテナをネットワークにつなぐコマンドです。

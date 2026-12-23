@@ -58,10 +58,10 @@ other::r--
 
 **問7** `LinuC3SS-1.0-007` GNU tar で、ACL、拡張属性、SELinux のラベルを含めてバックアップし、あとで復元したい。正しいものを**2つ**選べ。
 
-- A. アーカイブを作るときに、`--acls --xattrs --selinux` を付ける
-- B. 取り出すときは、何も付けなくても ACL が復元される
-- C. 取り出すときにも、`--acls --xattrs --selinux` を付ける
-- D. `-z` を付けると、ACL もアーカイブに含まれる
+- A. 作るときに、`--acls --xattrs --selinux` を付ける
+- B. 取り出すときは、オプションを何も付けなくても、ACL やラベルが復元される
+- C. 取り出すときも、`--acls --xattrs --selinux` を付ける
+- D. 作るときに `-z` を付けて圧縮すれば、ACL やラベルもアーカイブに含まれる
 
 **問8** `LinuC3SS-1.0-008` Windows のクライアントから Samba の共有に付けた ACL を、Windows の形のまま保存したい。`smb.conf` の共有の設定に書くものはどれか。
 
@@ -134,8 +134,8 @@ unconfined_u:object_r:user_home_t:s0 /var/www/html/index.html
 
 **問16** `LinuC3SS-1.0-016` `/web` 以下のファイルに `httpd_sys_content_t` のラベルを付け、`restorecon` を実行してもこのラベルが維持されるように、決まりを足したい。まず実行するコマンドはどれか。
 
-- A. `chcon -R -t httpd_sys_content_t /web`
-- B. `restorecon -Rv /web`
+- A. `chcon -R -u system_u -r object_r -t httpd_sys_content_t /web`
+- B. `restorecon -RFv -e /web/tmp /web`
 - C. `semanage fcontext -a -t httpd_sys_content_t "/web(/.*)?"`
 - D. `setsebool -P httpd_sys_content_t on`
 
@@ -166,8 +166,8 @@ type=AVC msg=audit(1731000000.123:456): avc:  denied  { write } for  pid=900 com
 
 **問20** `LinuC3SS-1.0-020` SELinux の拒否が出て、`audit2allow` で作ったポリシーモジュールを入れようとしている。入れる前にすることとして、最も適切なものはどれか。
 
-- A. ファイルのラベルの誤りや、ブール値で直せないかを確かめ、モジュールの中身を読む
-- B. 何も確かめず、すぐ入れる
+- A. ラベルやブール値で直せないかと、中身を確かめる
+- B. 中身は確かめず、そのまま入れて動作を見る
 - C. SELinux を disabled にしてから入れる
 - D. `setenforce 1` を `0` に変えたままにする
 
@@ -192,7 +192,7 @@ type=AVC msg=audit(1731000000.123:456): avc:  denied  { write } for  pid=900 com
 - A. 既定のポリシーで、決まったデーモンだけを制限する
 - B. 少数のプロセスだけを制限する、小さいポリシー
 - C. SELinux を使わないことを示す
-- D. 機密のレベルによって、情報の流れを制限する(特別な用途のポリシー)
+- D. 機密のレベルによって、情報の流れを制限する
 
 ### 1.3 AppArmor による強制アクセス制御
 
@@ -219,10 +219,10 @@ type=AVC msg=audit(1731000000.123:456): avc:  denied  { write } for  pid=900 com
 
 **問28** `LinuC3SS-1.0-028` `/etc/apparmor.d/usr.sbin.myapp` を編集して、`/srv/data/** r,` の行を足した。この内容をカーネルに反映するコマンドはどれか。
 
-- A. `systemctl restart myapp`
+- A. `systemctl daemon-reload && systemctl restart myapp`
 - B. `apparmor_parser -r /etc/apparmor.d/usr.sbin.myapp`
-- C. `aa-logprof`
-- D. `aa-status`
+- C. `aa-logprof -f /var/log/syslog`
+- D. `aa-status --verbose`
 
 **問29** `LinuC3SS-1.0-029` 次のログの行を見て、正しい説明を選べ。
 
@@ -230,14 +230,14 @@ type=AVC msg=audit(1731000000.123:456): avc:  denied  { write } for  pid=900 com
 audit: type=1400 audit(1731000000.123:45): apparmor="DENIED" operation="open" profile="/usr/sbin/myapp" name="/srv/data/a.txt" pid=2345 comm="myapp" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
 ```
 
-- A. 書き込みが拒否された
+- A. `/srv/data/a.txt` への書き込みが拒否された
 - B. complain モードのため、許可されて記録だけされた
 - C. `/srv/data/a.txt` のプロファイルが読み込めなかった
-- D. `/usr/sbin/myapp` のプロファイルのために、`/srv/data/a.txt` の読み取りが拒否された
+- D. `/srv/data/a.txt` の読み取りが拒否された
 
 **問30** `LinuC3SS-1.0-030` 新しいプログラムのプロファイルを、`aa-genprof` で作るときの流れとして正しいものはどれか。
 
-- A. プログラムを別の端末で普通に動かし、記録された動作をもとに、許可の質問に答えてプロファイルを作る
+- A. 別の端末でプログラムを動かし、記録された動作への質問に答える
 - B. すべてのプロファイルを enforce にしてから、プログラムを動かす
 - C. プログラムのソースコードを読み、システムコールの一覧を作る
 - D. SELinux のポリシーを AppArmor の形に変換する
@@ -257,8 +257,8 @@ audit: type=1400 audit(1731000000.123:45): apparmor="DENIED" operation="open" pr
 
 **問34** `LinuC3SS-1.0-034` `SECCOMP_MODE_STRICT` のプロセスについて、正しいものはどれか。
 
-- A. `open` と `close` を含め、ファイルの操作は一通り呼べる
-- B. `read`、`write`、`_exit`、`sigreturn` だけを呼べる。ほかのシステムコールを呼ぶと強制終了される
+- A. `open` と `close` を含めて、ファイルの操作は一通り呼び出せる
+- B. `read`、`write`、`_exit`、`sigreturn` だけを呼べる
 - C. すべてのシステムコールが許可され、記録だけされる
 - D. BPF プログラムで、許可するシステムコールを選べる
 
@@ -299,14 +299,14 @@ SystemCallFilter=~@mount
 - A. サービスが使う CPU のコアを、1 つに固定する
 - B. サービスのバイナリを、実行するマシンのアーキテクチャ用に再ビルドする
 - C. ネットワークの通信を、同じ機器の間だけに制限する
-- D. 別のアーキテクチャ(32 ビット用など)のシステムコールの番号を使って、フィルタを避けられないようにする
+- D. 別のアーキテクチャの番号を使った、フィルタの回避を防ぐ
 
 **問40** `LinuC3SS-1.0-040` systemd のサービスを、`SystemCallFilter=` を設定して起動し直したら、動いてしばらくして止まった。`systemctl status` には `status=31/SYS` と出る。原因として、最も適切なものはどれか。
 
-- A. メモリ不足で、OOM killer に終了させられた
-- B. フィルタで禁止されたシステムコールを呼び、`SIGSYS` で強制終了された(`SystemCallErrorNumber=` が未設定)
-- C. SELinux が拒否したため
-- D. ポートが他のプロセスに使われていた
+- A. メモリが不足して、OOM killer に強制終了させられた
+- B. フィルタで禁止されたシステムコールを呼んで終了した
+- C. SELinux がアクセスを拒否して、終了させられた
+- D. 待ち受けるポートが、他のプロセスに使われていた
 
 **問41** `LinuC3SS-1.0-041` Ruby の gem として提供され、プログラムに付いた seccomp のフィルタを、`dump` で人が読める形に直して表示する道具の名前を答えよ。
 
@@ -324,7 +324,7 @@ SystemCallFilter=~@mount
 **問44** `LinuC3SS-1.0-044` 一般ユーザーで動かす Web サーバーのプログラムが、ポート 443 で待ち受けられるようにしたい。与える Capability はどれか。
 
 - A. `CAP_NET_ADMIN`
-- B. `CAP_NET_RAW`
+- B. `CAP_CHECKPOINT_RESTORE`
 - C. `CAP_NET_BIND_SERVICE`
 - D. `CAP_SYS_ADMIN`
 
@@ -377,7 +377,7 @@ SystemCallFilter=~@mount
 **問53** `LinuC3SS-1.0-053` systemd のサービスに `NoNewPrivileges=yes` を設定した効果として、正しいものはどれか。
 
 - A. サービスが持つすべての Capability が、外される
-- B. そのサービスとその子プロセスが、`setuid` のビットやファイルの Capability によって、新しい権限を得られなくなる
+- B. `setuid` などで、新しい権限を得られなくなる
 - C. サービスが、子プロセスを作れなくなる
 - D. サービスが、ネットワークに接続できなくなる
 
@@ -669,7 +669,7 @@ RHEL 9 系では、`grubby` で、カーネルの起動の引数に `selinux=0` 
 
 **テキスト**: 3. モードとポリシーの種類
 
-`SELINUXTYPE=` は、ポリシーの種類です。`targeted`(既定)、`minimum`、`mls` があります。`mls` は、コンテキストの最後の「レベル」(`s0` など)を使います。
+`SELINUXTYPE=` は、ポリシーの種類です。`targeted`(既定)、`minimum`、`mls` があります。`mls` は特別な用途向けで、コンテキストの最後の「レベル」(`s0` など)を使います。
 
 - A. これは `targeted` の説明です。
 - B. これは `minimum` の説明です。
@@ -895,7 +895,7 @@ x86-64 のマシンは、32 ビット用のシステムコールの番号の体�
 `CAP_NET_BIND_SERVICE` は、1024 未満のポートで待ち受ける権限です。この権限だけを与えれば、root で動かさずに済みます。
 
 - A. インターフェースや経路、ファイアウォールなどの設定に関する権限です。
-- B. RAW ソケットやパケットのソケットを使うための権限です。
+- B. プロセスの状態を保存して、復元する操作に使う権限です。
 - D. 強すぎる権限です。待ち受けのためには、不要に広すぎます。
 
 ### 問45 `LinuC3SS-1.0-045`
