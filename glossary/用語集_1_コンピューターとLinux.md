@@ -748,7 +748,7 @@ SNTP で NTP サーバーから時刻を受け取り、システムの時計を�
 ## シェルとコマンド
 
 ### シェル
-試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、SC
+試験: Intro、LinuC101、LinuC101v11、LinuC102、LinuC102v11、SC
 要約: コマンドを読み取って実行する、利用者とカーネルの間のプログラムです。
 人が打ったコマンドを読み取って実行するプログラムです。Linux では bash がよく使われます。
 例: `echo $SHELL`、bash、zsh
@@ -764,7 +764,7 @@ SNTP で NTP サーバーから時刻を受け取り、システムの時計を�
 関連: シェル、終了ステータス
 
 ### 環境変数
-試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、Docker、K8s
+試験: Intro、LinuC101、LinuC101v11、LinuC102、LinuC102v11、Docker、K8s
 要約: プロセスが子プロセスに引き継ぐ、名前と値の組です。
 プログラムに渡される「名前=値」の設定です。`PATH` は、コマンドを探すディレクトリの一覧です。コンテナでは、設定を環境変数で渡すことが多いです。
 例: `export PATH=$PATH:/opt/bin`、`env`、`printenv HOME`
@@ -1079,7 +1079,7 @@ Ctrl キーや Meta キー(Alt キー)を組み合わせて操作します。メ
 ## プロセスと資源
 
 ### プロセス
-試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、Docker、K8s、SC
+試験: Intro、LinuC101、LinuC101v11、LinuC102、LinuC102v11、Docker、K8s、SC
 要約: 実行中のプログラムで、それぞれ PID という番号を持ちます。
 動いているプログラムのことです。1 つずつ番号(PID)が付きます。`ps` や `top` で一覧を見られます。
 例: `ps aux`、`ps -ef`、`top`、`pstree -p`
@@ -1351,7 +1351,7 @@ mq-deadline は、要求に期限を付けて順番を整えます。bfq は、�
 ### root
 別名: スーパーユーザー
 読み: ルート
-試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、Docker、SC
+試験: Intro、LinuC101、LinuC101v11、LinuC102、LinuC102v11、Docker、SC
 要約: すべての操作が許される管理者のユーザーで、UID は 0 です。
 何でもできる管理者のユーザーです。UID は 0 です。危険なので、普段は一般ユーザーで作業し、必要なときだけ `sudo` を使います。
 例: `sudo -i`、`id -u` が 0
@@ -2207,7 +2207,7 @@ Red Hat 系(RHEL、AlmaLinux)のパッケージを管理するコマンドです
 
 ### SSH
 別名: Secure Shell
-試験: LinuC101、LinuC101v11、LinuC102、LinuC102v11、CCNA、SAA、LinuC202、SC
+試験: Intro、LinuC101、LinuC101v11、LinuC102、LinuC102v11、CCNA、SAA、LinuC202、SC
 要約: 暗号化した通信で、別のコンピューターにログインする仕組みです。
 ネットワーク越しに、暗号化してサーバーにログインし、操作するためのプロトコルです(TCP 22 番)。パスワードより、鍵の組(公開鍵と秘密鍵)での認証が安全です。
 例: `ssh -i ~/.ssh/id_ed25519 sato@server1`、`ssh-copy-id sato@server1`
@@ -2342,7 +2342,7 @@ HTTP のメソッド(GET、POST、PUT、DELETE)で、URL が表すリソース�
 ### Git
 別名: git clone、git checkout、git tag
 読み: ギット
-試験: Terraform、K8s、LinuC201、SC
+試験: Intro、Terraform、K8s、LinuC201、SC
 要約: ファイルの変更の履歴を記録し、共同で作業するための道具です。
 ファイルの変更の履歴を管理する、分散型のバージョン管理システムです。GitHub や GitLab でリポジトリを共有し、プルリクエストでレビューします。IaC や GitOps の土台になります。
 例: `git add`、`git commit -m "…"`、`git push`、`git log --oneline`

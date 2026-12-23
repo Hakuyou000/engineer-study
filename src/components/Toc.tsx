@@ -1,5 +1,6 @@
 import { CERTS } from '../lib/certs'
 import { drillsFor } from '../lib/drills'
+import { INTRO_EXAM } from '../lib/order'
 import { lampOf, LAMP_LABEL } from '../lib/lamp'
 import { accuracy, examLabel, type ExamStat } from '../lib/stats'
 import { LampLegend, Lamps } from './Lamps'
@@ -21,10 +22,12 @@ const pct = (v: number | null) => (v === null ? '—' : `${Math.round(v * 100)}%
 /** 目次。試験を選び、問題演習・計算ドリル・テキスト・成績のどれを開くかを決める。 */
 export function Toc({ groups, textCount, current, onOpen, onCert, onRoadmap, onGuide }: Props) {
   // 選んでいる試験と、着手した試験を上に出す。まだ何も解いていなければ、元の並びのまま
-  const started = groups
+  const intro = groups.find((g) => g.key === INTRO_EXAM)
+  const others = groups.filter((g) => g.key !== INTRO_EXAM)
+  const started = others
     .filter((g) => g.key === current || g.seen > 0)
     .sort((a, b) => Number(b.key === current) - Number(a.key === current))
-  const rest = groups.filter((g) => !started.includes(g))
+  const rest = others.filter((g) => !started.includes(g))
   const fresh = groups.every((g) => g.seen === 0)
   const certOf = (exam: string) => CERTS.find((c) => c.exams?.includes(exam))
   const actions = (exam: string | null) => {
@@ -61,6 +64,11 @@ export function Toc({ groups, textCount, current, onOpen, onCert, onRoadmap, onG
           </button>
         )}
       </div>
+      {g.key === INTRO_EXAM && (
+        <p className="lede">
+          IT の仕事が初めての人向けです。資格の科目ではありません。サーバー、コマンド、2 進数など、ほかの科目で説明なしに出てくる言葉を学びます。
+        </p>
+      )}
       {g.seen > 0 && <Lamps items={g.domains} label={`${examLabel(g.key)} の分野ごとの状態`} />}
       <dl className="figures">
         <div>
@@ -117,7 +125,7 @@ export function Toc({ groups, textCount, current, onOpen, onCert, onRoadmap, onG
         </p>
         {fresh && (
           <p className="lede">
-            初めてなら、まず 1 つの試験を選んでください。どれから始めるか迷ったら、
+            IT の仕事が初めてなら、「IT入門」から始めてください。基本の言葉が分かる人は、資格と実務の科目から 1 つ選びます。どれから始めるか迷ったら、
             <button className="link" onClick={onRoadmap}>
               ロードマップ
             </button>
@@ -127,6 +135,13 @@ export function Toc({ groups, textCount, current, onOpen, onCert, onRoadmap, onG
         <LampLegend />
       </div>
 
+      {intro && (
+        <>
+          <h2 className="exam-category">入門</h2>
+          <ul className="exam-list">{row(intro)}</ul>
+          <h2 className="exam-category">資格と実務</h2>
+        </>
+      )}
       <ul className="exam-list">
         {started.length > 0 && rest.length > 0 && <li className="exam-divider">学習中の試験</li>}
         {started.map(row)}

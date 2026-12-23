@@ -17,8 +17,8 @@ export interface DrillKind {
 
 // 表示順は ITパスポート・基本情報 → LinuC → CCNA → AWS SAA
 export const DRILLS: DrillKind[] = [
-  { type: 'radix-dec', label: '10 進 → 2 進・16 進', group: '基数変換', exams: ['ITPassport', 'FE'], gen: genDecToBinHex },
-  { type: 'radix-bin', label: '2 進 → 10 進', group: '基数変換', exams: ['ITPassport', 'FE'], gen: genBinToDec },
+  { type: 'radix-dec', label: '10 進 → 2 進・16 進', group: '基数変換', exams: ['Intro', 'ITPassport', 'FE'], gen: genDecToBinHex },
+  { type: 'radix-bin', label: '2 進 → 10 進', group: '基数変換', exams: ['Intro', 'ITPassport', 'FE'], gen: genBinToDec },
   { type: 'mtbf', label: 'MTBF と MTTR', group: '稼働率', exams: ['ITPassport', 'FE'], gen: genMtbf },
   { type: 'availability-system', label: '直列と並列', group: '稼働率', exams: ['ITPassport', 'FE'], gen: genAvailabilitySystem },
   { type: 'perm-to-symbolic', label: '8 進 → 記号', group: 'パーミッション', exams: ['LinuC101', 'LinuC101v11', 'LinuC102', 'LinuC102v11'], gen: genOctalToSymbolic },
