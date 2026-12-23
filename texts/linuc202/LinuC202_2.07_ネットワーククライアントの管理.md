@@ -299,9 +299,13 @@ hosts:    files dns
 ```text
 login / sshd
    |
-   +-- PAM(pam_sss)   認証してよいか ----+
-   |                                      v
-   +-- NSS(sss)       ユーザーの情報 --> [sssd] --> LDAP サーバー
+   +-- PAM(pam_sss) --+
+   |                    |
+   |                    +--> [sssd] --> [LDAP server]
+   |                    |
+   +-- NSS(sss) ------+
+
+PAM は「認証してよいか」を、NSS は「ユーザーの情報」を、sssd に問い合わせる
 ```
 
 ```

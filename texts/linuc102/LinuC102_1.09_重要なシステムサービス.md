@@ -587,7 +587,7 @@ info:       sato@example.com
 | `sato, suzuki` | 複数のあて先 |
 | `sato@example.com` | 外部のアドレス |
 | `/var/log/mail-copy` | ファイルに追記する |
-| `"|/usr/local/bin/prog"` | プログラムに渡す |
+| `"\|/usr/local/bin/prog"` | プログラムに渡す |
 | `:include:/etc/mail/list` | ファイルに書いたあて先の一覧を読み込む |
 
 編集したら、必ず `newaliases` を実行します。
