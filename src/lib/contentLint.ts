@@ -54,7 +54,7 @@ function proseLines(text: string): string[] {
   return out
 }
 
-const STEM_HEAD = /^(?:[のをはが]|[でに][、 ])/
+const STEM_HEAD = /^(?:[のをはが]|[でに][、 ]|社[のはがでに])/
 
 export function lintQuestions(qs: readonly Question[], forbidden: readonly ForbiddenRule[] = FORBIDDEN): Finding[] {
   const out: Finding[] = []
@@ -78,7 +78,7 @@ export function lintQuestions(qs: readonly Question[], forbidden: readonly Forbi
       if (m) add('error', 'forbidden', q, `${f.message}(「${m[0]}」)`)
     }
 
-    // 量産のときの残り: 問題 ID のすぐ後ろにあった主語(コマンドなど)が抜けて、助詞から始まる問題文
+    // 量産のときの残り: 問題 ID のすぐ後ろにあった主語(コマンド、社名の記号など)が抜けて、助詞や「社の」から始まる問題文
     const head = q.stem.trimStart().match(STEM_HEAD)
     if (head) add('error', 'stem-head', q, `問題文が「${head[0]}」で始まっている。頭の語が抜けていないか確かめる`)
 

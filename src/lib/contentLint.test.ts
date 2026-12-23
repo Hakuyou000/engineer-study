@@ -32,6 +32,8 @@ describe('lintQuestions', () => {
     expect(rules([q({ stem: 'の結果が `0` だった。' })])).toContain('error:stem-head')
     expect(rules([q({ stem: 'を実行したときに作られるファイルの大きさはどれか。' })])).toContain('error:stem-head')
     expect(rules([q({ stem: 'で、パーティションを作る。' })])).toContain('error:stem-head')
+    expect(rules([q({ stem: '社のファイアウォールは、外部からの接続を拒否している。' })])).toContain('error:stem-head')
+    expect(rules([q({ stem: '社内の PC について正しいものはどれか。' })])).not.toContain('error:stem-head')
     expect(rules([q({ stem: 'Q 社の PC について正しいものはどれか。' })])).not.toContain('error:stem-head')
     expect(rules([q({ stem: '`gdisk` で、パーティションを作る。' })])).not.toContain('error:stem-head')
     expect(rules([q({ stem: 'では、次のうち正しいものはどれか。' })])).not.toContain('error:stem-head')
