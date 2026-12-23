@@ -221,7 +221,7 @@ NFSv4
      +--> nfsd     2049/tcp  これだけ
 ```
 
-- 現在の Linux では、NFSv4 を使うのがふつうです。設定の記録は `/etc/nfs.conf` にあります(`[nfsd]` の `vers3 = n` で v3 を止められます)。
+- 現在の Linux では、NFSv4 を使うのがふつうです。サーバーの設定は `/etc/nfs.conf` にあります(`[nfsd]` の `vers3 = n` で v3 を止められます)。
 - ファイアウォールは、v4 だけなら、`firewall-cmd --permanent --add-service=nfs`(2049 番)で足ります。
 
 サーバーのパッケージとサービスです。

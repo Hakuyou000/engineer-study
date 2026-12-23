@@ -31,13 +31,12 @@
 [dpkg]           Red Hat 系では rpm
 ```
 
-
 ### 2. apt と apt-get
 
 | apt | apt-get / apt-cache | 動き |
 |---|---|---|
 | `apt update` | `apt-get update` | リポジトリから、パッケージの一覧を取り直す(パッケージそのものは更新しない) |
-| `apt upgrade` | `apt-get upgrade` | 入っているパッケージを新しい版にする(新しいパッケージを入れたり消したりはしない) |
+| `apt upgrade` | `apt-get upgrade` | 入っているパッケージを新しい版にする。`apt upgrade` は、必要なら新しいパッケージは入れるが、消さない。`apt-get upgrade` は、新しいパッケージを入れることも、消すこともしない |
 | `apt full-upgrade` | `apt-get dist-upgrade` | 依存関係の変化に合わせて、必要なら入れたり消したりして更新する |
 | `apt install nginx` | `apt-get install nginx` | 入れる |
 | `apt remove nginx` | `apt-get remove nginx` | 消す(設定ファイルは残る) |
@@ -107,7 +106,6 @@ apt install ./pkg.deb
                   |
             [repository]    足りないパッケージを取ってきて、一緒に入れる
 ```
-
 
 ### 2. dpkg-reconfigure
 

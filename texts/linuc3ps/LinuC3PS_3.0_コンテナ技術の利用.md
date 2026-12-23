@@ -2,7 +2,7 @@
 
 コンテナの内部の仕組みと、コンテナランタイムの種類(3.1)、Docker と Docker Compose を使った操作と運用(3.2)を学びます。コンテナを「動かせる」だけでなく、原因を調べて直せることが目標です。
 
-Docker の基本は、Docker のテキスト(Docker_1.0 から Docker_8.0)にも書いてあります。ここでは、LinuC 3PS の出題範囲に合わせて、実務で必要な調べ方と設定に重ねて書きます。Docker Compose は Compose Specification(`compose.yml`、`docker compose` v2)を前提にします。
+Docker の基本は、Docker のテキスト(Docker_1.0 から Docker_8.0)にも書いてあります。ここでは、LinuC 3PS の出題範囲に合わせて、実務で必要な調べ方と設定に重点を置いて書きます。Docker Compose は Compose Specification(`compose.yml`、`docker compose` v2)を前提にします。
 
 ## 3.1 コンテナの基本原理と内部構造 (重要度3)
 

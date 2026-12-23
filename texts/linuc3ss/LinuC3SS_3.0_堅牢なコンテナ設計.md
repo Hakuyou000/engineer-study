@@ -50,7 +50,7 @@ AppArmor と SELinux は、どちらも**強制アクセス制御**(MAC)です�
 | ケーパビリティ | できること | 外したときの症状の例 |
 |---|---|---|
 | `CHOWN` | ファイルの所有者を変える | `chown` が `Operation not permitted` になる |
-| `NET_BIND_SERVICE` | 1024 未満のポートで待ち受ける | 低いポートの bind が失敗する。ただし Docker 20.10 以降は、コンテナの中で `net.ipv4.ip_unprivileged_port_start=0` を既定で設定するので、`--network host` 以外では失敗しません。 |
+| `NET_BIND_SERVICE` | 1024 未満のポートで待ち受ける | 低いポートの bind が失敗する。ただし Docker 20.10 以降は、コンテナの中で `net.ipv4.ip_unprivileged_port_start=0` を既定で設定するので、`--network host` 以外では失敗しない |
 | `NET_RAW` | RAW ソケット(ping など) | `ping` が動かない |
 | `SYS_ADMIN` | マウントなど、ほぼ何でもできる強い権限 | 足してはいけない(`--privileged` に近い) |
 
@@ -71,7 +71,7 @@ Podman でも、同じオプション(`--cap-drop`、`--security-opt no-new-priv
 
 ### 3. seccomp
 
-**seccomp** は、プロセスが呼べる**システムコール**(プログラムがカーネルに仕事を頼る入口)を、許可リストで絞る仕組みです。危険なシステムコールを呼べなくすれば、カーネルの弱点を突かれにくくなります。
+**seccomp** は、プロセスが呼べる**システムコール**(プログラムがカーネルに仕事を頼む入口)を、許可リストで絞る仕組みです。危険なシステムコールを呼べなくすれば、カーネルの弱点を突かれにくくなります。
 
 - Docker は、既定のプロファイルを自動で適用します。危険なシステムコールの一部を拒否する内容です。
 - Podman は、パッケージ(containers-common)の既定のプロファイル(`/usr/share/containers/seccomp.json`)を使います。

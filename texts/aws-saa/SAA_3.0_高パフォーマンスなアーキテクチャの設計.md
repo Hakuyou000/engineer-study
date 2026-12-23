@@ -537,7 +537,7 @@ CSV を Parquet に変換するには、Glue ETL ジョブ、Data Firehose の�
 |---|---|---|
 | **Amazon Athena** | S3 のデータに **SQL で直接** 問い合わせる。サーバーレス。**スキャンしたデータ量** で課金 | ログの調査、ときどきの分析 |
 | **Amazon Redshift** | 列指向のデータウェアハウス。大量データの集計が速い。Redshift Serverless もある | BI、定常的な大規模分析 |
-| **Redshift Spectrum** | Redshift から S3 のデータも一緒に問い合わせる | DWH と データレイクの両方を使う |
+| **Redshift Spectrum** | Redshift から S3 のデータも一緒に問い合わせる | DWH とデータレイクの両方を使う |
 | **Amazon EMR** | Spark、Hadoop などで大規模なデータ処理 | 複雑な加工、機械学習の前処理 |
 | **Amazon OpenSearch Service** | 全文検索、ログの分析と可視化(OpenSearch Dashboards) | サイト内検索、ログ分析 |
 | **Amazon Quick**(旧 Amazon QuickSight を含む) | ダッシュボードやグラフで **可視化** する BI サービス | 経営者向けのダッシュボード |

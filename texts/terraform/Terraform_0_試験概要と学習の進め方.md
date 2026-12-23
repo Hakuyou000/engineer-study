@@ -144,7 +144,7 @@ terraform apply      # hello.txt ができる
 terraform destroy    # hello.txt が消える
 ```
 
-Docker を入れていれば、`kreuzwerger/docker` プロバイダーでコンテナを作る練習もできます(Docker のテキストを参照)。
+Docker を入れていれば、`kreuzwerker/docker` プロバイダーでコンテナを作る練習もできます(Docker のテキストを参照)。
 
 ### 3. AWS で試す
 

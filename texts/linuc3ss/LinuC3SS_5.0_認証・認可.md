@@ -92,7 +92,7 @@ $ sudo authselect apply-changes                        # 変更を反映する
 - : ALL : ALL
 ```
 
-この例は、root はローカルの端末から、admins グループは どこからでも許可し、それ以外はすべて拒否します。グループは `(名前)` と書きます。`@名前` は NIS のネットグループです。
+この例は、root はローカルの端末から、admins グループはどこからでも許可し、それ以外はすべて拒否します。グループは `(名前)` と書きます。`@名前` は NIS のネットグループです。
 
 使うには、`/etc/pam.d/sshd` に `account required pam_access.so` の行が必要です。`account include password-auth` より前に置きます。後ろに置くと、password-auth の中の `sufficient` の行で先に成功し、この行まで来ないことがあります。`pam_succeed_if` で wheel に限る例も、同じ位置に置きます。
 
@@ -227,7 +227,7 @@ session  required  pam_tty_audit.so  enable=root open_only
 
 | 部品 | 役割 |
 |---|---|
-| LDAP(389 Directory Server) | ユーザー、グループ、ホストなどの情報を持つディレクトリー |
+| LDAP(389 Directory Server) | ユーザー、グループ、ホストなどの情報を持つディレクトリ |
 | Kerberos(MIT Kerberos) | チケットで認証する。1 回パスワードを入れれば、あとはチケットで各サーバーに入れる(シングルサインオン) |
 | Dogtag | 認証局(CA)。サーバーやユーザーの証明書を発行する |
 | NTP(chrony) | 時刻を合わせる。Kerberos は時刻のずれに厳しい |
@@ -324,7 +324,7 @@ $ sudo ipa-client-install --domain=example.com --realm=EXAMPLE.COM \
 |---|---|
 | `--domain`、`--realm`、`--server` | 参加先のドメイン、レルム、サーバー |
 | `--principal` | 参加の権限を持つユーザー(`admin` など) |
-| `--mkhomedir` | 初めてログインしたとき、ホームディレクトリーを作る |
+| `--mkhomedir` | 初めてログインしたとき、ホームディレクトリを作る |
 | `--unattended` | 質問に答えず進める |
 
 `ipa-client-install` は、次のことを自動で行います。
@@ -496,7 +496,7 @@ MAC は OS の層(SELinux、AppArmor)、RBAC と ABAC は、アプリケーシ�
 ```
 $ bin/kc.sh start-dev          # 開発用。HTTP で動き、試すだけに使う
 
-$ bin/kc.sh build --db=postgres                    # 本番用:最初に 1 回、ビルドの設定を固める
+$ bin/kc.sh build --db=postgres                    # 本番用: 最初に 1 回、ビルドの設定を固める
 $ bin/kc.sh start --optimized \
     --hostname=https://sso.example.com \
     --https-certificate-file=/etc/keycloak/tls.crt \
