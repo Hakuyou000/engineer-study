@@ -40,7 +40,7 @@ mount ユニット: /data は data.mount、/var/lib/app は var-lib-app.mount
 
 ```bash
 $ sudo blkid /dev/sdb1
-/dev/sdb1: UUID="3f6e9c0a-1d2b-4c7e-8a55-2b9d5e6a77c1" TYPE="xfs" PARTUUID="a1b2c3d4-01"
+/dev/sdb1: LABEL="data" UUID="3f6e9c0a-1d2b-4c7e-8a55-2b9d5e6a77c1" TYPE="xfs" PARTUUID="a1b2c3d4-01"
 $ lsblk -f /dev/sdb
 NAME   FSTYPE FSVER LABEL UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
 sdb

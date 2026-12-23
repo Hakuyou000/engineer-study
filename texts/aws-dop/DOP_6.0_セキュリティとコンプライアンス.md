@@ -154,7 +154,7 @@ AWS Secrets Manager(秘密情報を保管し、自動でローテーションで
 | Amazon GuardDuty | CloudTrail、VPC フローログ、DNS ログなどから、不審な動き(暗号通貨のマイニング、漏えいした認証情報の使用など)を検出する |
 | Amazon Macie | S3 内の機密データ(個人情報など)を、自動で見つけて分類する。公開や暗号化の状態も評価する |
 | Amazon Inspector | EC2、ECR のコンテナイメージ、Lambda の脆弱性を、継続的にスキャンする |
-| AWS Security Hub | 各サービスの検出結果を集めて、1 か所で見る。セキュリティの基準(AWS の基礎的なセキュリティのベストプラクティスなど)に照らして、自動でチェックする。基準に照らしたチェックは、AWS Security Hub CSPM の機能です |
+| AWS Security Hub | 各サービスの検出結果を集めて、1 か所で見る。セキュリティの基準(AWS の基礎的なセキュリティのベストプラクティスなど)に照らして、自動でチェックする。基準に照らしたチェックは、AWS Security Hub CSPM の機能 |
 | Amazon Detective | 検出結果の調査を助ける。関連するログから、関係をグラフで示す |
 
 複数のアカウントとリージョンへの広げ方です。
@@ -272,7 +272,7 @@ CloudTrail の設計です。
 
 VPC フローログです。
 
-- 出力先は、CloudWatch Logs、S3、Amazon Data Firehose(旧 Kinesis Data Firehose) です。
+- 出力先は、CloudWatch Logs、S3、Amazon Data Firehose(旧 Kinesis Data Firehose)です。
 - S3 に出力して、Amazon Athena(S3 のデータを SQL で調べるサービス)で分析できます。
 - パケットの中身は記録されません。
 

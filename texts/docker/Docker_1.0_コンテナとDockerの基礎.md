@@ -34,7 +34,7 @@ Container: ホストのカーネルを共有する
 
 Windows や Mac の Docker Desktop は、内部で小さな Linux の VM を動かし、その中で Linux のコンテナを動かしています。
 
-Windows や Mac の Docker Desktop では、Linux の VM が 1 つ間に入ります。コンテナが共有するのは、その VM の Linux のカーネルです。
+コンテナが共有するのは、その VM の Linux のカーネルです。
 
 ```text
 Linux

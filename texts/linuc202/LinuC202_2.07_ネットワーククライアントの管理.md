@@ -207,7 +207,7 @@ auth       required     pam_unix.so             nullok
 | `auth` | 本人かどうかを確かめる | パスワードを聞く |
 | `account` | アカウントを使ってよいかを確かめる | 期限切れ、時間帯、ログインの許可 |
 | `password` | 認証の情報(パスワード)を変える | パスワードの強さの検査 |
-| `session` | ログインの前後の準備と後片付け | 資源の上限、ホームディレクトリーの作成 |
+| `session` | ログインの前後の準備と後片付け | 資源の上限、ホームディレクトリの作成 |
 
 **制御フラグ**は、そのモジュールの結果をどう扱うかです。
 
@@ -300,9 +300,9 @@ hosts:    files dns
 login / sshd
    |
    +-- PAM(pam_sss) --+
-   |                    |
-   |                    +--> [sssd] --> [LDAP server]
-   |                    |
+   |                  |
+   |                  +--> [sssd] --> [LDAP server]
+   |                  |
    +-- NSS(sss) ------+
 
 PAM は「認証してよいか」を、NSS は「ユーザーの情報」を、sssd に問い合わせる
@@ -341,7 +341,7 @@ getent passwd taro        # NSS 経由でユーザーが見えるか
 
 ### 1. LDAP の基本
 
-- **LDAP**(Lightweight Directory Access Protocol)は、ディレクトリー(木の形に整理した、検索に向いたデータベース)を読み書きするプロトコルです。ユーザーのアカウント、メールアドレス、部署などを 1 か所にまとめるのによく使います。
+- **LDAP**(Lightweight Directory Access Protocol)は、ディレクトリ(木の形に整理した、検索に向いたデータベース)を読み書きするプロトコルです。ユーザーのアカウント、メールアドレス、部署などを 1 か所にまとめるのによく使います。
 - ポートは 389(StartTLS を使えば暗号化できる)と 636(LDAPS)です。
 - データは**エントリー**の木です。エントリーは、**DN**(Distinguished Name、識別名)で 1 つに決まります。
 
@@ -495,7 +495,7 @@ OpenLDAP の設定には、2 つの方式があります。
 | 方式 | 設定の持ち方 | 変更の方法 |
 |---|---|---|
 | 古い方式 | `/etc/ldap/slapd.conf` という 1 つのファイル | 編集して、slapd を再起動する |
-| **slapd-config**(**cn=config**) | `slapd.d/` の下の、LDIF のファイル(ディレクトリーのエントリー) | `ldapmodify` で、動いたまま変える |
+| **slapd-config**(**cn=config**) | `slapd.d/` の下の、LDIF のファイル(ディレクトリのエントリー) | `ldapmodify` で、動いたまま変える |
 
 - いまの OpenLDAP は、**slapd-config**(**cn=config** という名前のエントリーの木)が標準です。`slapd.d/` の中のファイルは、直接編集しません。ldapmodify で変えます。
 - ローカルの root が、設定を変えるときの接続は次のとおりです。

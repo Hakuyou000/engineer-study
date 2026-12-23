@@ -464,7 +464,7 @@ interface GigabitEthernet0/5
 
 ```
 Switch# show power inline
-Available:370.0(w)  Used:45.9(w)  Remaining:324.1(w)
+Available:370.0(w)  Used:362.3(w)  Remaining:7.7(w)
 
 Interface Admin  Oper       Power   Device              Class Max
                             (Watts)
@@ -475,6 +475,7 @@ Gi0/7     auto   off        0.0     n/a                 n/a   30.0
 Gi0/8     auto   power-deny 0.0     n/a                 n/a   30.0
 ```
 
+- 上の表示は、ポートの一部だけを抜き出したものです。残りの電力(Remaining)が 7.7 W しかないので、Gi0/8 の機器には給電できません。
 - スイッチ全体で使える電力(Available)を超えると、新しい PD に給電できません(`power-deny`)。
 - PD が必要な電力は、CDP や LLDP-MED で交渉します。
 - アクセスポイントが機能を制限して起動する場合は、スイッチの PoE の規格が足りていません。

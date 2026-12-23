@@ -186,9 +186,12 @@ const NOTATION: { pattern: RegExp; message: string }[] = [
   { pattern: /IT\s+パスポート|ＩＴパスポート/, message: '「ITパスポート」と書く' },
   { pattern: /情報処理安全確保支援士の試験/, message: '「情報処理安全確保支援士試験」と書く' },
   { pattern: /科目\s+[AB](?![\w])/, message: '「科目A」「科目B」と空白なしで書く' },
+  // 2026-12-23 の通読で見つかった書き方
+  { pattern: /アプリ\s*sre-drill/, message: 'アプリの名前は「engineer-study」と書く' },
+  { pattern: /ディレクトリー/, message: '「ディレクトリ」と書く' },
 ]
 
-/** 教材の Markdown の、コードブロックの外の試験名の表記を検査する。見つかった行の番号(1 から)と理由を返す */
+/** 教材の Markdown の、コードブロックの外の表記を検査する。見つかった行の番号(1 から)と理由を返す */
 export function lintNotation(md: string): { line: number; message: string }[] {
   const out: { line: number; message: string }[] = []
   let fence = false

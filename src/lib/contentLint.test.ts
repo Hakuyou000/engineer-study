@@ -134,4 +134,8 @@ describe('lintNotation', () => {
     const md = ['LinuC レベル1 と 101 試験', 'LinuCレベル1 と 101試験、ランレベル 3、レベル 3', '情報処理安全確保支援士の試験では', '```text', '300 試験', '```', '科目 B と IT パスポート'].join('\n')
     expect(lintNotation(md).map((f) => f.line)).toEqual([1, 1, 3, 7, 7])
   })
+
+  it('アプリの前の名前と「ディレクトリー」を見つける', () => {
+    expect(lintNotation('学習アプリ sre-drill の問題\nホームディレクトリー\nこのアプリ(engineer-study)のディレクトリ').map((f) => f.line)).toEqual([1, 2])
+  })
 })

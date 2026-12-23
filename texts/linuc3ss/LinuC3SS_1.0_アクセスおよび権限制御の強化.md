@@ -295,7 +295,7 @@ sudo semanage port -l | grep http_port_t
 sudo semanage port -a -t http_port_t -p tcp 8181
 ```
 
-この例の 8181 は、どの型にも割り当てられていないポートとします。ポリシーですでに別の型が割り当てられているポート(たとえば 8080)は、`-a` が失敗します。`-m` で変えます。先に `semanage port -l` で確かめます。
+この例の 8181 は、どのタイプにも割り当てられていないポートとします。ポリシーですでに別のタイプが割り当てられているポート(たとえば 8080)は、`-a` が失敗します。`-m` で変えます。先に `semanage port -l` で確かめます。
 
 `seinfo` や `sesearch`(`setools-console` パッケージ)は、ポリシーの中身を調べます。
 
