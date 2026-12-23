@@ -82,6 +82,14 @@ ovs-vsctl set port vnet2 tag=200      # VM-C
 ovs-vsctl set port eth1 trunks=100,200
 ```
 
+```text
+VM-A -- vnet0 (tag=100) --+
+                          |
+VM-B -- vnet1 (tag=100) --+-- [br0] -- eth1 (trunks=100,200)
+                          |
+VM-C -- vnet2 (tag=200) --+
+```
+
 - A. 同じ `br0` の中なので、そのまま届く
 - B. `eth1` から出て、外のスイッチで折り返して届く
 - C. ARP は届くが、通信のデータは届かない

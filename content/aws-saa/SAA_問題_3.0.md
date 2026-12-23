@@ -632,6 +632,20 @@ PrivateLink を使うと、NLB の後ろのサービスだけを、顧客の VPC
 
 Direct Connect ゲートウェイは、1つの Direct Connect 接続から複数のリージョンの VPC に接続するためのものです。リージョンごとに接続を作ると費用と手間が増えます。VPC ピアリングは推移的でないため、オンプレミスからピアリング先の VPC には届きません。インターネットゲートウェイを通すと専用線の意味がなくなります。
 
+つなぎ方の図です。
+
+```text
+[On-premises]
+  |
+  |  Direct Connect 接続(1 本)
+  |
+[Direct Connect gateway]
+  |
+  +---- [Virtual private gateway] ---- [VPC] 東京リージョン
+  |
+  `---- [Virtual private gateway] ---- [VPC] 大阪リージョン
+```
+
 ### 問36 `SAA-3.0-036`
 
 **正解**: `251`
