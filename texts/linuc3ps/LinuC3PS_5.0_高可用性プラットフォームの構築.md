@@ -88,7 +88,7 @@ journalctl -u keepalived         # Entering MASTER STATE などが出る
 
 lb1 が止まってから、復帰するまでの動きです。
 
-![keepalived の切り替わりの図。lb1(優先度 100)が MASTER、lb2(優先度 90)が BACKUP。lb1 が止まると、lb2 は広告が約 3 秒届かないことで気づき、MASTER になって VIP を引き継ぎ、Gratuitous ARP を送る。lb1 が復帰すると、プリエンプトが既定で有効なので、lb1 が MASTER に戻って VIP を取り戻す](images/5-1-2-keepalived-failover.svg)
+![keepalived の切り替わりの図。lb1(優先度 100)が MASTER、lb2(優先度 90)が BACKUP。lb1 が故障で突然止まると、lb2 は広告が約 3 秒届かないことで気づき、MASTER になって VIP を引き継ぎ、Gratuitous ARP で VIP の MAC アドレスが変わったことを周りに知らせる。lb1 が復帰すると、プリエンプトが既定で有効なので、lb1 が MASTER に戻って VIP を取り戻す](images/5-1-2-keepalived-failover.svg)
 
 ### 3. IPVS(LVS)
 

@@ -24,7 +24,7 @@ s(3.5, 'u', C, M, (4, 0), '', 'u で、直前の変更を取り消します。o 
 for k in range(1, 4): s(.8, ':wq'[k-1], E, M, (5, k), ':wq'[:k], ': を押すと ex モードに入ります。wq は、保存して終わる命令です。')
 s(5.5, 'Enter', '', None, (0, 2), '', 'Enter で実行します。保存して vi が終わり、シェルに戻りました。', '保存せずに終わるときは :q! です。')
 T = round(sum(e[0] for e in ev), 2)
-f = Fig(700, 420, T, 'vi の基本の操作', 'list.txt を開き、j で下へ、dd で行を切り取り、p で貼り付け、o で行を足して melon と入力、ESC で戻る。/ora で検索、x で 1 文字消し、u で取り消し、:wq で保存して終わる。', 8)
+f = Fig(700, 440, T, 'vi の基本の操作', 'list.txt を開き、j で下へ、dd で行を切り取り、p で貼り付け、o で行を足して melon と入力、ESC で戻る。/ora で検索、x で 1 文字消し、u で取り消し、:wq で保存して終わる。', 8)
 f.add(f'<rect x="10" y="44" width="430" height="256" rx="8" fill="#1c2427"/>', text(26, 66, '端末', 14, fill='#a9b5b9'))
 cells, cur, t = {}, {}, 0
 keys_, modes, caps = [], [], []
@@ -59,5 +59,6 @@ for j, m in enumerate((C, I, E)):
     f.add(box(456, y, 234, 32, '#fff', '#c3ced2', 1.5, 6), text(573, y + 22, m, 15, 'middle', fill=SUB))
     f.anim(box(456, y, 234, 32, OR, INK, 2, 6) + text(573, y + 22, m, 16, 'middle', True), show=iv)
 f.captions(316, caps)
-f.add(text(12, 408, 'vim の例です。~ は、ファイルの終わりより下で、行がないことを表します。', 14))
+f.add(text(12, 408, 'vim の例です。~ は、ファイルの終わりより下で、行がないことを表します。', 14),
+      text(12, 429, '最下行に出るメッセージは、一部を省いています。', 14))
 f.save(sys.argv[1] + '/linuc101v11/images/1-04-5-vi.svg')

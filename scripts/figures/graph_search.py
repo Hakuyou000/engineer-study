@@ -4,7 +4,7 @@ from anim import *
 POS = dict(A=(167, 74), B=(92, 134), C=(243, 134), D=(45, 206), E=(139, 206), F=(243, 206), G=(300, 262))
 EDGES = ['AB', 'AC', 'BD', 'BE', 'CF', 'EF', 'FG']
 ADJ = {v: sorted({a + b for a, b in EDGES if 0} | {e.replace(v, '') for e in EDGES if v in e}) for v in POS}
-LEAD, S, HOLD = 3, 2.0, 6
+LEAD, S, HOLD = 3, 3.5, 7
 
 def dfs():
     """1 手 = 進む、または戻る。(今の頂点, 訪れた順, スタック, 説明, 通った辺)"""
@@ -16,7 +16,7 @@ def dfs():
             if w not in seen:
                 go(w, v)
                 stack.pop()
-                out.append((v, seen[:], stack[:], f'{w} の先はない。{v} に戻る', None))
+                out.append((v, seen[:], stack[:], f'{w} の先に未訪問はない。{v} に戻る', None))
     go('A', None)
     return out
 

@@ -30,13 +30,21 @@ def cross(x, y, r=11):
 class Fig:
     def __init__(self, w, h, total, title, desc, static):
         self.w, self.h, self.total, self.title, self.desc, self.static = w, h, total, title, desc, static
-        self.body, self.css, self.base, self.play, self.n = [], [], [], [], 0
+        self.body, self.css, self.base, self.play, self.n, self.says = [], [], [], [], 0, []
 
     def add(self, *raw):
         self.body += raw
 
+    def _shown(self, t):
+        """図の中の時刻を、画面での時刻にする。説明を読む時間が足りない段階は、その間をゆっくり動かす"""
+        out = 0
+        for k, (s, ls) in enumerate(self.says or [(0, [])]):
+            e = self.says[k+1][0] if k + 1 < len(self.says) else self.total
+            if t > s: out += (min(t, e) - s) * max(1, reading(''.join(ls)) / (e - s))
+        return out
+
     def _pc(self, t):
-        return f'{t / self.total * 100:.3f}'.rstrip('0').rstrip('.') + '%'
+        return f'{self._shown(t) / self._shown(self.total) * 100:.3f}'.rstrip('0').rstrip('.') + '%'
 
     def anim(self, inner, move=None, show=None, fill=None, ease='linear', add=True):
         """move = [(時刻, x, y)](間は動く)、show = [(始め, 終わり)]、fill = [(時刻, 色)](切り替え)"""
@@ -60,8 +68,8 @@ class Fig:
             keep = [p for j, p in enumerate(pts) if j in (0, len(pts) - 1) or p[1] != pts[j-1][1] or p[1] != pts[j+1][1]]
             if len({v for _, v in keep}) == 1: continue
             assert all(a[0] < b[0] for a, b in zip(keep, keep[1:])), keep
-            self.css.append(f'@keyframes {i}{"abc"[k]}{{' + ''.join(f'{self._pc(t)}{{{v}}}' for t, v in keep) + '}')
-            names.append(f'{i}{"abc"[k]} {self.total:g}s {es} infinite')
+            self.css.append((f'{i}{"abc"[k]}', keep))
+            names.append(f'{i}{"abc"[k]} @DUR@ {es} infinite')
         self.base.append(f'#{i}{{{";".join(base)}}}')
         if names: self.play.append(f'#{i}{{animation:{",".join(names)}}}')
         out = f'<g id="{i}">{inner}</g>'
@@ -70,6 +78,7 @@ class Fig:
 
     def captions(self, y, items, h=60):
         """下の説明。items = [(始め, [行, 行])]。次の項目が始まるまで出す"""
+        self.says = items
         self.add(box(10, y, self.w - 20, h, WARM, '#b45309', 1.5))
         for k, (t, ls) in enumerate(items):
             end = items[k+1][0] if k + 1 < len(items) else self.total
@@ -78,18 +87,19 @@ class Fig:
         # 今どのあたりかを示す線
         self.add(f'<rect x="10" y="{y+h+8}" width="{self.w-20}" height="4" fill="#e2e8ea"/>')
         i = f'e{self.n}'; self.n += 1
-        self.css.append(f'@keyframes {i}{{0%{{transform:scaleX(0)}}100%{{transform:scaleX(1)}}}}')
-        self.play.append(f'#{i}{{animation:{i} {self.total:g}s linear infinite}}')
+        self.css.append((i, [(0, 'transform:scaleX(0)'), (self.total, 'transform:scaleX(1)')]))
+        self.play.append(f'#{i}{{animation:{i} @DUR@ linear infinite}}')
         self.add(f'<g transform="translate(10 0)"><rect id="{i}" y="{y+h+8}" width="{self.w-20}" height="4" fill="{SUB}"/></g>')
 
     def save(self, path):
-        nl = '\n'
+        nl, dur = '\n', f'{self._shown(self.total):.4g}s'
+        css = [f'@keyframes {n}{{' + ''.join(f'{self._pc(t)}{{{v}}}' for t, v in keep) + '}' for n, keep in self.css]
         s = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" height="{self.h}" role="img" aria-labelledby="t d">
 <title id="t">{self.title}</title>
 <desc id="d">{self.desc}</desc>
 <style>{''.join(self.base)}
-@media (prefers-reduced-motion:no-preference){{{''.join(self.play)}}}
-{nl.join(self.css)}</style>
+@media (prefers-reduced-motion:no-preference){{{''.join(self.play).replace('@DUR@', dur)}}}
+{nl.join(css)}</style>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <g font-family="{FONT}" font-size="15" fill="{INK}">
 {text(self.w/2, 28, self.title, 18, 'middle', True)}
@@ -98,7 +108,12 @@ class Fig:
 </svg>
 '''
         open(path, 'w', encoding='utf-8').write(s)
-        print(path.split('/')[-1], f'{self.total:g}s', len(s))
+        print(path.split('/')[-1], dur, len(s), [round(self._shown(t), 1) for t, _ in self.says])
+
+
+def reading(s):
+    """読むのに要る秒数。日本語は 1 秒に 7 文字、英数字はその倍の速さで数える"""
+    return sum(0 if c == ' ' else .5 if c.isascii() else 1 for c in s) / 7
 
 
 def merge(iv):
