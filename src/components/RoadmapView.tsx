@@ -65,37 +65,56 @@ export function RoadmapView({ groups, onOpen, onCert, focus }: Props) {
               ))}
             </ul>
 
-            <h4>資格(名前を押すと表紙を開きます)</h4>
-            <ul className="roadmap-list">
-              {s.certs.map((c) => {
-                const cert = certById(c.cert)!
-                const gs = groups.filter((x) => cert.exams?.includes(x.key))
-                return (
-                  <li key={c.cert}>
-                    <button className="link accent cert-link" onClick={() => onCert(c.cert)}>
-                      {cert.name}
-                    </button>
-                    : {c.note}
-                    {gs.map((g) => (
-                      <div key={g.key} className="inline roadmap-app">
-                        <span className="meta">
-                          このアプリ{gs.length > 1 ? `(${examLabel(g.key)})` : ''}: {g.seen} / {g.total} 問に着手 ・ 正答率{' '}
-                          {pct(accuracy(g))}
-                        </span>
-                        <button onClick={() => onOpen(g.key)}>問題演習を開く</button>
-                      </div>
-                    ))}
-                  </li>
-                )
-              })}
-            </ul>
-
-            <h4>おすすめの本</h4>
-            <ul className="roadmap-list">
-              {s.books.map((b) => (
-                <li key={b}>{b}</li>
+            {groups
+              .filter((g) => s.exams?.includes(g.key))
+              .map((g) => (
+                <div key={g.key} className="inline roadmap-app">
+                  <span className="meta">
+                    このアプリ({examLabel(g.key)}): {g.seen} / {g.total} 問に着手 ・ 正答率 {pct(accuracy(g))}
+                  </span>
+                  <button onClick={() => onOpen(g.key)}>問題演習を開く</button>
+                </div>
               ))}
-            </ul>
+
+            {s.certs.length > 0 && (
+              <>
+                <h4>資格(名前を押すと表紙を開きます)</h4>
+                <ul className="roadmap-list">
+                  {s.certs.map((c) => {
+                    const cert = certById(c.cert)!
+                    const gs = groups.filter((x) => cert.exams?.includes(x.key))
+                    return (
+                      <li key={c.cert}>
+                        <button className="link accent cert-link" onClick={() => onCert(c.cert)}>
+                          {cert.name}
+                        </button>
+                        : {c.note}
+                        {gs.map((g) => (
+                          <div key={g.key} className="inline roadmap-app">
+                            <span className="meta">
+                              このアプリ{gs.length > 1 ? `(${examLabel(g.key)})` : ''}: {g.seen} / {g.total} 問に着手 ・ 正答率{' '}
+                              {pct(accuracy(g))}
+                            </span>
+                            <button onClick={() => onOpen(g.key)}>問題演習を開く</button>
+                          </div>
+                        ))}
+                      </li>
+                    )
+                  })}
+                </ul>
+              </>
+            )}
+
+            {s.books.length > 0 && (
+              <>
+                <h4>おすすめの本</h4>
+                <ul className="roadmap-list">
+                  {s.books.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              </>
+            )}
 
             <p className="meta">この段階で作るもの: {s.output}</p>
           </div>

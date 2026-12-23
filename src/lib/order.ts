@@ -1,5 +1,8 @@
 /** 試験の表示順。ここにない試験は後ろに、名前順で並ぶ。 */
-export const EXAM_ORDER = ['ITPassport', 'FE', 'SC', 'LinuC', 'CCNA', 'SAA', 'DOP', 'Terraform', 'Docker', 'K8s']
+export const EXAM_ORDER = ['Intro', 'ITPassport', 'FE', 'SC', 'LinuC', 'CCNA', 'SAA', 'DOP', 'Terraform', 'Docker', 'K8s']
+
+/** 資格や実務の科目ではなく、IT が初めての人向けの入門として分けて出す試験。 */
+export const INTRO_EXAM = 'Intro'
 
 export function examRank(exam: string): number {
   const i = EXAM_ORDER.findIndex((p) => exam.toLowerCase().startsWith(p.toLowerCase()))
