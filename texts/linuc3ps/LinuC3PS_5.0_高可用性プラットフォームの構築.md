@@ -86,6 +86,10 @@ ip -br addr show eth0            # VIP が付いている機器が MASTER
 journalctl -u keepalived         # Entering MASTER STATE などが出る
 ```
 
+lb1 が止まってから、復帰するまでの動きです。
+
+![keepalived の切り替わりの図。lb1(優先度 100)が MASTER、lb2(優先度 90)が BACKUP。lb1 が止まると、lb2 は広告が約 3 秒届かないことで気づき、MASTER になって VIP を引き継ぎ、Gratuitous ARP を送る。lb1 が復帰すると、プリエンプトが既定で有効なので、lb1 が MASTER に戻って VIP を取り戻す](images/5-1-2-keepalived-failover.svg)
+
 ### 3. IPVS(LVS)
 
 **IPVS**(IP Virtual Server)は、Linux のカーネルの中にある、L4(IP アドレスとポート番号)の負荷分散の機能です。これを使った負荷分散の構成を **LVS**(Linux Virtual Server)と呼びます。HTTP の中身(URL やヘッダー)は見ません。そのぶん速く、大量の通信を扱えます。

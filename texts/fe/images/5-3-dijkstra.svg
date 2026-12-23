@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" width="700" height="450" role="img" aria-labelledby="t d">
+<title id="t">ダイクストラ法: 近い頂点から順に、最短の距離が確定する</title>
+<desc id="d">頂点 A からの最短の距離を求める。確定する順は A(0)、C(2)、B(5)、D(6)、E(8)。B は 7 から 5 に、D は 10 から 6 に、E は 11 から 8 に更新される。</desc>
+<style>#e0{opacity:0}#e1{opacity:0}#e2{opacity:0}#e3{opacity:0}#e4{opacity:0}#e5{opacity:0}#e6{opacity:0}#e7{opacity:1}#e8{opacity:1}#e9{opacity:1}#e10{opacity:1}#e11{fill:#5cb8a7}#e12{fill:#5cb8a7}#e13{fill:#5cb8a7}#e14{fill:#5cb8a7}#e15{fill:#5cb8a7}#e16{fill:#cfe9e3}#e17{opacity:1}#e18{opacity:0}#e19{opacity:1}#e20{fill:#cfe9e3}#e21{opacity:0}#e22{opacity:0}#e23{opacity:1}#e24{opacity:0}#e25{opacity:1}#e26{fill:#cfe9e3}#e27{opacity:0}#e28{opacity:1}#e29{opacity:0}#e30{opacity:1}#e31{fill:#cfe9e3}#e32{opacity:0}#e33{opacity:0}#e34{opacity:1}#e35{opacity:0}#e36{opacity:1}#e37{fill:#cfe9e3}#e38{opacity:0}#e39{opacity:0}#e40{opacity:1}#e41{opacity:0}#e42{opacity:1}#e43{opacity:0}#e44{opacity:0}#e45{opacity:0}#e46{opacity:0}#e47{opacity:0}#e48{opacity:0}#e49{opacity:0}#e50{opacity:0}#e51{opacity:0}#e52{opacity:0}#e53{opacity:0}#e54{opacity:0}#e55{opacity:0}#e56{opacity:1}
+@media (prefers-reduced-motion:no-preference){#e0{animation:e0a 56.2s step-end infinite}#e1{animation:e1a 56.2s step-end infinite}#e2{animation:e2a 56.2s step-end infinite}#e3{animation:e3a 56.2s step-end infinite}#e4{animation:e4a 56.2s step-end infinite}#e5{animation:e5a 56.2s step-end infinite}#e6{animation:e6a 56.2s step-end infinite}#e7{animation:e7a 56.2s step-end infinite}#e8{animation:e8a 56.2s step-end infinite}#e9{animation:e9a 56.2s step-end infinite}#e10{animation:e10a 56.2s step-end infinite}#e11{animation:e11a 56.2s step-end infinite}#e12{animation:e12a 56.2s step-end infinite}#e13{animation:e13a 56.2s step-end infinite}#e14{animation:e14a 56.2s step-end infinite}#e15{animation:e15a 56.2s step-end infinite}#e16{animation:e16a 56.2s step-end infinite}#e19{animation:e19a 56.2s step-end infinite}#e20{animation:e20a 56.2s step-end infinite}#e21{animation:e21a 56.2s step-end infinite}#e22{animation:e22a 56.2s step-end infinite}#e23{animation:e23a 56.2s step-end infinite}#e24{animation:e24a 56.2s step-end infinite}#e25{animation:e25a 56.2s step-end infinite}#e26{animation:e26a 56.2s step-end infinite}#e27{animation:e27a 56.2s step-end infinite}#e28{animation:e28a 56.2s step-end infinite}#e29{animation:e29a 56.2s step-end infinite}#e30{animation:e30a 56.2s step-end infinite}#e31{animation:e31a 56.2s step-end infinite}#e32{animation:e32a 56.2s step-end infinite}#e33{animation:e33a 56.2s step-end infinite}#e34{animation:e34a 56.2s step-end infinite}#e35{animation:e35a 56.2s step-end infinite}#e36{animation:e36a 56.2s step-end infinite}#e37{animation:e37a 56.2s step-end infinite}#e38{animation:e38a 56.2s step-end infinite}#e39{animation:e39a 56.2s step-end infinite}#e40{animation:e40a 56.2s step-end infinite}#e41{animation:e41a 56.2s step-end infinite}#e42{animation:e42a 56.2s step-end infinite}#e43{animation:e43a 56.2s step-end infinite}#e44{animation:e44a 56.2s step-end infinite}#e45{animation:e45a 56.2s step-end infinite}#e46{animation:e46a 56.2s step-end infinite}#e47{animation:e47a 56.2s step-end infinite}#e48{animation:e48a 56.2s step-end infinite}#e49{animation:e49a 56.2s step-end infinite}#e50{animation:e50a 56.2s step-end infinite}#e51{animation:e51a 56.2s step-end infinite}#e52{animation:e52a 56.2s step-end infinite}#e53{animation:e53a 56.2s step-end infinite}#e54{animation:e54a 56.2s step-end infinite}#e55{animation:e55a 56.2s step-end infinite}#e56{animation:e56a 56.2s step-end infinite}#e57{animation:e57 56.2s linear infinite}}
+@keyframes e0a{0%{opacity:0}15.302%{opacity:1}21.708%{opacity:0}100%{opacity:0}}
+@keyframes e1a{0%{opacity:0}21.708%{opacity:1}28.114%{opacity:0}100%{opacity:0}}
+@keyframes e2a{0%{opacity:0}34.52%{opacity:1}40.925%{opacity:0}100%{opacity:0}}
+@keyframes e3a{0%{opacity:0}40.925%{opacity:1}47.331%{opacity:0}100%{opacity:0}}
+@keyframes e4a{0%{opacity:0}53.737%{opacity:1}60.142%{opacity:0}100%{opacity:0}}
+@keyframes e5a{0%{opacity:0}60.142%{opacity:1}66.548%{opacity:0}100%{opacity:0}}
+@keyframes e6a{0%{opacity:0}72.954%{opacity:1}79.359%{opacity:0}100%{opacity:0}}
+@keyframes e7a{0%{opacity:0}85.765%{opacity:1}100%{opacity:1}}
+@keyframes e8a{0%{opacity:0}85.765%{opacity:1}100%{opacity:1}}
+@keyframes e9a{0%{opacity:0}85.765%{opacity:1}100%{opacity:1}}
+@keyframes e10a{0%{opacity:0}85.765%{opacity:1}100%{opacity:1}}
+@keyframes e11a{0%{fill:#ffffff}8.897%{fill:#5cb8a7}100%{fill:#5cb8a7}}
+@keyframes e12a{0%{fill:#ffffff}47.331%{fill:#5cb8a7}100%{fill:#5cb8a7}}
+@keyframes e13a{0%{fill:#ffffff}28.114%{fill:#5cb8a7}100%{fill:#5cb8a7}}
+@keyframes e14a{0%{fill:#ffffff}66.548%{fill:#5cb8a7}100%{fill:#5cb8a7}}
+@keyframes e15a{0%{fill:#ffffff}79.359%{fill:#5cb8a7}100%{fill:#5cb8a7}}
+@keyframes e16a{0%{fill:#eef2f7}8.897%{fill:#cfe9e3}100%{fill:#cfe9e3}}
+@keyframes e19a{0%{opacity:0}8.897%{opacity:1}100%{opacity:1}}
+@keyframes e20a{0%{fill:#eef2f7}47.331%{fill:#cfe9e3}100%{fill:#cfe9e3}}
+@keyframes e21a{0%{opacity:1}15.302%{opacity:0}100%{opacity:0}}
+@keyframes e22a{0%{opacity:0}15.302%{opacity:1}34.52%{opacity:0}100%{opacity:0}}
+@keyframes e23a{0%{opacity:0}34.52%{opacity:1}100%{opacity:1}}
+@keyframes e24a{0%{opacity:0}15.302%{opacity:1}21.708%{opacity:0}34.52%{opacity:1}40.925%{opacity:0}100%{opacity:0}}
+@keyframes e25a{0%{opacity:0}47.331%{opacity:1}100%{opacity:1}}
+@keyframes e26a{0%{fill:#eef2f7}28.114%{fill:#cfe9e3}100%{fill:#cfe9e3}}
+@keyframes e27a{0%{opacity:1}21.708%{opacity:0}100%{opacity:0}}
+@keyframes e28a{0%{opacity:0}21.708%{opacity:1}100%{opacity:1}}
+@keyframes e29a{0%{opacity:0}21.708%{opacity:1}28.114%{opacity:0}100%{opacity:0}}
+@keyframes e30a{0%{opacity:0}28.114%{opacity:1}100%{opacity:1}}
+@keyframes e31a{0%{fill:#eef2f7}66.548%{fill:#cfe9e3}100%{fill:#cfe9e3}}
+@keyframes e32a{0%{opacity:1}40.925%{opacity:0}100%{opacity:0}}
+@keyframes e33a{0%{opacity:0}40.925%{opacity:1}53.737%{opacity:0}100%{opacity:0}}
+@keyframes e34a{0%{opacity:0}53.737%{opacity:1}100%{opacity:1}}
+@keyframes e35a{0%{opacity:0}40.925%{opacity:1}47.331%{opacity:0}53.737%{opacity:1}60.142%{opacity:0}100%{opacity:0}}
+@keyframes e36a{0%{opacity:0}66.548%{opacity:1}100%{opacity:1}}
+@keyframes e37a{0%{fill:#eef2f7}79.359%{fill:#cfe9e3}100%{fill:#cfe9e3}}
+@keyframes e38a{0%{opacity:1}60.142%{opacity:0}100%{opacity:0}}
+@keyframes e39a{0%{opacity:0}60.142%{opacity:1}72.954%{opacity:0}100%{opacity:0}}
+@keyframes e40a{0%{opacity:0}72.954%{opacity:1}100%{opacity:1}}
+@keyframes e41a{0%{opacity:0}60.142%{opacity:1}66.548%{opacity:0}72.954%{opacity:1}79.359%{opacity:0}100%{opacity:0}}
+@keyframes e42a{0%{opacity:0}79.359%{opacity:1}100%{opacity:1}}
+@keyframes e43a{0%{opacity:1}8.897%{opacity:0}100%{opacity:0}}
+@keyframes e44a{0%{opacity:0}8.897%{opacity:1}15.302%{opacity:0}100%{opacity:0}}
+@keyframes e45a{0%{opacity:0}15.302%{opacity:1}21.708%{opacity:0}100%{opacity:0}}
+@keyframes e46a{0%{opacity:0}21.708%{opacity:1}28.114%{opacity:0}100%{opacity:0}}
+@keyframes e47a{0%{opacity:0}28.114%{opacity:1}34.52%{opacity:0}100%{opacity:0}}
+@keyframes e48a{0%{opacity:0}34.52%{opacity:1}40.925%{opacity:0}100%{opacity:0}}
+@keyframes e49a{0%{opacity:0}40.925%{opacity:1}47.331%{opacity:0}100%{opacity:0}}
+@keyframes e50a{0%{opacity:0}47.331%{opacity:1}53.737%{opacity:0}100%{opacity:0}}
+@keyframes e51a{0%{opacity:0}53.737%{opacity:1}60.142%{opacity:0}100%{opacity:0}}
+@keyframes e52a{0%{opacity:0}60.142%{opacity:1}66.548%{opacity:0}100%{opacity:0}}
+@keyframes e53a{0%{opacity:0}66.548%{opacity:1}72.954%{opacity:0}100%{opacity:0}}
+@keyframes e54a{0%{opacity:0}72.954%{opacity:1}79.359%{opacity:0}100%{opacity:0}}
+@keyframes e55a{0%{opacity:0}79.359%{opacity:1}85.765%{opacity:0}100%{opacity:0}}
+@keyframes e56a{0%{opacity:0}85.765%{opacity:1}100%{opacity:1}}
+@keyframes e57{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}</style>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="'Hiragino Sans','Noto Sans JP','Yu Gothic','Meiryo',sans-serif" font-size="15" fill="#1c2427">
+<text x="350" y="28" font-size="18" text-anchor="middle" font-weight="bold">ダイクストラ法: 近い頂点から順に、最短の距離が確定する</text>
+<line x1="50" y1="195" x2="200" y2="100" stroke="#5a666b" stroke-width="2.5"/>
+<line x1="50" y1="195" x2="200" y2="290" stroke="#5a666b" stroke-width="2.5"/>
+<line x1="200" y1="100" x2="200" y2="290" stroke="#5a666b" stroke-width="2.5"/>
+<line x1="200" y1="290" x2="355" y2="290" stroke="#5a666b" stroke-width="2.5"/>
+<line x1="200" y1="100" x2="355" y2="290" stroke="#5a666b" stroke-width="2.5"/>
+<line x1="200" y1="100" x2="420" y2="150" stroke="#5a666b" stroke-width="2.5"/>
+<line x1="355" y1="290" x2="420" y2="150" stroke="#5a666b" stroke-width="2.5"/>
+<g id="e0"><line x1="50" y1="195" x2="200" y2="100" stroke="#f59e0b" stroke-width="8"/></g>
+<g id="e1"><line x1="50" y1="195" x2="200" y2="290" stroke="#f59e0b" stroke-width="8"/></g>
+<g id="e2"><line x1="200" y1="100" x2="200" y2="290" stroke="#f59e0b" stroke-width="8"/></g>
+<g id="e3"><line x1="200" y1="290" x2="355" y2="290" stroke="#f59e0b" stroke-width="8"/></g>
+<g id="e4"><line x1="200" y1="100" x2="355" y2="290" stroke="#f59e0b" stroke-width="8"/></g>
+<g id="e5"><line x1="200" y1="100" x2="420" y2="150" stroke="#f59e0b" stroke-width="8"/></g>
+<g id="e6"><line x1="355" y1="290" x2="420" y2="150" stroke="#f59e0b" stroke-width="8"/></g>
+<g id="e7"><line x1="200" y1="290" x2="200" y2="100" stroke="#0f766e" stroke-width="7"/></g>
+<g id="e8"><line x1="50" y1="195" x2="200" y2="290" stroke="#0f766e" stroke-width="7"/></g>
+<g id="e9"><line x1="200" y1="100" x2="355" y2="290" stroke="#0f766e" stroke-width="7"/></g>
+<g id="e10"><line x1="355" y1="290" x2="420" y2="150" stroke="#0f766e" stroke-width="7"/></g>
+<circle cx="125.0" cy="147.5" r="13" fill="#fff"/>
+<text x="125" y="153.5" font-size="17" text-anchor="middle" font-weight="bold">7</text>
+<circle cx="125.0" cy="242.5" r="13" fill="#fff"/>
+<text x="125" y="248.5" font-size="17" text-anchor="middle" font-weight="bold">2</text>
+<circle cx="200.0" cy="195.0" r="13" fill="#fff"/>
+<text x="200" y="201" font-size="17" text-anchor="middle" font-weight="bold">3</text>
+<circle cx="277.5" cy="290.0" r="13" fill="#fff"/>
+<text x="277.5" y="296" font-size="17" text-anchor="middle" font-weight="bold">8</text>
+<circle cx="277.5" cy="195.0" r="13" fill="#fff"/>
+<text x="277.5" y="201" font-size="17" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="310.0" cy="125.0" r="13" fill="#fff"/>
+<text x="310" y="131" font-size="17" text-anchor="middle" font-weight="bold">6</text>
+<circle cx="387.5" cy="220.0" r="13" fill="#fff"/>
+<text x="387.5" y="226" font-size="17" text-anchor="middle" font-weight="bold">2</text>
+<g id="e11"><circle cx="50" cy="195" r="22" stroke="#5a666b" stroke-width="2"/></g>
+<text x="50" y="201" font-size="17" text-anchor="middle" font-weight="bold">A</text>
+<g id="e12"><circle cx="200" cy="100" r="22" stroke="#5a666b" stroke-width="2"/></g>
+<text x="200" y="106" font-size="17" text-anchor="middle" font-weight="bold">B</text>
+<g id="e13"><circle cx="200" cy="290" r="22" stroke="#5a666b" stroke-width="2"/></g>
+<text x="200" y="296" font-size="17" text-anchor="middle" font-weight="bold">C</text>
+<g id="e14"><circle cx="355" cy="290" r="22" stroke="#5a666b" stroke-width="2"/></g>
+<text x="355" y="296" font-size="17" text-anchor="middle" font-weight="bold">D</text>
+<g id="e15"><circle cx="420" cy="150" r="22" stroke="#5a666b" stroke-width="2"/></g>
+<text x="420" y="156" font-size="17" text-anchor="middle" font-weight="bold">E</text>
+<text x="478" y="72" font-size="14">頂点</text>
+<text x="536" y="72" font-size="14">A からの距離</text>
+<text x="636" y="72" font-size="14">直前</text>
+<g id="e16"><rect x="466" y="82" width="224" height="42" rx="6"/></g>
+<text x="488" y="109" font-size="18" text-anchor="middle" font-weight="bold">A</text>
+<g id="e17"><text x="560" y="110" font-size="20" text-anchor="middle" font-weight="bold">0</text><text x="652" y="109" font-size="16" text-anchor="middle">-</text></g>
+<g id="e18"><rect x="466" y="82" width="224" height="42" rx="6" fill="none" stroke="#f59e0b" stroke-width="4"/></g>
+<g id="e19"><text x="594" y="109" font-size="14" font-weight="bold" fill="#0f766e">確定</text></g>
+<g id="e20"><rect x="466" y="130" width="224" height="42" rx="6"/></g>
+<text x="488" y="157" font-size="18" text-anchor="middle" font-weight="bold">B</text>
+<g id="e21"><text x="560" y="158" font-size="20" text-anchor="middle" font-weight="bold">∞</text><text x="652" y="157" font-size="16" text-anchor="middle">-</text></g>
+<g id="e22"><text x="560" y="158" font-size="20" text-anchor="middle" font-weight="bold">7</text><text x="652" y="157" font-size="16" text-anchor="middle">A</text></g>
+<g id="e23"><text x="560" y="158" font-size="20" text-anchor="middle" font-weight="bold">5</text><text x="652" y="157" font-size="16" text-anchor="middle">C</text></g>
+<g id="e24"><rect x="466" y="130" width="224" height="42" rx="6" fill="none" stroke="#f59e0b" stroke-width="4"/></g>
+<g id="e25"><text x="594" y="157" font-size="14" font-weight="bold" fill="#0f766e">確定</text></g>
+<g id="e26"><rect x="466" y="178" width="224" height="42" rx="6"/></g>
+<text x="488" y="205" font-size="18" text-anchor="middle" font-weight="bold">C</text>
+<g id="e27"><text x="560" y="206" font-size="20" text-anchor="middle" font-weight="bold">∞</text><text x="652" y="205" font-size="16" text-anchor="middle">-</text></g>
+<g id="e28"><text x="560" y="206" font-size="20" text-anchor="middle" font-weight="bold">2</text><text x="652" y="205" font-size="16" text-anchor="middle">A</text></g>
+<g id="e29"><rect x="466" y="178" width="224" height="42" rx="6" fill="none" stroke="#f59e0b" stroke-width="4"/></g>
+<g id="e30"><text x="594" y="205" font-size="14" font-weight="bold" fill="#0f766e">確定</text></g>
+<g id="e31"><rect x="466" y="226" width="224" height="42" rx="6"/></g>
+<text x="488" y="253" font-size="18" text-anchor="middle" font-weight="bold">D</text>
+<g id="e32"><text x="560" y="254" font-size="20" text-anchor="middle" font-weight="bold">∞</text><text x="652" y="253" font-size="16" text-anchor="middle">-</text></g>
+<g id="e33"><text x="560" y="254" font-size="20" text-anchor="middle" font-weight="bold">10</text><text x="652" y="253" font-size="16" text-anchor="middle">C</text></g>
+<g id="e34"><text x="560" y="254" font-size="20" text-anchor="middle" font-weight="bold">6</text><text x="652" y="253" font-size="16" text-anchor="middle">B</text></g>
+<g id="e35"><rect x="466" y="226" width="224" height="42" rx="6" fill="none" stroke="#f59e0b" stroke-width="4"/></g>
+<g id="e36"><text x="594" y="253" font-size="14" font-weight="bold" fill="#0f766e">確定</text></g>
+<g id="e37"><rect x="466" y="274" width="224" height="42" rx="6"/></g>
+<text x="488" y="301" font-size="18" text-anchor="middle" font-weight="bold">E</text>
+<g id="e38"><text x="560" y="302" font-size="20" text-anchor="middle" font-weight="bold">∞</text><text x="652" y="301" font-size="16" text-anchor="middle">-</text></g>
+<g id="e39"><text x="560" y="302" font-size="20" text-anchor="middle" font-weight="bold">11</text><text x="652" y="301" font-size="16" text-anchor="middle">B</text></g>
+<g id="e40"><text x="560" y="302" font-size="20" text-anchor="middle" font-weight="bold">8</text><text x="652" y="301" font-size="16" text-anchor="middle">D</text></g>
+<g id="e41"><rect x="466" y="274" width="224" height="42" rx="6" fill="none" stroke="#f59e0b" stroke-width="4"/></g>
+<g id="e42"><text x="594" y="301" font-size="14" font-weight="bold" fill="#0f766e">確定</text></g>
+<rect x="10" y="340" width="680" height="60" rx="8" fill="#fdf3e1" stroke="#b45309" stroke-width="1.5"/>
+<g id="e43"><text x="24" y="364" font-size="16">A から各頂点への最短の距離を求めます。辺の数字は重み(距離)です。</text><text x="24" y="387" font-size="16">最初は、A が 0、ほかは ∞(まだ分からない)です。</text></g>
+<g id="e44"><text x="24" y="375.5" font-size="16">A から A への距離は 0 です。まず A を確定します。</text></g>
+<g id="e45"><text x="24" y="364" font-size="16">A を通って B へ行くと、0 + 7 = 7 です。</text><text x="24" y="387" font-size="16">B の距離を 7 にします。</text></g>
+<g id="e46"><text x="24" y="364" font-size="16">A を通って C へ行くと、0 + 2 = 2 です。</text><text x="24" y="387" font-size="16">C の距離を 2 にします。</text></g>
+<g id="e47"><text x="24" y="375.5" font-size="16">まだ確定していない中で、距離が最小の C(2)を確定します。</text></g>
+<g id="e48"><text x="24" y="364" font-size="16">C を通って B へ行くと、2 + 3 = 5 です。</text><text x="24" y="387" font-size="16">今の 7 より短いので、5 に更新します。</text></g>
+<g id="e49"><text x="24" y="364" font-size="16">C を通って D へ行くと、2 + 8 = 10 です。</text><text x="24" y="387" font-size="16">D の距離を 10 にします。</text></g>
+<g id="e50"><text x="24" y="375.5" font-size="16">まだ確定していない中で、距離が最小の B(5)を確定します。</text></g>
+<g id="e51"><text x="24" y="364" font-size="16">B を通って D へ行くと、5 + 1 = 6 です。</text><text x="24" y="387" font-size="16">今の 10 より短いので、6 に更新します。</text></g>
+<g id="e52"><text x="24" y="364" font-size="16">B を通って E へ行くと、5 + 6 = 11 です。</text><text x="24" y="387" font-size="16">E の距離を 11 にします。</text></g>
+<g id="e53"><text x="24" y="375.5" font-size="16">まだ確定していない中で、距離が最小の D(6)を確定します。</text></g>
+<g id="e54"><text x="24" y="364" font-size="16">D を通って E へ行くと、6 + 2 = 8 です。</text><text x="24" y="387" font-size="16">今の 11 より短いので、8 に更新します。</text></g>
+<g id="e55"><text x="24" y="375.5" font-size="16">まだ確定していない中で、距離が最小の E(8)を確定します。</text></g>
+<g id="e56"><text x="24" y="364" font-size="16">すべて確定しました。緑の線が、A からの最短経路です。</text><text x="24" y="387" font-size="16">例: A から E は、A → C → B → D → E で 8 です。</text></g>
+<rect x="10" y="408" width="680" height="4" fill="#e2e8ea"/>
+<g transform="translate(10 0)"><rect id="e57" y="408" width="680" height="4" fill="#5a666b"/></g>
+<rect x="12" y="426" width="16" height="16" rx="3" fill="#5cb8a7"/>
+<text x="35" y="439" font-size="14">距離が確定した頂点</text>
+<rect x="190" y="426" width="16" height="16" rx="3" fill="#f59e0b"/>
+<text x="213" y="439" font-size="14">今調べている辺</text>
+</g>
+</svg>
