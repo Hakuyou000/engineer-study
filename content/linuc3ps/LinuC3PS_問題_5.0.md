@@ -8,7 +8,7 @@
 
 ### 5.1 ロードバランサーの構築
 
-**問1** `LinuC3PS-5.0-001` 2 台のロードバランサーに keepalived を入れ、仮想 IP アドレス(VIP)を共有している。lb1 は `priority 100`、lb2 は `priority 90` で、どちらの `vrrp_instance` にも `nopreempt` は書いていない。lb1 の keepalived を止めると VIP は lb2 に移った。そのあと lb1 の keepalived を起動したとき、VIP はどうなるか。
+**問1** `LinuC3PS-5.0-001` 2 台のロードバランサーに keepalived を入れ、仮想 IP アドレス(VIP)を共有している。lb1 は `priority 100`、lb2 は `priority 90` で、どちらの `vrrp_instance` にも `nopreempt` は書いていない。`track_script` などの監視の設定もない。lb1 の keepalived を止めると VIP は lb2 に移った。そのあと lb1 の keepalived を起動したとき、VIP はどうなるか。
 
 - A. lb2 が MASTER のまま VIP を持ち続ける
 - B. どちらも VIP を持たない状態になる
@@ -318,8 +318,8 @@ step  lb1 (100)  lb2 (90)
 ```
 
 - A. プリエンプトが有効なので、lb2 は MASTER のままではいません。取り戻させたくないときは、`nopreempt` を書き、両方の `state` を `BACKUP` にします。
-- B. VRRP は VIP をどこかの機器に持たせ続ける仕組みで、どちらも持たない状態にはなりません。
-- D. 優先度は自動で変わりません。`priority` は設定した値のままです。
+- B. lb1 も lb2 も正常に動いているので、優先度の高いほうが MASTER になり、VIP を持ちます。
+- D. この設定では、優先度は `priority` の値のままです。優先度が自動で変わるのは、`track_script` などに `weight` を付けたときです。
 
 ### 問2 `LinuC3PS-5.0-002`
 
