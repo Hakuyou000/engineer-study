@@ -10,10 +10,10 @@
 
 **問1** `LinuC3SS-4.0-001` example.com の Web サーバー(nginx)に、`certbot --nginx -d example.com` で Let's Encrypt の証明書を取ろうとしたが、`Timeout during connect (likely firewall problem)` で失敗した。DNS の A レコードはこのサーバーを指している。ファイアウォールは 443/tcp だけを許可し、80/tcp は閉じている。原因として最も適切なものはどれか。
 
-- A. 秘密鍵のファイルの権限が 600 になっていて、certbot が読めない。
-- B. HTTP-01 チャレンジでは、Let's Encrypt が 80/tcp に確認に来るが、届かない。
-- C. DV 証明書の確認は、443/tcp の TLS の中でしか行えない。
-- D. nginx の `ssl_protocols` に TLSv1.3 が入っていない。
+- A. 秘密鍵のファイルの権限が 600 になっていて、certbot を実行するユーザーが鍵を読み込めない。
+- B. HTTP-01 の確認で Let's Encrypt が使う 80/tcp に、外から届かない。
+- C. DV 証明書のドメインの確認は、443/tcp の TLS の中でしか行えず、今の nginx が応答していない。
+- D. nginx の `ssl_protocols` に TLSv1.3 がなく、Let's Encrypt との握手ができない。
 
 **問2** `LinuC3SS-4.0-002` `*.example.com` と `example.com` の両方を 1 枚で含む Let's Encrypt の証明書を取りたい。DNS のプラグイン `certbot-dns-route53` が入っていて、API の認証情報も設定済みである。使えるコマンドはどれか。
 
@@ -28,8 +28,8 @@
 
 - A. `renewal/example.com.conf` を消して、証明書を取り直す。
 - B. 更新のたびに TLS の版が変わるので、`ssl_protocols` を書き直す。
-- C. nginx は古い証明書をメモリに持ったままである。更新に成功したときに reload するよう、`--deploy-hook 'systemctl reload nginx'` などを設定する。
-- D. `/etc/letsencrypt/archive/` のファイルを、手で `/etc/nginx/` にコピーする。
+- C. nginx が古い証明書をメモリに持ったままなので、`--deploy-hook 'systemctl reload nginx'` で更新後に reload させる。
+- D. nginx は `live/` のリンクをたどれないので、`/etc/letsencrypt/archive/` のファイルを、手で `/etc/nginx/` にコピーして参照する。
 
 **問5** `LinuC3SS-4.0-005` certbot の動作の記録(チャレンジの失敗の理由なども書かれる)のファイルを、絶対パスで答えよ。
 
@@ -42,35 +42,35 @@
 
 **問7** `LinuC3SS-4.0-007` Let's Encrypt の HTTP-01 と DNS-01 について、正しいものを**2つ**選べ。
 
-- A. HTTP-01 では、`/.well-known/acme-challenge/` の下に置いた内容を、80/tcp で取りに来て確かめる。
-- B. HTTP-01 でも、`*.example.com` のワイルドカード証明書が取れる。
-- C. DNS-01 を使うには、80/tcp を外に向けて開けておく必要がある。
-- D. DNS-01 は、`_acme-challenge.example.com` の TXT レコードに、指定された値を置いて確かめる。
+- A. HTTP-01 は、`/.well-known/acme-challenge/` の下の内容を、80/tcp で取りに来て確かめる。
+- B. HTTP-01 でも、`/.well-known/acme-challenge/` の下にファイルを置けば、`*.example.com` のワイルドカード証明書が取れる。
+- C. DNS-01 でも、TXT レコードの確認に加えて、対象のサーバーの 80/tcp を外に向けて開けておく必要がある。
+- D. DNS-01 は、`_acme-challenge.example.com` の TXT レコードの値で確かめる。
 
 ### 4.2 Web サーバーのセキュリティ強化
 
 **問8** `LinuC3SS-4.0-008` ブラウザーでは `https://www.example.com` が正常に開けるが、`curl https://www.example.com` と、社内の API クライアントが `unable to get local issuer certificate` で失敗する。nginx の `ssl_certificate` には、サーバー証明書(エンドエンティティ証明書)だけのファイルを指定している。原因と対処として最も適切なものはどれか。
 
-- A. ルート証明書を、サーバーに置いて、サーバー証明書の前に続けて書く。
-- B. TLS 1.3 を無効にして、TLS 1.2 だけにする。
-- C. サーバー証明書の後ろに中間証明書を続けたファイル(`fullchain.pem` など)を指定する。
-- D. 証明書を EV 証明書に取り替える。
+- A. ルート証明書が送られていないので、`ssl_certificate` のファイルで、サーバー証明書の前に続けて書く。
+- B. クライアントが TLS 1.3 で検証に失敗するので、`ssl_protocols` で TLS 1.2 だけにする。
+- C. 中間証明書が足りないので、サーバー証明書の後ろに続けた `fullchain.pem` などを指定する。
+- D. DV 証明書は `curl` で検証できないので、EV 証明書に取り替える。
 
 **問9** `LinuC3SS-4.0-009` サーバー `www.example.com` が、TLS 1.3 でつながるかを、手元から確かめたい。コマンドはどれか。
 
-- A. `openssl x509 -connect www.example.com:443 -tls1_3`
-- B. `openssl verify -connect www.example.com:443 -tls1_3`
-- C. `openssl s_client -starttls tls1_3 -connect www.example.com:443`
+- A. `openssl x509 -connect www.example.com:443 -servername www.example.com -tls1_3`
+- B. `openssl verify -connect www.example.com:443 -servername www.example.com -tls1_3`
+- C. `openssl s_client -starttls tls1_3 -connect www.example.com:443 -servername www.example.com`
 - D. `openssl s_client -connect www.example.com:443 -servername www.example.com -tls1_3`
 
 **問10** `LinuC3SS-4.0-010` `openssl x509` で、証明書が、指定した秒数のうちに期限切れになるかを、終了コードで返すオプションを答えよ(秒数は不要)。
 
 **問11** `LinuC3SS-4.0-011` `example.com` の HTTPS の応答に `Strict-Transport-Security: max-age=31536000; includeSubDomains` を付けた。翌日、`https://example.com` を以前に開いたブラウザーから、HTTP の 80/tcp だけで動く旧システム `http://old.example.com` に、つなげなくなった。理由はどれか。
 
-- A. `includeSubDomains` により、ブラウザーが、`old.example.com` などのサブドメインも、HTTPS だけでつなぐと覚えたから。
-- B. HSTS が、`old.example.com` の DNS の答えを、書き換えたから。
-- C. `max-age` が 1 年だと、証明書の有効期間より長いため、設定が無効になったから。
-- D. HSTS が効くのは、TLS 1.3 でつないだときだけだから。
+- A. `includeSubDomains` により、ブラウザーがサブドメインにも HTTPS だけでつなぐと覚えたから。
+- B. HSTS を受け取ったブラウザーが、`old.example.com` の DNS の答えを `example.com` のアドレスに書き換えたから。
+- C. `max-age` の 1 年が証明書の有効期間より長いので、ブラウザーがサブドメインの証明書をまとめて無効と判断したから。
+- D. HSTS を覚えたブラウザーは TLS 1.3 でしかつながず、旧システムが TLS 1.3 に対応していないから。
 
 **問12** `LinuC3SS-4.0-012` nginx に、次の設定がある。`curl -sI https://example.com/` の応答には `X-Frame-Options` が付くが、`/api/` の応答には付かない。原因はどれか。
 
@@ -98,17 +98,17 @@ server {
 
 **問14** `LinuC3SS-4.0-014` 新しいサイトに `Content-Security-Policy: default-src 'self'` を付けたい。ただし、外部のスクリプトや画像を使っているページがあるか分からず、いきなり付けて画面を壊すのは避けたい。最初の導入として、適切な方法はどれか。
 
-- A. 代わりに `X-Frame-Options: DENY` を付ける。CSP と同じ効果がある。
-- B. 代わりに `Referrer-Policy: no-referrer` を付ける。外部の取得元が使えなくなる。
-- C. 先に HSTS を付ければ、CSP の違反は起きなくなる。
-- D. `Content-Security-Policy-Report-Only` で、違反を報告するだけにして、問題がないと分かってから `Content-Security-Policy` に切り替える。
+- A. 代わりに `X-Frame-Options: DENY` を付けて、CSP と同じように、外部のスクリプトや画像の読み込みを制限する。
+- B. 代わりに `Referrer-Policy: no-referrer` を付けて、外部の取得元からのスクリプトや画像を使えなくする。
+- C. 先に `Strict-Transport-Security` を付けて HTTPS だけにし、CSP の違反が起きない状態にしてから付ける。
+- D. `Content-Security-Policy-Report-Only` で違反の報告だけを集め、問題がなければ強制に切り替える。
 
 **問15** `LinuC3SS-4.0-015` HTTP/3 に対応した nginx で、`listen 443 ssl;` に加えて、`listen 443 quic reuseport;`、`http3 on;`、`add_header Alt-Svc 'h3=":443"; ma=86400' always;` を設定した。ファイアウォールは 443/tcp だけを許可している。HTTP/3 に対応したブラウザーで開くと、どうなるか。
 
-- A. 443/tcp の上で、HTTP/3 が動く。
-- B. つながらず、サイトが開けなくなる。
-- C. HTTP/3 は使われず、TCP の HTTP/2 などで開ける。HTTP/3 を使うには、443/udp を許可する。
-- D. 自動で別のポートの 8443/udp にまわり、HTTP/3 で開ける。
+- A. ブラウザーは `Alt-Svc` の指定に従って、開いている 443/tcp の上で HTTP/3 を使って開ける。
+- B. `Alt-Svc` を受け取ったブラウザーは UDP だけで接続し直すので、サイトが開けなくなる。
+- C. HTTP/3 は使われず、TCP の HTTP/2 などで開ける(使うには 443/udp の許可が要る)。
+- D. ブラウザーが自動で別のポートの 8443/udp を試し、そちらで HTTP/3 を使って開ける。
 
 **問16** `LinuC3SS-4.0-016` Apache で、OS の暗号ポリシーに頼らず、Apache の設定だけで、TLS 1.2 と TLS 1.3 だけを許可すると明示する設定はどれか。
 
@@ -119,19 +119,19 @@ server {
 
 **問17** `LinuC3SS-4.0-017` ある会社が、自社の Web サイトに OV 証明書を使っている。DV 証明書と比べた、OV 証明書の説明として、正しいものはどれか。
 
-- A. 通信の暗号の強さが、DV 証明書より強い。
-- B. ドメインの管理に加えて、組織が実在することを認証局が確かめ、証明書に組織名が入る。
-- C. 発行のときに、ドメインを管理していることの確認が省かれる。
-- D. クライアントが、ルート証明書を持っていなくても、検証できる。
+- A. 通信に使える鍵が DV 証明書より長くなり、暗号の強さが DV 証明書より強い。
+- B. ドメインの管理に加えて組織の実在も確かめ、証明書に組織名が入る。
+- C. 組織の実在を書類などで確かめる代わりに、ドメインを管理していることの確認が省かれる。
+- D. 認証局が組織を審査しているので、クライアントがルート証明書を持っていなくても、検証できる。
 
 ### 4.3 DNS over TLS/HTTPS
 
 **問18** `LinuC3SS-4.0-018` BIND 9.18 に DoT を設定する。証明書と秘密鍵を指定する `tls dot-tls { cert-file "…"; key-file "…"; };` を書く場所はどれか。
 
-- A. `named.conf`(または include されるファイル)の最上位。`options` の外
-- B. `options { }` の中
-- C. `zone "example.com" { }` の中
-- D. `listen-on { }` の波かっこの中
+- A. `named.conf`(include 先も可)の最上位で、`options` の外
+- B. `options { }` の中で、`listen-on` の行より前の位置
+- C. DoT で答えるゾーンの `zone "example.com" { }` の中
+- D. `options` の中の `listen-on port 853 { }` の波かっこの中
 
 **問19** `LinuC3SS-4.0-019` BIND 9.18 に DoT を設定し、`ss -tlnp` で named が 853 番で待ち受けていることを確かめた。サーバーのファイアウォール(firewalld)は、53/udp と 53/tcp だけを許可している。外のクライアントが DoT でつなげるようにするために、追加で許可するものはどれか。
 
@@ -149,10 +149,10 @@ server {
 
 **問21** `LinuC3SS-4.0-021` BIND 9.18 に DoT の設定を入れ、`named-checkconf` は無事に通ったが、`rndc reconfig` のあと 853 番で待ち受けない。ログに、`key-file` を開けない `permission denied` が出ている。鍵のファイルは `-rw------- root root` である。秘密鍵を他のユーザーに読ませずに直す対処は、どれか。
 
-- A. 鍵のファイルを 777 にして、すべてのユーザーが読めるようにする。
-- B. 本番でも `tls ephemeral` を使い、鍵のファイルを使わないようにする。
-- C. DoT のポートを 853 から 443 に変える。
-- D. 鍵のファイルの所有グループを named の実行グループ(Debian 系は `bind`)にして、権限を 640 にする。
+- A. 鍵のファイルの権限を 777 にして、named を含むすべてのユーザーが読み書きできるようにする。
+- B. 本番でも `tls ephemeral` を使うように設定を変え、鍵と証明書のファイルを読み込まないようにする。
+- C. DoT の待ち受けポートを 853 から 443 に変えて、`listen-on` の指定も合わせて直す。
+- D. 鍵の所有グループを named の実行グループ(Debian 系は `bind`)にし、権限を 640 にする。
 
 **問22** `LinuC3SS-4.0-022` DoT で問い合わせるために、`dig` に付けるオプションを答えよ(`+` から書く)。
 
@@ -167,10 +167,10 @@ server {
 
 **問24** `LinuC3SS-4.0-024` example.com を `dnssec-policy default;` で署名し、権威サーバーから、署名(RRSIG)が付いた答えが返ることを確かめた。ただし、親(レジストラー)には、DS をまだ登録していない。DNSSEC を検証するリゾルバーから見て、どうなるか。
 
-- A. SERVFAIL になり、ドメインが引けなくなる。
-- B. 署名が壊れていると判断されて、答えが返らない。
-- C. `ad` フラグが付いて、完全に検証される。
-- D. 親とのつながりがないので、署名なしのゾーンとして扱われる。引けるが、検証済みにはならない。
+- A. RRSIG があるのに DS がないので検証に失敗し、SERVFAIL になって引けなくなる。
+- B. 親に登録がない鍵の署名は壊れていると判断されて、リゾルバーは答えを返さない。
+- C. 権威サーバーが返す RRSIG と DNSKEY だけで検証でき、`ad` フラグが付いて返る。
+- D. 署名なしのゾーンとして扱われ、引けるが、検証済みにはならない。
 
 **問25** `LinuC3SS-4.0-025` BIND 9.18 で、ゾーンファイル `/var/lib/bind/example.com.zone`(静的なファイルで、動的更新は使わない)に `dnssec-policy default;` を使って、自動で署名したい。`type primary;`、`file`、`dnssec-policy default;` に加えて、必要な設定はどれか。
 
@@ -199,10 +199,10 @@ server {
 
 **問30** `LinuC3SS-4.0-030` メールサーバー mail.example.com は、DNSSEC で署名したゾーンに `_25._tcp.mail.example.com. IN TLSA 3 1 1 <公開鍵の SHA-256>` を載せている。Let's Encrypt の証明書が自動で更新されたあと、DANE を使う送信元のサーバーから、メールが届かなくなった。更新のときに、新しい鍵が作られていた。対処として適切なものはどれか。
 
-- A. 親のゾーンに、DS を登録し直す。
-- B. 更新のときに鍵を使い回す(`certbot renew --reuse-key` など)か、新しい鍵の TLSA を先に公開してから切り替える。
-- C. DNSKEY の TTL を、短くする。
-- D. SPF の `-all` を `~all` に変える。
+- A. 新しい鍵に合わせて、レジストラーを通して親のゾーンに、ドメインの DS を登録し直す。
+- B. 更新時に鍵を使い回す(`--reuse-key`)か、新しい鍵の TLSA を先に公開してから切り替える。
+- C. 新しい鍵がすぐに参照されるように、ゾーンの DNSKEY の TTL を短くして、ゾーンに署名し直す。
+- D. 送信元に拒否されないように、ドメインの SPF の `-all` を `~all` に変えて公開し直す。
 
 **問31** `LinuC3SS-4.0-031` 手作業で鍵を交換する。今の ZSK `Kexample.com.+013+12345` について、30 日後に使うのをやめる(署名には使わなくなる)予定を、鍵のファイルに書きたい。コマンドはどれか。
 
@@ -213,19 +213,19 @@ server {
 
 **問32** `LinuC3SS-4.0-032` 社内だけの DNS ゾーン `corp.example.internal` を DNSSEC で署名した。社内のキャッシュサーバー(BIND 9.18、`dnssec-validation auto;`)に検証させたいが、公開の DNS には、このゾーンの DS がない。どうすればよいか。
 
-- A. `dnssec-validation no;` にして、検証をやめる。
-- B. 公開の親ゾーンに、DS を登録する。
-- C. `trust-anchors` に、そのゾーンの KSK の DS か DNSKEY を、`static-ds` か `static-key` で登録する。
-- D. `rndc flush` を実行して、キャッシュを消す。
+- A. `dnssec-validation auto;` を `no` に変えて、キャッシュサーバーでの検証をやめる。
+- B. 公開の DNS の親ゾーン(`.internal`)の管理者に依頼して、このゾーンの DS を登録してもらい、ルートから検証する。
+- C. `trust-anchors` に、そのゾーンの KSK を `static-ds` か `static-key` で登録する。
+- D. `rndc flush` を実行してキャッシュを消し、ルートのトラストアンカーから、このゾーンを検証し直させる。
 
 ### 4.5 メールセキュリティ
 
 **問33** `LinuC3SS-4.0-033` example.com の SPF は `v=spf1 mx -all` で、自社のメールサーバー(MX のホスト)から送ったメールは、SPF に通る。社員が個人のメールアドレスに転送を設定していて、転送されたメールが、転送先で SPF の失敗になった。主な理由はどれか。
 
-- A. SPF は、TLS で暗号化されたメールには、使えないから。
-- B. 転送すると、メールを送る IP アドレスが転送した側のサーバーに変わり、example.com の SPF に書かれていないから。
+- A. 転送の途中の通信が TLS で暗号化されると、SPF は送信元を確かめられなくなるから。
+- B. 送ってくる IP アドレスが転送元のサーバーになり、example.com の SPF にないから。
 - C. `-all` は、MX のホストからのメールも拒否する指定だから。
-- D. MX レコードが 2 つ以上あると、SPF は必ず失敗するから。
+- D. example.com に MX レコードが 2 つ以上あると、転送先の SPF の確認は失敗するから。
 
 **問34** `LinuC3SS-4.0-034` セレクターが `202611`、署名するドメインが `example.com` の、DKIM の公開鍵を載せる DNS の TXT レコードの名前はどれか。
 
@@ -236,10 +236,10 @@ server {
 
 **問35** `LinuC3SS-4.0-035` `From: alice@example.com` のメールが、`MAIL FROM` が `bounce@mailer.example.net` の、メール配信サービスから送られた。`example.net` の SPF は pass で、DKIM の署名はない。example.com は、`_dmarc` に `v=DMARC1; p=reject` を公開している。受信側の DMARC の判定は、どうなるか。
 
-- A. fail になり、`p=reject` により、拒否される。SPF は pass だが、そのドメイン(example.net)が `From:` のドメイン(example.com)と合っていないため。
-- B. SPF が pass なので、DMARC も pass になる。
-- C. `p=reject` のドメインは、判定されずに、すべて受け取られる。
-- D. DKIM の署名がないと、DMARC は判定されない。
+- A. SPF は pass でも、そのドメインが `From:` と合わないので fail になり、拒否される。
+- B. SPF が pass していて送信元の IP アドレスは正しいので、DMARC も pass になり、受け取られる。
+- C. `p=reject` を公開しているドメインのメールは、DMARC の判定がされずに、すべて受け取られる。
+- D. DKIM の署名がないメールは DMARC の対象外になり、判定されずに、SPF の結果だけで受け取られる。
 
 **問36** `LinuC3SS-4.0-036` メールの暗号化の方式について、正しいものを**2つ**選べ。
 
@@ -259,9 +259,9 @@ server {
 
 **問39** `LinuC3SS-4.0-039` メールサーバー `mail.example.com` の 587 番が、STARTTLS で TLS に切り替わり、サーバー証明書が正しく送られているかを、手元から確かめたい。コマンドはどれか。
 
-- A. `openssl s_client -connect mail.example.com:587`
-- B. `openssl s_client -starttls imap -connect mail.example.com:587`
-- C. `openssl x509 -starttls smtp -connect mail.example.com:587`
+- A. `openssl s_client -connect mail.example.com:587 -servername mail.example.com`
+- B. `openssl s_client -starttls imap -connect mail.example.com:587 -servername mail.example.com`
+- C. `openssl x509 -starttls smtp -connect mail.example.com:587 -servername mail.example.com`
 - D. `openssl s_client -starttls smtp -connect mail.example.com:587 -servername mail.example.com`
 
 ## 解答・解説
@@ -308,7 +308,7 @@ nginx は、起動したとき(reload したとき)に証明書を読み込み�
 
 - A. 更新の設定を消すと、自動更新の対象から外れます。問題の原因は、更新ではなく、反映されていないことです。
 - B. 証明書を更新しても、TLS の版は変わりません。
-- D. 手でコピーすると、次の更新のときにまた古くなります。`live/` のパスを設定に書き、reload を自動にします。
+- D. nginx は `live/` のリンクをたどって読めます。手でコピーすると、次の更新のときにまた古くなります。`live/` のパスを設定に書き、reload を自動にします。
 
 ### 問5 `LinuC3SS-4.0-005`
 
@@ -422,7 +422,7 @@ nginx の `add_header` は、下の階層(`location` など)に `add_header` が
 
 - A. `X-Frame-Options` は、`<iframe>` への埋め込みの制限だけです。CSP のスクリプトなどの制限の代わりになりません。
 - B. `Referrer-Policy` は、参照元の送り方を決めます。取得元の制限ではありません。
-- C. HSTS は、HTTPS だけでつなぐ指定です。CSP の違反とは関係ありません。
+- C. `Strict-Transport-Security`(HSTS)は、HTTPS だけでつなぐ指定です。CSP の違反とは関係ありません。
 
 ### 問15 `LinuC3SS-4.0-015`
 
@@ -623,7 +623,7 @@ TLSA の `3 1 1` は、サーバー証明書の公開鍵の SHA-256 です。更
 
 **テキスト**: 4. 検証する側とトラストアンカー
 
-検証は、トラストアンカー(信頼の起点)から始まります。`auto` の標準のトラストアンカーは、ルートゾーンのものです。ルートからつながらない内部のゾーンは、`trust-anchors { "corp.example.internal" static-ds … ; };` のように、自分でトラストアンカーを登録します。`static-*` は追従しないので、鍵を交換したら、手で更新します。
+検証は、トラストアンカー(信頼の起点)から始まります。`auto` の標準のトラストアンカーは、ルートゾーンのものです。ルートからつながらない内部のゾーンは、`trust-anchors { "corp.example.internal" static-ds … ; };` のように、自分でトラストアンカーを登録します。登録するのは、そのゾーンの KSK の DS か DNSKEY です。`static-*` は追従しないので、鍵を交換したら、手で更新します。
 
 - A. 検証をやめると、ほかのゾーンの DNSSEC の保護も、すべて失われます。
 - B. `.internal` のような公開の DNS にないゾーンは、親に DS を登録できません。
@@ -659,7 +659,7 @@ DKIM の公開鍵は、`<セレクター>._domainkey.<ドメイン>` の TXT レ
 
 **テキスト**: 1. SPF、DKIM、DMARC
 
-DMARC に通るには、SPF か DKIM の、どちらか 1 つが成功し、かつ、その認証したドメインが、`From:` のドメインと合っている(アラインメント)必要があります。ここで SPF が認証したのは `example.net` で、`From:` の `example.com` とは違うので、DMARC は fail です。対処は、配信サービスに、`d=example.com` の DKIM 署名をさせることです。
+DMARC に通るには、SPF か DKIM の、どちらか 1 つが成功し、かつ、その認証したドメインが、`From:` のドメインと合っている(アラインメント)必要があります。ここで SPF が認証したのは `example.net` で、`From:` の `example.com` とは違うので、DMARC は fail で、`p=reject` の指定により拒否されます。対処は、配信サービスに、`d=example.com` の DKIM 署名をさせることです。
 
 - B. SPF が pass でも、ドメインが `From:` と合っていないと、DMARC には通りません。
 - C. `p=reject` は、判定に失敗したメールを拒否する指定です。

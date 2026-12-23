@@ -24,17 +24,17 @@
 
 **問3** `LinuC3PS-3.0-003` 複数の顧客のコードを同じホストで動かすサービスを作る。Pod ごとに専用のゲストカーネルを持つ軽い仮想マシンの中でコンテナを動かし、ホストのカーネルを共有しないようにしたい。ホストは CPU の仮想化支援が使える。選ぶ低レベルランタイムはどれか。
 
-- A. runc
-- B. Kata Containers
-- C. gVisor
-- D. crun
+- A. runc(libcontainer)
+- B. Kata Containers(kata)
+- C. gVisor(runsc と Sentry)
+- D. crun(C 言語製)
 
 **問4** `LinuC3PS-3.0-004` Docker で gVisor を使うため、runsc を `/usr/local/bin/runsc` に入れた。`docker run --runtime=runsc nginx` を実行すると、`unknown or invalid runtime name: runsc` と表示された。原因として最も適切なものはどれか。
 
-- A. イメージが OCI の形式ではない
-- B. containerd が停止している
-- C. `/etc/docker/daemon.json` の `runtimes` に runsc を登録していない
-- D. ホストが cgroups v2 を使っている
+- A. 指定した nginx のイメージが OCI の形式ではない
+- B. containerd のサービスが停止したままになっている
+- C. `daemon.json` に runsc を登録していない
+- D. ホストが cgroups v2 を使っていて、runsc が非対応
 
 **問5** `LinuC3PS-3.0-005` LXD の説明として正しいものを**2つ**選べ。
 
@@ -116,10 +116,10 @@
 
 **問18** `LinuC3PS-3.0-018` あるホストで `/var/lib/docker/containers/` 以下の `-json.log` が数十 GB になり、ディスクが一杯になった。ロギングドライバーは既定の json-file である。再発を防ぐ設定として適切なものはどれか。
 
-- A. `docker system prune` を毎日実行する
-- B. `daemon.json` の `log-opts` に `max-size` と `max-file` を書き、デーモンを再起動して、コンテナを作り直す
-- C. コンテナを再起動する
-- D. `docker logs --since 1h` を使う
+- A. cron に `docker system prune -a -f` を登録して毎日実行し、使っていないコンテナやイメージを削除する
+- B. `daemon.json` に `max-size` と `max-file` を指定し、デーモンを再起動してコンテナを作り直す
+- C. cron でコンテナを毎晩再起動して、ログのファイルを空の状態から作り直させる
+- D. `docker logs --since 1h` を定期的に実行して、直近 1 時間より古いログを切り捨てる
 
 **問19** `LinuC3PS-3.0-019` `/etc/docker/daemon.json` を次のように書いて `systemctl restart docker` を実行したら、Docker が起動しなくなった。原因として最も適切なものはどれか。
 
@@ -163,9 +163,9 @@ CMD ["--port", "8000"]
 
 **問23** `LinuC3PS-3.0-023` Dockerfile に `HEALTHCHECK CMD curl -f http://localhost:8000/health || exit 1` を書いたコンテナを、Docker 単体(`docker run`)で動かした。アプリが応答しなくなり、`docker ps` の STATUS が `unhealthy` になった。Docker は何をするか。
 
-- A. コンテナを自動で再起動する
-- B. コンテナを停止して削除する
-- C. 状態を `unhealthy` と表示するだけで、コンテナは動かし続ける
+- A. 異常と判断して、コンテナを自動で再起動する
+- B. コンテナを停止してから、自動で削除する
+- C. 状態を示すだけで、コンテナは動かし続ける
 - D. ホストのネットワークからコンテナを切り離す
 
 **問24** `LinuC3PS-3.0-024` 自動のジョブから、レジストリ registry.example.com に `docker login` をする。パスワードを、シェルの履歴やプロセス一覧に残さずに渡すためのオプションを答えよ。
@@ -173,8 +173,8 @@ CMD ["--port", "8000"]
 **問25** `LinuC3PS-3.0-025` CI のサーバーで `docker login` をしたところ、`~/.docker/config.json` の `auths` に、認証情報が Base64 の文字列で入っていた。これをより安全にする方法として適切なものはどれか。
 
 - A. Base64 は暗号なので、何もしなくてよい
-- B. `config.json` に認証情報ヘルパー(`credsStore`)を設定する
-- C. `docker login -p` でパスワードを引数に書く
+- B. 認証情報ヘルパー(`credsStore`)を設定する
+- C. `docker login -p` でパスワードを引数に指定する
 - D. `config.json` を誰でも読める権限にする
 
 **問26** `LinuC3PS-3.0-026` 次の compose.yml で、`docker compose up -d` の直後に web が db に接続できず、エラーで終了する。db が接続を受け付けられる状態になる前に web が起動するためである。直す方法として適切なものはどれか。
@@ -191,17 +191,17 @@ services:
       POSTGRES_PASSWORD: example-only   # 架空の値
 ```
 
-- A. db に `healthcheck` を書き、web の `depends_on` に `condition: service_healthy` を付ける
-- B. web の `depends_on` を削除する
-- C. db に `restart: always` を付ける
-- D. web に `ports` を書く
+- A. db の `healthcheck` と、`condition: service_healthy` を指定する
+- B. web の `depends_on` を削除して、db と web を同時に起動させる
+- C. db に `restart: always` と `stop_grace_period: 60s` を付けて、停止しても自動で再起動させる
+- D. web に `ports` を書いて、db と通信するポートをホストに公開する
 
 **問27** `LinuC3PS-3.0-027` compose.yml で、db サービスを、同じネットワークの web からは `db:5432` で接続でき、ホストのポートには公開しないようにしたい。適切な書き方はどれか。
 
-- A. `ports: ["5432:5432"]`
-- B. `ports: ["0.0.0.0:5432:5432"]`
-- C. `network_mode: host`
-- D. `ports` は書かず、必要なら `expose: ["5432"]` だけを書く
+- A. `ports: ["5432:5432"]` を書く
+- B. `ports: ["0.0.0.0:5432:5432"]` を書く
+- C. `network_mode: host` を書く
+- D. `ports` を書かず、`expose` でポートを指定する
 
 **問28** `LinuC3PS-3.0-028` compose.yml のサービス app に、次の 2 つを書いた。`web.env` には `LOG_LEVEL=debug` が入っている。コンテナの中の `LOG_LEVEL` の値はどれか。
 
@@ -299,7 +299,7 @@ RUN pwd
 
 **テキスト**: 5. 低レベルランタイム
 
-Docker は、`daemon.json` の `runtimes` に登録された名前だけを `--runtime` で選べます。登録して、デーモンを再起動します。低レベルランタイムを追加するときは、バイナリを入れるだけでは足りず、デーモンに名前と場所を教えます。
+Docker は、`/etc/docker/daemon.json` の `runtimes` に登録された名前だけを `--runtime` で選べます。登録して、デーモンを再起動します。低レベルランタイムを追加するときは、バイナリを入れるだけでは足りず、デーモンに名前と場所を教えます。
 
 - A. OCI のイメージは、runc でも runsc でも動かせます。イメージの形式は関係しません。
 - B. 停止していると、別のエラー(デーモンへの接続や起動の失敗)になります。ランタイム名が分からない、というエラーにはなりません。
@@ -456,7 +456,7 @@ journald ドライバーは、`CONTAINER_NAME` などのフィールドを付け
 
 **テキスト**: 4. ロギングドライバー
 
-json-file はローテーションしないのが既定です。上限を決めます。既存のコンテナは作ったときの設定のままなので、作り直します。コンテナごとに `--log-opt max-size=10m --log-opt max-file=3` で指定することもできます。
+json-file はローテーションしないのが既定です。`daemon.json` の `log-opts` で上限を決めて、デーモンを再起動します。既存のコンテナは作ったときの設定のままなので、作り直します。コンテナごとに `--log-opt max-size=10m --log-opt max-file=3` で指定することもできます。
 
 - A. 動いているコンテナのログは、prune では消えません。
 - C. コンテナを再起動しても、ロギングの設定は変わりません。ログのファイルも残ります。
@@ -548,7 +548,7 @@ OS のキーチェーンなどに認証情報を保存し、`config.json` には
 
 **テキスト**: 8. compose.yml と docker compose
 
-db が healthy になるまで、web の起動を待たせます。短い書き方の `depends_on` は、起動の順番だけを決めます(`service_started`)。アプリ側にも、接続の再試行を入れておくと、より堅牢です。
+db に `healthcheck` を書き、web の `depends_on` に `condition: service_healthy` を付けて、db が healthy になるまで web の起動を待たせます。短い書き方の `depends_on` は、起動の順番だけを決めます(`service_started`)。アプリ側にも、接続の再試行を入れておくと、より堅牢です。
 
 - B. 起動の順番の指定もなくなるので、状況は良くなりません。
 - C. db の再起動の方針で、web が待つ条件にはなりません。

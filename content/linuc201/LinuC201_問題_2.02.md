@@ -151,8 +151,8 @@
 **問24** `LinuC201-2.02-024` LVM の設定ファイル `/etc/lvm/lvm.conf` の `activation` の節で、スナップショットの領域の使用率が決めた値を超えたときに、自動で広げる境目の値を決める項目はどれか。
 
 - A. `snapshot_autoextend_threshold`
-- B. `snapshot_max_size`
-- C. `activation_autoextend`
+- B. `snapshot_autoextend_percent`
+- C. `thin_pool_autoextend_threshold`
 - D. `devices_autoextend`
 
 ## 解答・解説
@@ -424,6 +424,6 @@ LVM は、`pvcreate`(物理ボリュームにする)、`vgcreate`(ボリュー�
 
 `snapshot_autoextend_threshold` で使用率の境目(例: 70)を決め、`snapshot_autoextend_percent` で広げる割合を決めます。dmeventd が動いていることが前提です。
 
-- B. `snapshot_max_size` という項目はありません。
-- C. `activation_autoextend` という項目はありません。
+- B. `snapshot_autoextend_percent` は、広げる割合を決める項目です。境目の値ではありません。
+- C. `thin_pool_autoextend_threshold` は、シンプールを自動で広げる境目の値です。スナップショットの項目ではありません。
 - D. `devices_autoextend` という項目はありません。

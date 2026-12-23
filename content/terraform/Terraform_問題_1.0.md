@@ -31,17 +31,17 @@
 
 **問4** `Terraform-1.0-004` Terraform の設定を書くための言語として、正しいものはどれか。
 
-- A. HCL(HashiCorp Configuration Language)。JSON でも書ける
-- B. Python
-- C. PowerShell
-- D. YAML だけ
+- A. HCL(専用の言語)
+- B. Python(汎用の言語)
+- C. PowerShell(シェル)
+- D. YAML(データの形式)
 
 **問5** `Terraform-1.0-005` Terraform と Ansible のような構成管理ツールの一般的な役割分担として、最も適切なものはどれか。
 
-- A. 両方とも同じ役割なので、どちらか一方しか使えない
+- A. 両方とも同じ役割なので、1 つの環境ではどちらか一方しか使えない
 - B. Terraform はサーバーの中のパッケージだけを管理し、インフラは作れない
-- C. Terraform はサーバーやネットワークなどのインフラを作り、構成管理ツールはサーバーの中の OS やソフトウェアを設定する
-- D. 構成管理ツールはクラウドの API を使えない
+- C. Terraform はインフラを作り、構成管理ツールはサーバーの中を設定する
+- D. 構成管理ツールはクラウドの API を使えず、インフラに関われない
 
 **問16** `Terraform-1.0-016` `resource` や `variable` のブロックを HCL で書く、Terraform の設定ファイルの拡張子を答えよ。(ドットから書く)
 
@@ -205,8 +205,8 @@
 
 **問29** `Terraform-1.0-029` サーバーを作るのと同時に、そのサーバーの IP アドレスを DNS のレコードに登録したい。Terraform での方法として、最も適切なものはどれか。
 
-- A. AWS のプロバイダーと DNS のサービスのプロバイダーを同じ設定で使い、サーバーの IP アドレスを DNS のレコードの値に指定する
-- B. サーバーを作った後、DNS は管理画面で手作業で登録する
+- A. 複数のプロバイダーを使い、IP アドレスをレコードの値に指定する
+- B. サーバーを作った後、DNS の管理画面で手作業で登録する
 - C. DNS のレコードは Terraform では扱えないので、シェルスクリプトで登録する
 - D. DNS のレコードは、サーバーを作ると AWS のプロバイダーが自動で登録する
 
@@ -250,7 +250,7 @@ Terraform は宣言的なツールで、「最終的にこうなっていてほ�
 
 **テキスト**: 3. Terraform とは
 
-Terraform の設定は HCL で `.tf` ファイルに書きます。プログラムで生成しやすいように、同じ内容を JSON(`.tf.json`)で書くこともできます。YAML、Python、PowerShell は Terraform の設定の言語ではありません。
+Terraform の設定は HCL(HashiCorp Configuration Language)で `.tf` ファイルに書きます。プログラムで生成しやすいように、同じ内容を JSON(`.tf.json`)で書くこともできます。YAML、Python、PowerShell は Terraform の設定の言語ではありません。
 
 ### 問5 `Terraform-1.0-005`
 

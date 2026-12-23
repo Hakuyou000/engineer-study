@@ -40,8 +40,8 @@
 
 **問6** `LinuC202-2.11-006` Samba のサーバー `fs1` が公開している共有の一覧を、ユーザー alice で表示するコマンドはどれか。
 
-- A. `smbstatus -S fs1`
-- B. `testparm -L //fs1`
+- A. `smbstatus -S -u alice`
+- B. `testparm -s /etc/samba/smb.conf`
 - C. `smbclient -L //fs1 -U alice`
 - D. `nmblookup -L fs1`
 
@@ -72,19 +72,19 @@
 
 **問12** `LinuC202-2.11-012` `smb.conf` に `log file = /var/log/samba/log.%m` と書いた。`%m` が表すものはどれか。
 
-- A. ログインしたユーザー名
-- B. サーバーのホスト名
-- C. 共有の名前
-- D. クライアントのコンピューター名(NetBIOS 名)
+- A. 接続してきたログインユーザーの名前
+- B. Samba サーバー自身のホスト名
+- C. アクセスされた共有の名前
+- D. クライアントの NetBIOS 名
 
 **問13** `LinuC202-2.11-013` NetBIOS の名前から、IP アドレスを調べるコマンドを答えよ(名前は不要)。
 
 **問14** `LinuC202-2.11-014` Samba を Active Directory のドメインコントローラーとして動かしている。ドメインのユーザー `bob` を作るコマンドはどれか。
 
 - A. `samba-tool user create bob`
-- B. `smbpasswd -a bob`
-- C. `net ads join -U bob`
-- D. `pdbedit -a -u bob`
+- B. `smbpasswd -a -s bob`
+- C. `net ads join -U Administrator`
+- D. `pdbedit -a -u bob -f "Bob"`
 
 ### 2.11.2 NFS サーバーの設定と管理
 
@@ -216,8 +216,8 @@
 
 `smbclient -L //サーバー -U ユーザー` は、サーバーの共有の一覧を表示します。
 
-- A. `smbstatus` はサーバー自身で実行するもので、ほかのサーバーは指定しません。
-- B. `testparm` の `-L` は、`%L` に入れるサーバー名を決めるオプションです。`testparm` は手元の `smb.conf` を検査するだけで、サーバーにはつながず、共有の一覧も取りません。
+- A. `smbstatus` はサーバー自身で実行して、今の接続の状況を見るものです。ほかのサーバーの共有の一覧は取れません。
+- B. `testparm` は手元の `smb.conf` を検査して表示するだけです。サーバー `fs1` にはつなぎません。
 - D. `nmblookup` は、名前から IP アドレスを調べるコマンドで、共有の一覧は出ません。
 
 ### 問7 `LinuC202-2.11-007`

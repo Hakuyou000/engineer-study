@@ -33,10 +33,10 @@
 
 **問5** `LinuC3PS-1.0-005` 周期 10 ミリ秒ごとに、3 ミリ秒の CPU 時間を、10 ミリ秒以内に使い終えたい処理がある。実行時間、締め切り、周期をカーネルに宣言し、カーネルが受け入れできるかを検査する方式で動かすコマンドはどれか。
 
-- A. `chrt -f 99 ./task`
+- A. `chrt -f --sched-runtime 3000000 --sched-deadline 10000000 --sched-period 10000000 99 ./task`
 - B. `chrt -d --sched-runtime 3000000 --sched-deadline 10000000 --sched-period 10000000 0 ./task`
-- C. `chrt -b 0 ./task`
-- D. `chrt -i 0 ./task`
+- C. `systemd-run --scope -p CPUQuota=30% -p CPUQuotaPeriodSec=10ms ./task`
+- D. `taskset -c 0 nice -n -20 ./task`
 
 **問6** `LinuC3PS-1.0-006` Ubuntu 24.04 の標準のカーネル(6.8 系)で、SCHED_OTHER のプロセスを動かす Fair クラスの実装はどれか。
 
@@ -59,14 +59,14 @@
 - A. `kvm_intel` モジュールを取り外す
 - B. `vfio-pci` を blacklist に入れる
 - C. VM の XML に virtio-rng を追加する
-- D. カーネルのコマンドラインに `intel_iommu=on` を足して、再起動する
+- D. `intel_iommu=on` を足して再起動する
 
 **問10** `LinuC3PS-1.0-010` vfio-pci による PCI デバイスのパススルーについて、正しいものを**2つ**選べ。
 
-- A. 同じ IOMMU グループのデバイスは、PCI のブリッジを除き、すべてホストのドライバーから外し、vfio-pci につなぐ必要がある。
-- B. 渡したデバイスは、ホストと、ほかの VM が同時に使える。
-- C. `lspci -nnk` で、渡すデバイスの `Kernel driver in use` が `vfio-pci` になっているか確かめられる。
-- D. パススルーのデバイスを付けると、ライブマイグレーションが簡単になる。
+- A. 同じ IOMMU グループの機器は、ブリッジ以外をホストのドライバーから外す。
+- B. 渡したデバイスは、渡した後も、ホストとほかの VM が同時に使い続けられる。
+- C. `lspci -nnk` で、使用中のドライバーが `vfio-pci` かを確かめられる。
+- D. パススルーのデバイスを付けた VM は、ライブマイグレーションがより簡単になる。
 
 **問11** `LinuC3PS-1.0-011` ゲストの Linux から `/dev/sda`、`/dev/sdb` のように見え、1 つの仮想のコントローラーに多くのディスクをつなげられる、virtio の仮想デバイスはどれか。
 
@@ -107,10 +107,10 @@
 
 **問16** `LinuC3PS-1.0-016` ホストで `qemu-img resize` を使い、ゲストの `/dev/vda` を大きくした。ゲストは `/dev/vda1`(ext4)を 1 つだけ使っている。ゲストは cloud-init などの自動の拡張を使っていない。ゲストの中で、領域を使えるようにするために必要な作業はどれか。
 
-- A. `resize2fs /dev/vda1` だけで足りる。
-- B. ゲストのカーネルを入れ替える。
-- C. パーティションを広げてから(例: `growpart /dev/vda 1`)、`resize2fs /dev/vda1` を実行する。
-- D. 何もしなくても、ゲストが自動で広げる。
+- A. `resize2fs /dev/vda1` を実行して、ファイルシステムを広げるだけで足りる。
+- B. ゲストのカーネルを、新しい版に入れ替える。
+- C. パーティションを広げてから、`resize2fs /dev/vda1` を実行する。
+- D. 何もしなくても、ゲストがパーティションまで自動で広げる。
 
 **問17** `LinuC3PS-1.0-017` QCOW2 のイメージ `disk.qcow2` を、今より小さい 15G にするとき、`qemu-img resize` に付けなければならないオプションを答えよ(ゲストの中の縮小は済んでいるものとする)。
 
@@ -124,16 +124,16 @@
 **問19** `LinuC3PS-1.0-019` NUMA のホストで、VM の仮想 CPU はノード 0 の物理 CPU に固定している。ところが、`numastat -c qemu-kvm` を見ると、VM のメモリの大半がノード 1 にあり、VM が遅い。対処として適切なものはどれか。
 
 - A. 仮想 CPU の固定をやめて、すべての物理 CPU に動かす
-- B. VM のメモリもノード 0 から取るように、`<numatune>` で `nodeset='0'` を指定する
+- B. `<numatune>` で、メモリもノード 0 から取らせる
 - C. VM に virtio-balloon を追加する
 - D. VM のディスクを RAW に変換する
 
 **問20** `LinuC3PS-1.0-020` VM の XML は `<memory>` が 2 GiB、`<currentMemory>` が 1 GiB である。XML に `<maxMemory>` はない。この VM は動いている。ゲストに割り当てるメモリを、動いたまま 3 GiB にしようとしたが、失敗した。原因はどれか。
 
-- A. virtio-net のドライバーが入っていない。
+- A. ゲストに virtio-net のドライバーが入っていない。
 - B. ゲストのカーネルが NUMA に対応していない。
 - C. `qemu-img resize` を先に実行していない。
-- D. 最大のメモリ(`<memory>`)の 2 GiB を超えており、バルーンでは最大を超えて増やせない。
+- D. 最大のメモリ(2 GiB)を超えて増やそうとした。
 
 **問21** `LinuC3PS-1.0-021` `<vcpu placement='static' current='2'>4</vcpu>` と定義された、動いている VM がある。止めずに、今すぐ仮想 CPU を 4 つにし、次の起動からも 4 つにしたい。正しいコマンドはどれか。
 
@@ -153,23 +153,23 @@
 
 **問23** `LinuC3PS-1.0-023` libvirt の VM で、Secure Boot を動かすために必要なものを**2つ**選べ。
 
-- A. BIOS のファームウェア(SeaBIOS)
-- B. Secure Boot に対応した UEFI のファームウェア(OVMF)
-- C. virtio-balloon の無効化
-- D. マシンの型 `q35` と、SMM(`<smm state='on'/>`)の有効化
+- A. BIOS 互換の従来型ファームウェア(SeaBIOS)
+- B. Secure Boot 対応の UEFI(OVMF)
+- C. virtio-balloon デバイスを無効にする設定
+- D. マシンの型 `q35` と、SMM の有効化
 
 **問24** `LinuC3PS-1.0-024` ゲストの Linux の中で、Secure Boot が有効かどうかを表示する mokutil のコマンドを答えよ。
 
 **問25** `LinuC3PS-1.0-025` Secure Boot が有効なゲストの Linux で、自分で作った署名のないカーネルモジュールを読み込めない。Secure Boot は有効のままにしたい。適切な対処はどれか。
 
-- A. 自分の鍵を dbx に登録する
-- B. TPM をゲストから外す
-- C. モジュールに自分の鍵で署名し、公開鍵を MOK に登録する(`mokutil --import`)
-- D. virtio-rng を追加する
+- A. 自分の公開鍵を、ファームウェアの dbx に登録する
+- B. 仮想 TPM をゲストから外してから読み込む
+- C. モジュールに署名し、公開鍵を MOK に登録する
+- D. virtio-rng を追加して、乱数を供給する
 
 **問26** `LinuC3PS-1.0-026` ホストに物理の TPM がない。Windows 11 のゲストに TPM 2.0 を見せたい。適切な方法はどれか。
 
-- A. swtpm を使う仮想 TPM(`<backend type='emulator' version='2.0'/>`)を VM に付ける
+- A. swtpm を使う仮想 TPM を VM に付ける
 - B. virtio-balloon を TPM の代わりに使う
 - C. `qemu-img` で TPM のイメージを作る
 - D. vfio-pci で、存在しない TPM のデバイスを渡す
@@ -179,7 +179,7 @@
 - A. 構成 XML の UUID が大文字になっていた。
 - B. 移し先の CPU が、移し元と同じ会社の製品だった。
 - C. ディスクイメージが QCOW2 だった。
-- D. 仮想 TPM の状態ファイル(`/var/lib/libvirt/swtpm/<UUID>/`)を移していなかった。
+- D. 仮想 TPM の状態ファイルを移していなかった。
 
 **問28** `LinuC3PS-1.0-028` Secure Boot の PK の秘密鍵の保管として、最も適切なものはどれか。
 
@@ -194,8 +194,8 @@
 
 - A. VM の定義とディスクのファイルが消える。
 - B. ゲストの OS に、穏やかな停止を頼む。
-- C. VM の電源を強制的に切る。VM の定義とディスクは残る。
-- D. VM をほかのホストに移す。
+- C. VM の電源を強制的に切り、定義は残す。
+- D. 動いている VM を、ほかのホストに移す。
 
 **問30** `LinuC3PS-1.0-030` 動いている libvirtd のホストで、VM web01 の構成 XML を直したい。適切な手順はどれか。
 
@@ -208,7 +208,7 @@
 
 **問32** `LinuC3PS-1.0-032` ディスクが RAW 形式の VM を、動かしたまま、ディスクのスナップショットを取りたい。方法として適切なものはどれか。
 
-- A. 外部スナップショット(`virsh snapshot-create-as ... --disk-only`)で、差分のファイルを作る
+- A. 外部スナップショットで、差分のファイルを作る
 - B. 内部スナップショットを取る。RAW でも使える
 - C. `qemu-img resize` を実行する
 - D. `virsh undefine` を実行する
@@ -229,15 +229,15 @@
 
 **問35** `LinuC3PS-1.0-035` ホスト A の VM を止めて、ホスト B に移す(コールドマイグレーション)。移し先で必要な作業はどれか。
 
-- A. ディスクのイメージと構成 XML を移し、移し先で `virsh define` で登録して起動する。
-- B. メモリの内容を、ネットワークで送り続ける。
+- A. ディスクと構成 XML を移し、登録して起動する。
+- B. メモリの内容を、ネットワーク越しに移し先へ送り続ける。
 - C. VM を止めずに、ディスクだけ移す。
 - D. `virsh blockcommit` を実行する。
 
 **問36** `LinuC3PS-1.0-036` 共有ストレージがない 2 台のホストで、ディスクの中身も一緒に送りながら、VM を動かしたまま移すコマンドはどれか。
 
-- A. `virsh migrate web01 qemu+ssh://host2/system`
-- B. `virsh migrate --offline web01 qemu+ssh://host2/system`
+- A. `virsh migrate --live --persistent web01 qemu+ssh://host2/system`
+- B. `virsh migrate --offline --persistent --undefinesource web01 qemu+ssh://host2/system`
 - C. `virsh dumpxml web01 > web01.xml`
 - D. `virsh migrate --live --copy-storage-all web01 qemu+ssh://host2/system`
 
@@ -328,10 +328,10 @@
 
 **問51** `LinuC3PS-1.0-051` Proxmox VE で高可用性(HA)を使うために必要なものを**2つ**選べ。
 
-- A. すべてのノードに、GPU を付けること
-- B. VM のディスクを、必ず RAW 形式にすること
-- C. 3 台以上のノードのクラスタ(または 2 台と QDevice)
-- D. 全ノードから同じディスクが見える共有ストレージ(またはストレージの複製)
+- A. すべてのノードに、同じ型番の GPU を付けること
+- B. VM のディスクを、必ず RAW 形式にそろえておくこと
+- C. 3 台以上のノード(または 2 台と QDevice)
+- D. 全ノードで使える共有ストレージ(または複製)
 
 ## 解答・解説
 
@@ -387,9 +387,9 @@ SCHED_RR は、SCHED_FIFO と同じ RT の方針です。違いは、同じ優�
 
 SCHED_DEADLINE は、runtime(使う時間)、deadline(締め切り)、period(周期)を宣言します。カーネルは、すべての宣言を満たせるかを検査してから受け入れます。時間の単位はナノ秒、優先度は 0 を指定します。runtime ≦ deadline ≦ period にします。
 
-- A. `-f 99` は SCHED_FIFO です。最高の優先度で動きますが、時間の宣言も受け入れの検査もありません。
-- C. `-b` は SCHED_BATCH です。対話しない処理向けの Fair クラスの方針です。
-- D. `-i` は SCHED_IDLE です。空き時間だけ動くので、期限は守れません。
+- A. `-f` は SCHED_FIFO の指定です。締め切りや周期の宣言と受け入れの検査は、SCHED_DEADLINE の仕組みで、SCHED_FIFO にはありません。
+- C. `CPUQuota=` は、cgroups で CPU 時間の上限を決める設定です。締め切りの宣言や、受け入れの検査はありません。
+- D. `taskset` と `nice` は、使う CPU と優先度を変えるだけです。期限を守れるとは限りません。
 
 ### 問6 `LinuC3PS-1.0-006`
 
@@ -512,7 +512,7 @@ SCHED_IDLE は、Fair クラスの中で最も弱い方針です。nice +19 よ�
 
 **テキスト**: 2. qemu-img
 
-`qemu-img resize` で大きくなるのは、ディスクの大きさだけです。ゲストの中で、先にパーティションを広げ、その後に、ファイルシステムを広げます(XFS なら `xfs_growfs`)。
+`qemu-img resize` で大きくなるのは、ディスクの大きさだけです。ゲストの中で、先にパーティションを広げ(例: `growpart /dev/vda 1`)、その後に、ファイルシステムを広げます(XFS なら `xfs_growfs`)。
 
 - A. パーティション(`/dev/vda1`)は、広がっていません。ファイルシステムだけを広げようとしても、増えた領域は使えません。
 - B. カーネルの入れ替えは、ディスクの大きさとは関係がありません。
@@ -691,7 +691,7 @@ PK の秘密鍵を持つ人は、Secure Boot の信頼の元を変えられま�
 
 **テキスト**: 3. スナップショット
 
-内部スナップショットは、QCOW2 の中に保存するので、RAW では使えません。外部スナップショットは、元のディスクを読み取り専用にして、新しい差分のファイルに変更を書くので、RAW でも使えます。`--disk-only` で、ディスクだけのスナップショットを取ります。
+内部スナップショットは、QCOW2 の中に保存するので、RAW では使えません。外部スナップショットは、元のディスクを読み取り専用にして、新しい差分のファイルに変更を書くので、RAW でも使えます。`virsh snapshot-create-as` に `--disk-only` を付けると、ディスクだけのスナップショットを取ります。
 
 - B. 内部スナップショットは、QCOW2 のみです。
 - C. `qemu-img resize` は、大きさを変えるコマンドで、スナップショットではありません。
@@ -741,7 +741,7 @@ PK の秘密鍵を持つ人は、Secure Boot の信頼の元を変えられま�
 
 `--live` で動かしたまま移します。`--copy-storage-all` で、共有ストレージがなくても、ディスクの中身を一緒に送ります。
 
-- A. `--live` がないと、VM を一時停止して移します。また、ディスクは送られません。
+- A. `--live` で動かしたまま移す指定ですが、`--copy-storage-all` がないので、ディスクは送られません。
 - B. `--offline` は、定義だけを移すオプションで、動いている VM は移せません。
 - C. `dumpxml` は、構成 XML を表示するだけで、移しません。
 

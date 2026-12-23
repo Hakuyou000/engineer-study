@@ -24,7 +24,7 @@
 
 **問3** `LinuC3PS-4.0-003` データベースサーバーで、時々、応答が数百ミリ秒止まる。調べると、Transparent Huge Pages(THP)が `always` になっていて、メモリの整理が原因と分かった。THP を、再起動するまでのあいだ無効にするコマンドはどれか。
 
-- A. `sysctl -w vm.transparent_hugepage=0`
+- A. `sysctl -w vm.transparent_hugepage=never vm.nr_hugepages=0`
 - B. `sysctl -w vm.nr_hugepages=0`
 - C. `echo 0 > /proc/sys/vm/swappiness`
 - D. `echo never > /sys/kernel/mm/transparent_hugepage/enabled`
@@ -140,7 +140,7 @@
 
 **問21** `LinuC3PS-4.0-021` Linux 上のリバースプロキシが、同じバックエンドの IP アドレスとポートに、短い接続を毎秒数千回作っている。ある時間から、`connect` が `Cannot assign requested address` で失敗し始めた。原因として最も可能性が高いものはどれか。
 
-- A. 一時ポートの範囲(`net.ipv4.ip_local_port_range`)を、TIME_WAIT の接続が使い切った
+- A. 送信元の一時ポートを、TIME_WAIT の接続が使い切った
 - B. accept キューが小さい(`net.core.somaxconn`)
 - C. ファイルを開ける数の上限(`fs.file-max`)に達した
 - D. `net.ipv4.ip_forward` が 1 になっている
@@ -175,8 +175,8 @@
 
 **問26** `LinuC3PS-4.0-026` プロキシのサーバーで、`nstat -az TcpExtTCPTimeWaitOverflow` の値が増え続けている。この意味として正しいものはどれか。
 
-- A. TIME_WAIT のソケットの数が `net.ipv4.tcp_max_tw_buckets` を超え、超えたぶんがすぐに破棄された
-- B. accept キューがあふれて、新しい接続が断られた
+- A. TIME_WAIT の数が上限を超え、超えた分がすぐ破棄された
+- B. accept キューがあふれて、新しい接続の要求が断られた
 - C. conntrack の表がいっぱいになって、パケットが捨てられた
 - D. 一時ポートが足りなくなって、`connect` が失敗した
 
@@ -455,7 +455,7 @@ accept キューの上限は、アプリが指定した backlog と `net.core.so
 
 **テキスト**: 3. クライアント側のポートと TIME_WAIT
 
-同じ宛先に接続するには、送信元のポートが 1 つずつ必要です。既定の範囲は約 28000 個で、閉じた接続が TIME_WAIT で 60 秒残ると、短い接続を毎秒数千回作る場合は足りなくなります。範囲を広げる、接続を使い回す、が対策です。
+同じ宛先に接続するには、送信元のポートが 1 つずつ必要です。ポートの範囲は `net.ipv4.ip_local_port_range` で決まり、既定は約 28000 個で、閉じた接続が TIME_WAIT で 60 秒残ると、短い接続を毎秒数千回作る場合は足りなくなります。範囲を広げる、接続を使い回す、が対策です。
 
 - B. accept キューは、サーバー側で接続を受けるときの話です。このプロキシは接続を作る側で、エラーも違います。
 - C. `fs.file-max` に達したときのエラーは、`Too many open files in system`(ENFILE)です。

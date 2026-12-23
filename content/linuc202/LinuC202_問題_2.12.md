@@ -45,16 +45,16 @@ iptables -A INPUT -p tcp --dport 22 -s 203.0.113.0/24 -j DROP
 
 **問6** `LinuC202-2.12-006` Linux を IPv4 のルーターにして、eth1 側の LAN から eth0 側のネットワークへ、パケットを転送したい。FORWARD チェインのポリシーは DROP である。必要なことを**2つ**選べ。
 
-- A. `/etc/services` に、転送するポートを書く
-- B. `/proc/sys/net/ipv4/ip_forward` の値を 1 にする(`sysctl -w net.ipv4.ip_forward=1`)
-- C. INPUT チェインに、すべてを許可する規則を足す
-- D. FORWARD チェインに、eth1 から eth0 へ通す規則を足す
+- A. `/etc/services` に、転送を許可するポート番号を書き足す
+- B. `sysctl -w net.ipv4.ip_forward=1` を実行する
+- C. INPUT チェインに、eth1 からの通信をすべて許可する規則を足す
+- D. FORWARD に、eth1 から eth0 へ通す規則を足す
 
 **問7** `LinuC202-2.12-007` firewalld が動いている AlmaLinux で、`firewall-cmd --permanent --zone=public --add-service=http` を実行した。そのほかの操作はしていない。この直後の状態として正しいものはどれか。
 
 - A. public ゾーンで http がすぐに許可され、再起動後も許可される
 - B. public ゾーンで http がすぐに許可されるが、再起動すると消える
-- C. 永続の設定には書かれたが、`firewall-cmd --reload` まで、実行中の設定は変わらない
+- C. `firewall-cmd --reload` まで、実行中の設定は変わらない
 - D. 実行中の設定にも永続の設定にも書かれず、コマンドは何もしない
 
 **問8** `LinuC202-2.12-008` SSH で接続中の Ubuntu 24.04 サーバーで、受信は既定のとおり拒否のまま `ufw enable` を実行する。有効にしたあとも、新しい SSH(22/tcp)の接続ができるように、有効にする前に実行すべきコマンドはどれか。

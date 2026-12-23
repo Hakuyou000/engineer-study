@@ -27,9 +27,9 @@
 **問4** `LinuC202-2.10-004` Postfix で、`main.cf` に `virtual_alias_maps = hash:/etc/postfix/virtual` と書いた。`/etc/postfix/virtual` を編集したあと、Postfix が読める形のデータベースにするコマンドはどれか。
 
 - A. `postmap /etc/postfix/virtual`
-- B. `newaliases`
-- C. `postfix check`
-- D. `mailq`
+- B. `postalias /etc/postfix/virtual`
+- C. `postfix reload`
+- D. `postconf virtual_alias_maps`
 
 **問5** `LinuC202-2.10-005` 社内のメールサーバーを、オープンリレー(誰からの中継も受ける状態)にしないための設定として、適切なものを**2つ**選べ。
 
@@ -146,9 +146,9 @@
 
 `postmap` は、`hash:` 形式のファイルから、Postfix が読むデータベース(`virtual.db`)を作ります。仮想エイリアスのほか、`check_sender_access` のファイルなどでも使います。
 
-- B. `newaliases` は、`/etc/aliases` 専用です。
-- C. `postfix check` は、設定ファイルの誤りを調べるだけです。
-- D. `mailq` は、メールキューの一覧を表示するコマンドです。
+- B. `postalias` は、`/etc/aliases` の形式(`名前: 値`)のファイル向けです。仮想エイリアスのファイルの形式には合いません。
+- C. `postfix reload` は、設定を読み直すだけで、データベースは作りません。
+- D. `postconf virtual_alias_maps` は、設定の値を表示するだけです。
 
 ### 問5 `LinuC202-2.10-005`
 

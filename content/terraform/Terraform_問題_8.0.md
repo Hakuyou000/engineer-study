@@ -18,10 +18,10 @@
 
 **問2** `Terraform-8.0-002` HCP Terraform のワークスペースに GitHub のリポジトリをつないだ。プルリクエストを作ったときに実行されるものはどれか。
 
-- A. apply まで自動で実行される
-- B. destroy が実行される
-- C. 何も実行されない
-- D. 計画を見るだけの speculative plan が実行され、結果がプルリクエストに表示される
+- A. plan に続けて apply まで自動で実行され、結果がマージの前にインフラへ反映される
+- B. プルリクエストのブランチの内容で destroy の計画が作られ、確認を待つ状態になる
+- C. プルリクエストの段階では何も実行されず、マージした後に初めて計画が作られる
+- D. 計画を見るだけの speculative plan が実行される
 
 **問3** `Terraform-8.0-003` 手元の PC で `terraform apply` を実行すると、実際の処理は HCP Terraform で行われ、結果が手元に表示される。このワークフローはどれか。
 
@@ -32,9 +32,9 @@
 
 **問4** `Terraform-8.0-004` HCP Terraform の実行(run)で、ポリシーのチェックが行われるタイミングはどれか。
 
-- A. init の前
-- B. apply の後
-- C. plan の前
+- A. 設定の読み込みの後、init の前
+- B. apply の後、通知の前
+- C. init の後、plan の前
 - D. plan の後、apply の前
 
 **問5** `Terraform-8.0-005` HCP Terraform のワークスペースで、plan が成功したら確認なしで apply したい。設定するものはどれか。
@@ -60,10 +60,10 @@
 
 **問8** `Terraform-8.0-008` ワークスペースの変数で、Sensitive にした変数の扱いとして正しいものはどれか。
 
-- A. 実行には使われない
-- B. 値は誰でも画面で見られるが、編集できない
-- C. 保存した後は、画面や API で値を見られず、ログにも表示されない
-- D. state に保存されなくなる
+- A. 画面や API で値を隠すための指定なので、実行のときには値が使われない
+- B. ワークスペースを読める人は誰でも画面で値を見られるが、編集はできない
+- C. 保存した後は画面や API で値を見られず、ログにも表示されない
+- D. その値は、リソースの属性に使っても state に保存されなくなる
 
 ### 8.2 HCP Terraform の共同作業とガバナンスの機能
 
@@ -98,11 +98,11 @@
 
 **問13** `Terraform-8.0-013` HCP Terraform のヘルスアセスメントで行われるチェックとして、正しいものはどれか。(2つ選べ)
 
-- A. 継続的な検証(`check` ブロックや postcondition の条件を満たしているか)
-- B. 設定ファイルの書式を自動で整える
-- C. ドリフトの検出(実際のインフラが state から変わっていないか)
-- D. ドリフトを見つけたら、自動でインフラを元に戻す
-- E. プロバイダーを自動で最新のバージョンに上げる
+- A. `check` ブロックや postcondition の条件の継続的な検証
+- B. 設定ファイルの書式を定期的に調べて、自動で整える
+- C. 実際のインフラが state からずれていないかの検出
+- D. ドリフトを見つけたら、自動で apply してインフラを元に戻す
+- E. プロバイダーを定期的に調べて、自動で最新のバージョンに上げる
 
 **問14** `Terraform-8.0-014` 組織のすべてのワークスペースから、古いバージョンのモジュールを使っているものを探し、それぞれのワークスペースに「モジュールを更新すること」という作業項目を記録して、担当のチームに知らせたい。使う機能の組み合わせとして適切なものはどれか。
 
@@ -113,10 +113,10 @@
 
 **問15** `Terraform-8.0-015` チームに権限を与える方法として、正しいものはどれか。
 
-- A. ユーザーをチームに入れ、チームに組織、プロジェクト、ワークスペースの権限を与える
-- B. 権限は設定できず、全員が同じ操作をできる
-- C. ユーザーごとに state のファイルを配る
-- D. ワークスペースごとに別のパスワードを共有する
+- A. ユーザーをチームに入れて、チームに対して権限を与える
+- B. 権限は細かく設定できないので、組織の全員が同じ操作をできる
+- C. ユーザーごとに、操作してよい範囲の state のファイルを配る
+- D. ワークスペースごとに別のパスワードを決めて、担当者で共有する
 
 **問16** `Terraform-8.0-016` plan の後に、外部のセキュリティのスキャンのサービスを呼び出して、結果によって実行を止めたい。HCP Terraform の機能として適切なものはどれか。
 
@@ -137,9 +137,9 @@
 
 **問18** `Terraform-8.0-018` CLI のワークスペースと HCP Terraform のワークスペースの違いとして、正しいものはどれか。
 
-- A. どちらも state だけを分けるもので、同じものである
-- B. CLI のワークスペースは state を分けるだけだが、HCP Terraform のワークスペースは変数、権限、実行の履歴なども分ける
-- C. CLI のワークスペースのほうが、権限を細かく分けられる
+- A. どちらも同じ仕組みで、1 つの設定に対して state だけを分けるものであり、違いは置き場所だけである
+- B. CLI は state を分けるだけだが、HCP Terraform は変数や権限なども分ける
+- C. CLI のワークスペースのほうが、ワークスペースごとに利用者の権限を細かく分けて設定できる
 - D. HCP Terraform のワークスペースは state を持たない
 
 **問19** `Terraform-8.0-019` 30 個のワークスペースを、事業部ごとにまとめ、事業部のチームに一括で権限を与えたい。使う機能はどれか。
@@ -181,10 +181,10 @@
 
 **問24** `Terraform-8.0-024` 手元の設定を HCP Terraform の組織 `example-org` のワークスペース `app-prod` につなぎたい。設定に書くものとして正しいものはどれか。
 
-- A. `module "hcp" { source = "example-org/app-prod" }`
-- B. `provider "hcp" { organization = "example-org" }`
+- A. `module "hcp" { source = "app.terraform.io/example-org/app-prod" workspace = "app-prod" }`
+- B. `provider "hcp" { organization = "example-org" workspaces { name = "app-prod" } }`
 - C. `terraform { cloud { organization = "example-org" workspaces { name = "app-prod" } } }`
-- D. `backend "local" { workspace = "app-prod" }`
+- D. `terraform { backend "hcp" { organization = "example-org" workspaces { name = "app-prod" } } }`
 
 **問25** `Terraform-8.0-025` local バックエンドで管理していた設定に `cloud` ブロックを追加した。既存の state を HCP Terraform のワークスペースに移したい。実行するコマンドはどれか。
 
@@ -402,7 +402,7 @@ run triggers を設定すると、元のワークスペースの apply が成功
 
 **テキスト**: 1. CLI から使う手順
 
-HCP Terraform につなぐには、`terraform` ブロックの中に `cloud` ブロックを書き、`organization` と `workspaces` を指定します。`provider` ブロックは state の置き場所を決めるものではなく、`backend "local"` は手元に置く設定です。
+HCP Terraform につなぐには、`terraform` ブロックの中に `cloud` ブロックを書き、`organization` と `workspaces` を指定します。`provider` ブロックや `module` ブロックは、state の置き場所を決めるものではありません。`backend "hcp"` という種類のバックエンドもありません。
 
 ### 問25 `Terraform-8.0-025`
 
