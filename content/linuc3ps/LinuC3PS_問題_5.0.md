@@ -308,6 +308,15 @@ sudo pcs resource create vip ocf:heartbeat:IPaddr2 ip=192.0.2.100 cidr_netmask=2
 
 VRRP では、優先度(`priority`)がいちばん高い機器が MASTER になります。`nopreempt` を書かないと、優先度の高い機器が戻ったときに、MASTER を取り戻します(プリエンプト)。MASTER が止まって VIP が別の機器へ移る切り替えは、フェイルオーバーです。lb1 の起動後、lb1 が VIP を取り戻します。
 
+状態の移り変わりです。( ) の中は優先度です。VIP は、MASTER が持ちます。
+
+```text
+step  lb1 (100)  lb2 (90)
+  1   MASTER     BACKUP     はじめの状態
+  2   stopped    MASTER     lb1 の keepalived を止める
+  3   MASTER     BACKUP     lb1 の keepalived を起動する。VIP を取り戻す
+```
+
 - A. プリエンプトが有効なので、lb2 は MASTER のままではいません。取り戻させたくないときは、`nopreempt` を書き、両方の `state` を `BACKUP` にします。
 - B. VRRP は VIP をどこかの機器に持たせ続ける仕組みで、どちらも持たない状態にはなりません。
 - D. 優先度は自動で変わりません。`priority` は設定した値のままです。
