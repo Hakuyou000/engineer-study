@@ -53,17 +53,17 @@
 
 **問9** `LinuC3SS-3.0-009` Ubuntu 24.04 で、一般ユーザー alice が `dockerd-rootless-setuptool.sh install` を実行すると、準備が足りずに失敗した。`newuidmap` は入っているが、`grep '^alice:' /etc/subuid /etc/subgid` は何も表示しない。正しい対処はどれか。
 
-- A. `chmod u+s /usr/bin/dockerd` を実行する
-- B. `setenforce 0` を実行する
-- C. `usermod --add-subuids 100000-165535 --add-subgids 100000-165535 alice` を実行する
-- D. `loginctl enable-linger alice` を実行する
+- A. `chmod u+s` で、dockerd に setuid を付ける
+- B. `setenforce 0` で、SELinux を permissive にする
+- C. `usermod` で、alice の subuid と subgid を足す
+- D. `loginctl` で、alice の linger を有効にする
 
 **問10** `LinuC3SS-3.0-010` `/etc/subuid` に `alice:100000:65536` という行がある。この行の意味として正しいものはどれか。
 
-- A. alice は、ホストの UID 100000 から 65536 個の範囲を、コンテナの UID に対応づけて使える
-- B. alice の UID は 100000 で、GID は 65536 である
-- C. alice は、UID が 100000 から 65536 までの範囲のファイルを読める
-- D. alice は、最大で 65536 個のコンテナを作れる
+- A. alice は、ホストの UID 100000 から 65536 個を、コンテナの UID に対応づけて使える
+- B. alice 自身の UID は 100000 で、alice の所属するプライマリグループの GID は 65536 である
+- C. alice は、ホストの UID が 100000 から 65536 までのユーザーが持つファイルを読み書きできる
+- D. alice は、UID 100000 の権限で、最大 65536 個のコンテナを同時に作って動かせる
 
 **問11** `LinuC3SS-3.0-011` ユーザー alice(UID 1001)が、既定の設定の Rootless Podman で、コンテナにホストの `/home/alice/data` をバインドマウントした。コンテナの中の root(UID 0)がそこにファイルを作った。ホストで `ls -ln` すると、そのファイルの所有者はどれに見えるか。
 

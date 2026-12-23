@@ -55,9 +55,9 @@ vrrp_script chk_haproxy {
 
 **問6** `LinuC3PS-5.0-006` IPVS を DR 方式で使っている。実サーバーの `lo` に VIP を付けたところ、ネットワークの機器が VIP の MAC アドレスを実サーバーのものと覚えてしまい、LB を通らない通信が起きた。実サーバー側で必要な設定はどれか。
 
-- A. `net.ipv4.ip_forward=0` にして、転送を止める
-- B. `arp_ignore=1` と `arp_announce=2` で、VIP についての ARP の応答を抑える
-- C. 既定ゲートウェイを LB のアドレスにする
+- A. `net.ipv4.ip_forward=0` にして、パケットの転送を止める
+- B. `arp_ignore=1` と `arp_announce=2` を設定する
+- C. 実サーバーの既定ゲートウェイを、LB のアドレスにする
 - D. keepalived に `nopreempt` を書く
 
 **問7** `LinuC3PS-5.0-007` IPVS を NAT 方式のまま使っている。クライアントからの SYN は LB を通って実サーバーに届くが、クライアントには応答が返らず、接続できない。実サーバーの既定ゲートウェイは、LB ではなく、別のルーター(192.0.2.1)になっている。どう直すか。
@@ -84,10 +84,10 @@ defaults
 
 **問9** `LinuC3PS-5.0-009` `/etc/haproxy/haproxy.cfg` の backend に `server web1 192.0.2.11:8080 check` と書いている。web1 は、ポート 8080 は開いているが、アプリケーションが 500 を返し続けている。それでも web1 に振り分けられてしまう。500 を返しているあいだだけ自動で外し、直ったら自動で戻したい。どう設定するか。
 
-- A. `inter` を 500ms にする
-- B. `weight 0` を付ける
-- C. `balance leastconn` に変える
-- D. `option httpchk` を足し、`http-check expect status 200` で正常な応答を決める
+- A. `inter 500ms fall 1 rise 1` を付けて、短い間隔でチェックし、1 回の失敗ですぐに外す
+- B. `server` の行に `weight 0` を付けて、web1 を振り分けの対象から外す
+- C. `balance leastconn` に変えて、接続の少ないサーバーに振り分ける
+- D. `option httpchk` と `http-check expect status 200` を足す
 
 **問10** `LinuC3PS-5.0-010` HAProxy の `bind :443 ssl crt /etc/haproxy/certs/www.pem alpn ...` で、HTTP/2 を使えるようにしたい。`alpn` の後ろに書く、HTTP/2 を表す識別子を答えよ(HTTP/1.1 は不要)。
 
@@ -113,10 +113,10 @@ backend be_web
 
 **問12** `LinuC3PS-5.0-012` HAProxy で、クッキーを使い、同じ利用者を同じサーバーに送り続けたい(Sticky Session)。設定として正しいものを**2つ**選べ。
 
-- A. `balance source` を書く
-- B. backend に `cookie SRV insert indirect nocache` を書く
-- C. `option httpchk` を書く
-- D. 各 `server` 行に、`cookie s1`、`cookie s2` のように、サーバーごとの値を付ける
+- A. `balance source` を書き、送信元の IP で決める
+- B. backend に `cookie SRV insert` を書く
+- C. `option httpchk` を書き、HTTP で死活を確かめる
+- D. 各 `server` 行に、別々の `cookie` の値を付ける
 
 **問13** `LinuC3PS-5.0-013` HAProxy の `server` 行で、ほかのサーバーがすべて DOWN になったときだけ使う予備にするためのキーワードを答えよ。
 
@@ -129,9 +129,9 @@ backend be_web
 
 **問15** `LinuC3PS-5.0-015` HAProxy(`mode http`)で `compression algo gzip` だけを書いたところ、JPEG の画像まで圧縮しようとして CPU を使っている。圧縮する応答を HTML と JSON だけに絞るために、足す設定はどれか。
 
-- A. `compression algo deflate`
-- B. `option forwardfor`
-- C. `mode tcp`
+- A. `compression algo deflate raw-deflate identity`
+- B. `option forwardfor header X-Forwarded-For`
+- C. `mode tcp` と `option tcplog`
 - D. `compression type text/html application/json`
 
 **問16** `LinuC3PS-5.0-016` `defaults` に `mode http` がある。次の設定を書いたところ、ブラウザーが「リダイレクトが繰り返されました」と表示した。直し方はどれか。
@@ -144,10 +144,10 @@ frontend fe_https
     default_backend be_web
 ```
 
-- A. `alpn h2` だけにする
-- B. `http-request redirect scheme https unless { ssl_fc }` のように、TLS でないときだけ転送する
-- C. `compression algo gzip` を足す
-- D. `balance source` を足す
+- A. `bind` の行に `alpn h2` を付けて、HTTP/2 だけにする
+- B. 転送の行に `unless { ssl_fc }` の条件を付ける
+- C. `compression algo gzip` を足して、応答を圧縮する
+- D. `balance source` を足して、同じサーバーに送る
 
 ### 5.2 Web サーバーによる負荷分散
 
@@ -162,10 +162,10 @@ frontend fe_https
 
 **問19** `LinuC3PS-5.0-019` `ProxySet lbmethod=bybusyness` を書いて `apachectl configtest` を実行すると、`ProxySet` について `unknown lbmethod`(`bybusyness` の方式が見つからない)という意味のエラーが出て、Apache が起動しない。`mod_proxy` と `mod_proxy_balancer` は読み込み済みである。原因はどれか。
 
-- A. `mod_ssl` が読み込まれていない
-- B. `KeepAlive` が On になっている
+- A. `mod_ssl` と `mod_socache_shmcb` が読み込まれていない
+- B. `KeepAlive` が On で、接続が使い回されている
 - C. `mod_lbmethod_bybusyness` が読み込まれていない
-- D. `ServerLimit` が小さい
+- D. `ServerLimit` の値が、小さすぎる設定になっている
 
 **問20** `LinuC3PS-5.0-020` Apache で `/app/` を 2 台のバックエンドへ中継している。バックエンドがログイン後に返すリダイレクトの `Location` が `http://192.0.2.11:8080/login` と、内部のアドレスのまま利用者に見えてしまう。直すのはどのディレクティブか。
 
@@ -233,10 +233,10 @@ frontend fe_https
 sudo pcs resource create vip ocf:heartbeat:IPaddr2 ip=192.0.2.100 cidr_netmask=24
 ```
 
-- A. `cidr_netmask` は、32 以外を指定できない
-- B. `stonith-enabled` の既定が true で、フェンシングの装置がないので、リソースを起動しない
-- C. 両方のノードが Online なので、クォーラムが足りない
-- D. `pcsd` を、`hacluster` 以外のユーザーで動かす必要がある
+- A. `cidr_netmask` には、32 以外の値を指定できない
+- B. `stonith-enabled` が true で、フェンシング装置がない
+- C. Online が 2 台だけなので、過半数に届かずクォーラムが足りない
+- D. `pcsd` を、`hacluster` ではない別のユーザーで動かす必要がある
 
 **問30** `LinuC3PS-5.0-030` 5 ノードのクラスタで、ネットワークの故障により、3 台と 2 台に分断された。`no-quorum-policy` は既定のままである。どうなるか。
 
@@ -411,7 +411,7 @@ NAT 方式は、LB が宛先の IP アドレスを書き換えて転送するの
 
 `check` だけでは、TCP で接続できるかしか見ません。`option httpchk` で HTTP のリクエストを送り、`http-check expect status 200` で、200 のときだけ正常と決めると、500 を返すサーバーを外せます。
 
-- A. `inter` はチェックの間隔です。短くしても、見る内容は変わらず、TCP の接続ができれば正常です。
+- A. `inter` はチェックの間隔、`fall` と `rise` は、外すまでの失敗の回数と、戻すまでの成功の回数です。これらを変えても、見る内容は変わらず、TCP の接続ができれば正常です。
 - B. `weight 0` は手で外す設定で、500 を返したかどうかを見ないので、直っても自動では戻りません。
 - C. `balance leastconn` は、振り分けの方式で、ヘルスチェックの内容とは関係ありません。
 

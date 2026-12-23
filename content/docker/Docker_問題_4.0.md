@@ -24,10 +24,10 @@
 
 **問3** `Docker-4.0-003` `--network host` で起動したコンテナに `-p 8080:80` を付けた。正しいものはどれか。
 
-- A. ホストの 8080 番がコンテナの 80 番に転送される
-- B. 起動がエラーになる
-- C. `-p` は意味がなく、アプリが待ち受けるポート(80 番)がそのままホストのポートになる
-- D. 8080 番と 80 番の両方で待ち受ける
+- A. ホストの 8080 番への通信が、コンテナの 80 番に転送される
+- B. `-p` と併用できないので、コンテナの起動がエラーになる
+- C. `-p` は無視され、アプリの待ち受けるポートがそのまま使われる
+- D. ホストの 8080 番と 80 番の両方で、アプリが待ち受ける
 
 **問4** `Docker-4.0-004` 複数のホストにまたがるコンテナ同士をつなぐためのネットワークドライバーはどれか。
 
@@ -54,32 +54,32 @@
 
 **問7** `Docker-4.0-007` 2 つ目のコンテナを `-p 8080:80` で起動しようとしたら、`port is already allocated` のエラーになった。原因はどれか。
 
-- A. ホストの 8080 番を、別のコンテナやプロセスがすでに使っている
-- B. ネットワークが none になっている
-- C. コンテナの 80 番が使われている
-- D. イメージに `EXPOSE 80` がない
+- A. ホストの 8080 番を、別のプロセスなどがすでに使っている
+- B. 2 つ目のコンテナのネットワークが none に設定されている
+- C. コンテナの 80 番を、1 つ目のコンテナがすでに使っている
+- D. 2 つ目のイメージの Dockerfile に `EXPOSE 80` がない
 
 **問8** `Docker-4.0-008` `docker run -d -P myweb` の `-P`(大文字)の動きとして正しいものはどれか。
 
-- A. すべてのポートを閉じる
-- B. 特権モードで起動する
-- C. ホストのネットワークを使う
-- D. Dockerfile の `EXPOSE` に書いたすべてのポートを、ホストの空いているポートに公開する
+- A. コンテナのすべてのポートを閉じて、外からの接続を受けない
+- B. ホストの機器を扱える特権モードで、コンテナを起動する
+- C. ホストのネットワークをそのまま使って、コンテナを起動する
+- D. `EXPOSE` の全ポートを、ホストの空きポートに公開する
 
 **問9** `Docker-4.0-009` Linux のサーバーで ufw により 5432 番を閉じている。しかし、`docker run -p 5432:5432 postgres:17` で起動したデータベースに、外からつながってしまった。理由として最も適切なものはどれか。
 
-- A. Docker がポートの公開のために iptables のルールを自分で追加するため、ufw の設定とは別に通信が通る
-- B. 5432 番は特別なポートで、常に開いている
-- C. PostgreSQL がファイアウォールを無効にした
-- D. ufw はコンテナのポートを閉じられないので、Docker を止めるしかない
+- A. Docker が iptables にルールを足し、ufw の設定とは別に通信が通る
+- B. 5432 番は PostgreSQL の予約ポートで、ufw で閉じる対象にならない
+- C. 公式の PostgreSQL のイメージが、起動時にホストの ufw を無効にする
+- D. ufw ではコンテナのポートを閉じられないので、遮断するには Docker を止めるしかない
 
 ### 4.3 コンテナ同士の通信と名前解決
 
 **問10** `Docker-4.0-010` 既定の bridge ネットワークに、`web` と `db` の 2 つのコンテナを起動した。`web` から `db` という名前で接続しようとしたが、名前が解決できない。最も適切な対処はどれか。
 
 - A. `db` に `-p 5432:5432` を付ける
-- B. `web` を `--network none` にする
-- C. ユーザー定義のブリッジネットワークを作り、両方のコンテナをつなぐ
+- B. `web` を `--network none` で起動し直す
+- C. 両方をユーザー定義のブリッジネットワークにつなぐ
 - D. `/etc/hosts` を毎回手で書き換える
 
 **問11** `Docker-4.0-011` ユーザー定義のブリッジネットワーク `appnet` に、`web` と `db`(PostgreSQL、ポート 5432)をつないだ。`db` はポートを公開していない。`web` から `db` に接続する正しい接続先はどれか。
@@ -91,17 +91,17 @@
 
 **問12** `Docker-4.0-012` コンテナ `web` の中のアプリが、接続先に `localhost:5432` を指定している。データベースは別のコンテナ `db` で動いている。どうなるか。
 
-- A. 自動で `db` に転送される
-- B. ホストの 5432 番に接続する
-- C. `web` のコンテナ自身の 5432 番に接続しようとして、失敗する
-- D. `db` のコンテナに接続できる
+- A. Docker が自動で `db` の 5432 番に転送する
+- B. ホストで公開されている 5432 番に接続する
+- C. `web` 自身の 5432 番につなごうとして失敗する
+- D. `db` のコンテナの 5432 番に接続できる
 
 **問13** `Docker-4.0-013` ネットワーク `front` にいるコンテナ `web` から、ネットワーク `back` にいるコンテナ `api` に接続したい。最も適切な方法はどれか。
 
-- A. `web` に `--privileged` を付ける
-- B. `api` に `--network host` を付ける
-- C. `docker network connect back web` で、`web` を `back` にもつなぐ
-- D. 何もしなくても接続できる
+- A. `docker run --privileged` で `web` を起動し直す
+- B. `docker network connect front back` を実行する
+- C. `docker network connect back web` を実行する
+- D. 何もせず、`api` という名前でそのまま接続する
 
 **問14** `Docker-4.0-014` ユーザー定義のネットワークで、コンテナの名前を IP アドレスに変えているものはどれか。
 
@@ -112,19 +112,19 @@
 
 **問15** `Docker-4.0-015` Linux の Docker で、コンテナからホストで動いているサービスに `host.docker.internal` という名前で接続したい。付けるオプションはどれか。
 
-- A. `-p host.docker.internal`
-- B. `--dns host`
+- A. `--add-host=host-gateway:host.docker.internal`
+- B. `--add-host=host.docker.internal:127.0.0.1`
 - C. `--add-host=host.docker.internal:host-gateway`
-- D. `--network none`
+- D. `--hostname=host.docker.internal`
 
 ### 4.4 ネットワークの調査
 
 **問16** `Docker-4.0-016` `docker run -d -p 8080:8000 myapi` で起動した。ホストから `curl localhost:8080` を実行すると `Connection reset by peer` になる。コンテナの中で `curl localhost:8000` を実行すると正常に応答する。最も考えられる原因はどれか。
 
-- A. イメージに `EXPOSE` がない
-- B. アプリがコンテナの中で `127.0.0.1` だけで待ち受けており、コンテナの外からの通信を受けていない
-- C. `-p` の順番が逆である
-- D. ホストのファイアウォールがすべてを遮断している
+- A. イメージの Dockerfile に `EXPOSE 8000` が書かれていない
+- B. アプリがコンテナの中の `127.0.0.1` だけで待ち受けている
+- C. `-p` のホストとコンテナのポートの順番が逆になっている
+- D. ホストのファイアウォールが 8080 番への通信をすべて遮断している
 
 **問17** `Docker-4.0-017` ホストの中からは `curl localhost:8080` でつながるが、同じ LAN のほかの PC からはつながらない。`docker ps` の PORTS は `127.0.0.1:8080->80/tcp` である。原因はどれか。
 
@@ -143,16 +143,16 @@
 **問19** `Docker-4.0-019` ネットワーク `appnet` に、どのコンテナがつながっていて、それぞれの IP アドレスが何かを確かめるコマンドはどれか。
 
 - A. `docker network inspect appnet`
-- B. `docker ps -a`
-- C. `docker network ls`
-- D. `docker info`
+- B. `docker ps --filter network=appnet`
+- C. `docker network ls --filter name=appnet`
+- D. `docker stats --no-stream`
 
 **問20** `Docker-4.0-020` コンテナ `web` から `db` の名前が引けるかを確かめたい。最も直接的な方法はどれか。
 
-- A. ホストで `ping db`
-- B. `docker images db`
-- C. `docker logs db`
-- D. `docker exec -it web nslookup db`(または `getent hosts db`)
+- A. ホストのシェルで `getent hosts db`
+- B. `docker inspect --type container db`
+- C. `docker logs --timestamps db`
+- D. `docker exec web getent hosts db`
 
 ## 解答・解説
 
@@ -212,7 +212,7 @@ overlay ネットワークは、複数のホストにまたがる仮想的なネ
 
 **テキスト**: 1. -p の書き方
 
-`-P`(大文字)は、`EXPOSE` に書いたすべてのポートを、ホストの空いているポート(番号は自動)に公開します。実際の番号は `docker port` や `docker ps` で確かめます。
+`-P`(大文字)は、Dockerfile の `EXPOSE` に書いたすべてのポートを、ホストの空いているポート(番号は自動)に公開します。実際の番号は `docker port` や `docker ps` で確かめます。
 
 ### 問9 `Docker-4.0-009`
 
@@ -270,7 +270,7 @@ Linux の Docker は、ポートを公開するために iptables(nftables)の�
 
 **テキスト**: 3. コンテナからホストのサービスにつなぐ
 
-Docker Desktop では `host.docker.internal` が最初から使えますが、Linux では使えません。`--add-host=host.docker.internal:host-gateway` を付けると、その名前がホストの IP に解決されます。
+Docker Desktop では `host.docker.internal` が最初から使えますが、Linux では使えません。`--add-host=host.docker.internal:host-gateway` を付けると、その名前がホストの IP に解決されます。書く順番は「名前:IP」です。`127.0.0.1` を指定すると、ホストではなくコンテナ自身を指します。`--hostname` は、コンテナ自身のホスト名を決めるオプションです。
 
 ### 問16 `Docker-4.0-016`
 
@@ -307,7 +307,7 @@ PORTS の `127.0.0.1:8080->80/tcp` は、ホストの 127.0.0.1(自分自身)の
 
 **テキスト**: まとめ: よく出る判断
 
-`docker network inspect ネットワーク名` は、ネットワークの設定(サブネット、ゲートウェイ)と、つながっているコンテナとその IP アドレスを表示します。`network ls` は一覧だけで、中のコンテナは表示しません。
+`docker network inspect ネットワーク名` は、ネットワークの設定(サブネット、ゲートウェイ)と、つながっているコンテナとその IP アドレスを表示します。`network ls` はネットワークの一覧だけで、中のコンテナは表示しません。`docker ps --filter network=appnet` はつながっているコンテナを絞り込めますが、IP アドレスは表示しません。
 
 ### 問20 `Docker-4.0-020`
 

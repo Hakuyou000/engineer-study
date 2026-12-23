@@ -31,7 +31,7 @@
 
 **問4** `LinuC3SS-2.0-004` `kernel.sysrq` の説明として正しいものはどれか。
 
-- A. 値はビットマスクで、機能ごとの数を足した値で、許可する機能を選べる
+- A. 値のビットマスクで、許可する機能を個別に選べる
 - B. 0 を指定すると、すべての機能が有効になる
 - C. 1 を指定すると、すべての機能が無効になる
 - D. 値は 0 か 1 のどちらかで、中間の値はない
@@ -50,10 +50,10 @@ alice  hard  nofile  4096
 
 **問6** `LinuC3SS-2.0-006` `/etc/security/limits.conf` に `nginx - nofile 65535` と書いたが、`systemctl start nginx` で起動した nginx の開けるファイル数は増えなかった。ユニットに `PAMName=` の設定はない。原因と対処として正しいものはどれか。
 
-- A. nofile には soft しか指定できず、`-` は使えない
-- B. limits.conf は、サーバー全体を再起動しないと一度も読まれない
-- C. デーモンのユーザーは limits.conf に書けない
-- D. systemd が起動するサービスには pam_limits が働かないので、ユニットの `LimitNOFILE=` で設定する
+- A. nofile は soft しか指定できないので、`-` を `soft` に書き換える
+- B. limits.conf の反映には再起動が必要なので、サーバーを再起動する
+- C. デーモンのユーザーは書けないので、`*` を指定して全員に適用する
+- D. systemd のサービスには効かないので、`LimitNOFILE=` で設定する
 
 **問7** `LinuC3SS-2.0-007` 動いているコンテナのプロセス(PID 4321)と同じネットワーク名前空間に入り、そのインターフェースを `ip addr` で確認したい。正しいコマンドはどれか。
 
@@ -64,9 +64,9 @@ alice  hard  nofile  4096
 
 **問8** `LinuC3SS-2.0-008` Ubuntu 24.04(cgroup v2 だけを使う。`cgroup-tools` パッケージを入れた)で、root が `cgcreate -g memory:/demo` で cgroup を作った。続けて `cgset -r memory.limit_in_bytes=100M demo` を実行するとエラーになった。原因として正しいものはどれか。
 
-- A. cgset は、cgcreate の後に再起動しないと使えない
-- B. Ubuntu では、memory コントローラーは使えない
-- C. `memory.limit_in_bytes` は v1 の名前で、v2 ではメモリの上限を `memory.max` に書く
+- A. cgcreate で作った cgroup は、再起動した後でないと cgset で変更できない
+- B. Ubuntu の cgroup v2 では、memory コントローラーは使えない
+- C. `memory.limit_in_bytes` は v1 の名前で、v2 では使えない
 - D. メモリの上限は、`100M` のような単位を付けず、バイトの数字だけで書く
 
 **問9** `LinuC3SS-2.0-009` cgroup v2 で、cgroup の中のプロセスが使えるメモリの上限を書くファイルの名前を答えよ(ディレクトリは不要)。
@@ -80,7 +80,7 @@ alice  hard  nofile  4096
 
 **問11** `LinuC3SS-2.0-011` `chroot /srv/jail /bin/bash` で起動したシェルについて、正しい説明はどれか。
 
-- A. ルートの見え方を変えるだけで、root 権限のプロセスは抜け出せる場合があり、セキュリティの境界としては弱い
+- A. ルートの見え方を変えるだけで、セキュリティの境界としては弱い
 - B. ネットワークも `/srv/jail` の中に分離される
 - C. プロセスの一覧も分離され、`/srv/jail` の中のものだけが見える
 - D. メモリの使用量の上限も、自動で掛かる
@@ -94,7 +94,7 @@ alice  hard  nofile  4096
 
 **問13** `LinuC3SS-2.0-013` ファイアウォールの規則は変えていないのに、サーバーが IPv4 の ping にだけ応答しなくなった。sysctl の項目で、最初に確かめるものはどれか。
 
-- A. `kernel.kptr_restrict`
+- A. `net.ipv4.icmp_echo_ignore_broadcasts`
 - B. `kernel.sysrq`
 - C. `net.ipv4.icmp_echo_ignore_all`
 - D. `net.ipv4.ip_forward`
@@ -107,10 +107,10 @@ alice  hard  nofile  4096
 nft add rule inet filter input tcp dport 22 accept
 ```
 
-- A. inet ファミリーの filter テーブルと、その中の input チェーンを、先に作っていない
-- B. `tcp dport` は、nft では書けない
-- C. 規則は、ip ファミリーのテーブルにしか書けない
-- D. 規則は、`nft -f` でしか足せない
+- A. filter テーブルと input チェーンを、先に作っていない
+- B. `tcp dport` という条件は nft では書けず、`--dport` を使う必要がある
+- C. 規則は、ip ファミリーのテーブルにしか書けず、inet には書けない
+- D. 規則は `nft add rule` では足せず、`nft -f` でしか読み込めない
 
 **問15** `LinuC3SS-2.0-015` IPv4 と IPv6 の両方に、1 つのテーブルの 1 つの規則で効かせたい。テーブルのファミリーはどれか。
 
@@ -134,7 +134,7 @@ nft add chain inet filter input '{ type filter hook input priority 0 ; policy dr
 ```
 
 - A. nft が、sshd を停止するため
-- B. policy drop の input チェーンに許可する規則がなく、続いている SSH の通信も落ちるため
+- B. 許可する規則がないため、SSH の通信も破棄される
 - C. inet ファミリーは、SSH の通信を扱えないため
 - D. priority 0 は最も遅い値で、規則が評価されないため
 
@@ -150,9 +150,9 @@ nft add chain inet filter input '{ type filter hook input priority 0 ; policy dr
 **問20** `LinuC3SS-2.0-020` `type route` のチェーンについて、正しい説明はどれか。
 
 - A. 宛先アドレスを変換する(dstnat)
-- B. 規則に合ったパケットを、別のホストへ転送する
+- B. 規則に合ったパケットを、別のホストへそのまま転送する
 - C. 送信元アドレスを変換する(srcnat)
-- D. output フックで、パケットのマークなどを変えた後に、経路を決め直す
+- D. パケットのマークなどを変えた後に、経路を決め直す
 
 **問21** `LinuC3SS-2.0-021` 同じ hook(input)に、priority が -150 のチェーンと、priority が 0 のチェーンがある。評価の順番として正しいものはどれか。
 
@@ -171,8 +171,8 @@ nft add chain inet filter input '{ type filter hook input priority 0 ; policy dr
 **問23** `LinuC3SS-2.0-023` Ubuntu 24.04 で、`/etc/nftables.conf` に規則を書いて保存し、`nft -f /etc/nftables.conf` で反映した。nftables.service は無効のままである。再起動した後も、自動で規則を読み込ませるために必要な操作はどれか。
 
 - A. `systemctl enable nftables`
-- B. `nft save`
-- C. `iptables-save`
+- B. `nft save ruleset`
+- C. `iptables-save > /tmp/rules`
 - D. `nft flush ruleset`
 
 **問24** `LinuC3SS-2.0-024` `/etc/nftables.conf` の規則を、カーネルに反映せずに、文法だけ確かめる nft のコマンドを答えよ(sudo は不要)。
@@ -184,7 +184,7 @@ nft add chain inet filter input '{ type filter hook input priority 0 ; policy dr
 - A. LUKS2 のキースロットは 8 個で、LUKS1 のほうが多い
 - B. LUKS2 は、dm-crypt を使わずに暗号化する
 - C. LUKS2 は、鍵導出に PBKDF2 しか使えない
-- D. LUKS2 は argon2 系の鍵導出を使え、JSON 形式のメタデータを冗長なヘッダーで持つ
+- D. LUKS2 は、鍵導出に argon2 系の方式も使える
 
 **問26** `LinuC3SS-2.0-026` `/dev/vdb1` を、LUKS で初期化する cryptsetup のコマンドを答えよ(オプションは付けない。sudo は不要)。
 
@@ -207,7 +207,7 @@ nft add chain inet filter input '{ type filter hook input priority 0 ; policy dr
 - A. `/dev/vdb1`
 - B. `/dev/mapper/secure`
 - C. `/dev/vdb`
-- D. `/etc/crypttab`
+- D. `/etc/cryptsetup-keys.d`
 
 **問30** `LinuC3SS-2.0-030` `/etc/crypttab` に次の行がある。3 列目の `none` が表すものはどれか。
 
@@ -215,7 +215,7 @@ nft add chain inet filter input '{ type filter hook input priority 0 ; policy dr
 secure  UUID=0a1b2c3d-1111-2222-3333-444455556666  none  luks
 ```
 
-- A. 鍵ファイルのパスを指定せず、起動時にパスフレーズを入力させる
+- A. 起動時にパスフレーズを入力させる
 - B. 暗号化をしない
 - C. ファイルシステムを作らない
 - D. 使うキースロットの番号が 0 である
@@ -255,18 +255,18 @@ secure  UUID=0a1b2c3d-1111-2222-3333-444455556666  none  luks
 **問36** `LinuC3SS-2.0-036` `/etc/audit/auditd.conf` に `max_log_file = 8`、`max_log_file_action = ROTATE`、`num_logs = 5` がある。audit.log が 8 MB に達したとき、auditd の動きとして正しいものはどれか。
 
 - A. auditd が停止し、監査ログの書き込みをやめる
-- B. audit.log を audit.log.1 にずらして新しい audit.log を作り、古いものは num_logs の数までに保つ
+- B. audit.log.1 にずらして、新しいログを作る
 - C. 何もせず、audit.log に書き続ける
-- D. 古い行を消して、audit.log の先頭から上書きする
+- D. 古い行から順に消して、audit.log の先頭から上書きする
 
 **問37** `LinuC3SS-2.0-037` auditd.conf の `log_file` の既定の値である、監査ログのファイルの絶対パスを答えよ。
 
 **問38** `LinuC3SS-2.0-038` `auditctl -w /etc/hosts -p wa -k hosts_change` を実行したが、再起動すると規則が消えていた。再起動後も残すための、最も適切な方法はどれか。
 
-- A. auditd.conf に同じ内容を書く
+- A. `/etc/audit/auditd.conf` に同じ内容の行を書き足す
 - B. `/etc/audit/audit.rules` を直接編集し、rules.d は変えない
-- C. `auditctl -e 2` を実行する
-- D. `/etc/audit/rules.d/` の `.rules` ファイルに同じ行を書き、`augenrules --load` を実行する
+- C. `auditctl -e 2` を実行して、規則を固定する
+- D. `rules.d/` に規則を書き、`augenrules --load` を実行する
 
 **問39** `LinuC3SS-2.0-039` `/etc/audit/rules.d/` の `*.rules` を結合して `/etc/audit/audit.rules` を作り、そのままカーネルに読み込むコマンドを答えよ(sudo は不要)。
 
@@ -300,9 +300,9 @@ secure  UUID=0a1b2c3d-1111-2222-3333-444455556666  none  luks
 
 **問44** `LinuC3SS-2.0-044` 規則ファイルの最後に `-e 2` を書いた。この効果として正しいものはどれか。
 
-- A. 監査のイベントを 2 倍の詳しさで記録する
-- B. auditd を 2 つ起動する
-- C. 規則が変更できない状態になり、変えるには再起動が必要になる
+- A. 監査のイベントを、2 倍の詳しさで記録するようになる
+- B. auditd のプロセスを、2 つ起動する
+- C. 規則を変更できなくなり、変えるには再起動が必要
 - D. 規則が 2 回に 1 回だけ記録される
 
 **問45** `LinuC3SS-2.0-045` 監査の規則と設定について、正しい説明を**2つ**選べ。
@@ -463,7 +463,7 @@ ICMP リダイレクトは、「その宛先なら別のルーターが近い」
 
 `net.ipv4.icmp_echo_ignore_all` が 1 だと、ping(エコー要求)にいっさい答えません。`sysctl net.ipv4.icmp_echo_ignore_all` で確かめます。
 
-- A. `kernel.kptr_restrict` は、カーネルのアドレスの見え方の設定です。
+- A. `net.ipv4.icmp_echo_ignore_broadcasts` は、ブロードキャストやマルチキャスト宛ての ping を無視する設定です。サーバー宛ての ping には関係しません。
 - B. `kernel.sysrq` は、SysRq の許可の設定です。
 - D. `net.ipv4.ip_forward` は、パケットを転送するかどうかの設定です。自分宛ての ping の応答には関係しません。
 
@@ -645,7 +645,7 @@ LUKS2 は、鍵導出に argon2 系を使えます。メモリを多く使うの
 
 - A. `/dev/vdb1` に直接 `mkfs` を実行すると、LUKS のヘッダーを上書きして、データが読めなくなります。
 - C. `/dev/vdb` は、ディスク全体です。パーティションの暗号化を壊します。
-- D. `/etc/crypttab` は、設定ファイルです。
+- D. `/etc/cryptsetup-keys.d` は、鍵ファイルを置くディレクトリです。
 
 ### 問30 `LinuC3SS-2.0-030`
 

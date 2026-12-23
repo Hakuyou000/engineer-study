@@ -39,6 +39,34 @@ describe('lintQuestions', () => {
     expect(rules([q({ stem: 'では、次のうち正しいものはどれか。' })])).not.toContain('error:stem-head')
   })
 
+  it('正解だけが目立って長い問題を見つける', () => {
+    const choices = (a: string) => [
+      { key: 'A', text: a },
+      { key: 'B', text: '十文字の誤りの選択肢' },
+      { key: 'C', text: '誤りの選択肢' },
+    ]
+    expect(rules([q({ choices: choices('理由まで詳しく書いてある、とても長い正解の選択肢') })])).toContain('warn:answer-long')
+    expect(rules([q({ choices: choices('`十文字の正解の選択肢`') })])).not.toContain('warn:answer-long')
+    // 誤りのほうが長いときは対象にしない
+    expect(rules([q({ choices: choices('理由まで詳しく書いてある、とても長い選択肢'), answer: ['B'] })])).not.toContain('warn:answer-long')
+  })
+
+  it('正解が単独で最長の問題が多い試験を見つける', () => {
+    const set = (longest: number, total: number) =>
+      Array.from({ length: total }, (_, i) =>
+        q({
+          choices: [
+            { key: 'A', text: i < longest ? '長い正解' : '正解' },
+            { key: 'B', text: '誤りい' },
+          ],
+        }),
+      )
+    expect(rules(set(17, 40))).toContain('error:answer-longest-share')
+    expect(rules(set(16, 40))).not.toContain('error:answer-longest-share')
+    // 問題が少ないうちは割合が揺れるので、検査しない
+    expect(rules(set(39, 39))).not.toContain('error:answer-longest-share')
+  })
+
   it('問題がなければ何も出さない', () => {
     expect(rules([q()])).toEqual([])
   })

@@ -54,6 +54,48 @@ function proseLines(text: string): string[] {
   return out
 }
 
+// 正解だけが長いと、内容を知らなくても「一番長いもの」を選んで当たる(2026-12-23)。
+// 1 問ずつの検査は warn、試験ごとの割合の検査は error にする。割合は、偏りがなければ 25% になる
+const LONG_RATIO = 1.3
+const LONG_DIFF = 6
+const LONGEST_LIMIT = 0.4
+const LONGEST_MIN_QUESTIONS = 40
+
+/** 見た目の長さ。コードと太字の記号は数えない */
+function visibleLength(s: string): number {
+  return s.replace(/[`*]/g, '').length
+}
+
+/** 単一正解の問題の、正解の長さと、いちばん長い誤りの長さ。対象でなければ null */
+function answerLengths(q: Question): { right: number; wrong: number } | null {
+  if (q.kind === 'input' || q.answer.length !== 1) return null
+  const right = q.choices.find((c) => c.key === q.answer[0])
+  const wrong = q.choices.filter((c) => c.key !== q.answer[0])
+  if (!right || wrong.length === 0) return null
+  return { right: visibleLength(right.text), wrong: Math.max(...wrong.map((c) => visibleLength(c.text))) }
+}
+
+/** 試験ごとに、正解が単独で最長の問題の割合を調べる */
+function lintAnswerLengthBias(qs: readonly Question[]): Finding[] {
+  const byExam = new Map<string, { n: number; longest: number }>()
+  for (const q of qs) {
+    const l = answerLengths(q)
+    if (!l) continue
+    const e = byExam.get(q.exam) ?? { n: 0, longest: 0 }
+    e.n++
+    if (l.right > l.wrong) e.longest++
+    byExam.set(q.exam, e)
+  }
+  return [...byExam]
+    .filter(([, e]) => e.n >= LONGEST_MIN_QUESTIONS && e.longest / e.n > LONGEST_LIMIT)
+    .map(([exam, e]) => ({
+      level: 'error' as const,
+      rule: 'answer-longest-share',
+      code: exam,
+      message: `正解が単独で最長の問題が ${e.longest}/${e.n} 問ある(上限は ${LONGEST_LIMIT * 100}%)。長さで当たらないように、選択肢の長さをそろえる`,
+    }))
+}
+
 const STEM_HEAD = /^(?:[のをはが]|[でに][、 ]|社[のはがでに])/
 
 export function lintQuestions(qs: readonly Question[], forbidden: readonly ForbiddenRule[] = FORBIDDEN): Finding[] {
@@ -107,10 +149,13 @@ export function lintQuestions(qs: readonly Question[], forbidden: readonly Forbi
     if (q.answer.length > 1 && n !== q.answer.length) add('error', 'multi-count', q, `正解は ${q.answer.length} つだが、問題文に「${q.answer.length}つ選べ」がない`)
     if (q.answer.length === 1 && n > 1) add('error', 'multi-count', q, `問題文は ${n} つ選ばせるが、正解は 1 つ`)
 
+    const len = answerLengths(q)
+    if (len && len.right >= len.wrong * LONG_RATIO && len.right - len.wrong >= LONG_DIFF) add('warn', 'answer-long', q, `正解だけが目立って長い(正解 ${len.right} 字、誤りの最長 ${len.wrong} 字)`)
+
     const unexplained = q.choices.filter((c) => !q.answer.includes(c.key) && !explained.has(c.key)).map((c) => c.key)
     if (unexplained.length) add('warn', 'wrong-choice-unexplained', q, `誤りの選択肢 ${unexplained.join('、')} に「- X.」の説明がない`)
   }
-  return out
+  return [...out, ...lintAnswerLengthBias(qs)]
 }
 
 /** 規則ごとの件数 */

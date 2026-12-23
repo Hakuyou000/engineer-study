@@ -38,10 +38,10 @@ services:
 ```
 `web` から `db` の 5432 番に接続できるか。
 
-- A. できない。`ports: ["5432:5432"]` が必要である
-- B. `links` を書けばできる
-- C. できない。Compose ではコンテナ同士は通信できない
-- D. できる。同じプロジェクトの既定のネットワークにいるので、コンテナのポートに直接つなげる
+- A. できない。`db` に `ports` を書く必要がある
+- B. `web` に `links` を書いた場合にだけできる
+- C. できない。Compose ではコンテナ同士は直接は通信できない
+- D. できる。既定のネットワークで、コンテナのポートに直接つながる
 
 **問3** `Docker-6.0-003` `compose.yaml` の先頭に `version: "3.8"` を書いて `docker compose up` を実行した。どうなるか。
 
@@ -52,9 +52,9 @@ services:
 
 **問4** `Docker-6.0-004` ディレクトリ `shop` で `docker compose up -d` を実行した。`name:` も `-p` も指定していない。作られる既定のネットワークの名前はどれか。
 
-- A. `compose`
-- B. `default`
-- C. `bridge`
+- A. `compose_default`
+- B. `shop-default`
+- C. `shop_bridge`
 - D. `shop_default`
 
 **問5** `Docker-6.0-005` `compose.yaml` の一番上の `volumes:` に `pgdata:` を書く目的はどれか。
@@ -117,10 +117,10 @@ services:
 
 **問13** `Docker-6.0-013` 古い記事の手順にある `docker-compose up` について、正しいものはどれか。
 
-- A. 今の推奨のコマンドである
-- B. Kubernetes のコマンドである
-- C. 古い Compose v1 のコマンドで、今は `docker compose up` を使う
-- D. `docker compose` とまったく別の機能である
+- A. 今も推奨される、Docker CLI のプラグインのコマンドである
+- B. Kubernetes のクラスタに Pod を起動するコマンドである
+- C. 古い v1 のコマンドで、今は `docker compose` を使う
+- D. `docker compose` とは別の、Swarm 専用の機能である
 
 ### 6.3 起動の順番: depends_on
 
@@ -133,17 +133,17 @@ services:
 
 **問15** `Docker-6.0-015` Web アプリが起動直後にデータベースへの接続に失敗する。データベースが接続を受け付けられるようになってから Web アプリを起動したい。最も適切な設定はどれか。
 
-- A. `db` の `ports` を公開する
-- B. `web` に `restart: no` を書く
-- C. `depends_on` を書かない
-- D. `db` に healthcheck を書き、`web` の `depends_on` で `condition: service_healthy` を指定する
+- A. `db` の `ports` で 5432 番を公開して、`web` から接続できるようにする
+- B. `web` に `restart: no` を書き、再起動を止める
+- C. `web` の `depends_on` に `db` の名前だけを書いて指定する
+- D. `db` の healthcheck と `service_healthy` の条件を使う
 
 **問16** `Docker-6.0-016` マイグレーション用のサービス `migrate` が正常に終わってから、`web` を起動したい。`depends_on` の条件として正しいものはどれか。
 
 - A. `service_completed_successfully`
-- B. `service_started`
+- B. `service_started` と `restart: true`
 - C. `service_stopped`
-- D. `service_healthy`
+- D. `service_healthy` と `required: true`
 
 ### 6.4 環境ごとの設定
 
@@ -156,24 +156,24 @@ services:
 
 **問18** `Docker-6.0-018` 同じディレクトリの `.env` ファイルの主な役割として正しいものはどれか。
 
-- A. イメージのビルドの引数を自動で渡す
-- B. `compose.yaml` の中の `${…}` の変数を展開するための値を与える
-- C. すべてのコンテナに自動で環境変数として渡される
-- D. Docker デーモンの設定を変える
+- A. イメージをビルドするときの引数を、`Dockerfile` に自動で渡す
+- B. `compose.yaml` の `${…}` を展開する値を与える
+- C. すべてのコンテナに、環境変数として自動で渡される
+- D. Docker デーモンの起動の設定を、プロジェクトごとに変える
 
 **問19** `Docker-6.0-019` 開発用の設定を `compose.override.yaml` に書いた。`-f` を指定せずに `docker compose up` を実行するとどうなるか。
 
-- A. `compose.yaml` だけが読まれる
-- B. `compose.override.yaml` だけが読まれる
-- C. `compose.yaml` に `compose.override.yaml` が自動で重ねて読まれる
-- D. エラーになる
+- A. `compose.yaml` だけが読まれ、もう一方は無視される
+- B. `compose.override.yaml` だけが読まれ、`compose.yaml` は無視される
+- C. `compose.yaml` に `compose.override.yaml` が重ねて読まれる
+- D. ファイルが 2 つあるため、指定を求めるエラーになる
 
 **問20** `Docker-6.0-020` デバッグ用の管理画面 `adminer` を、普段は起動せず、必要なときだけ起動したい。最も適切な方法はどれか。
 
-- A. `adminer` に `restart: no` を書く
-- B. `adminer` を毎回手で `docker run` する
-- C. `adminer` の `ports` を書かない
-- D. `adminer` に `profiles: ["debug"]` を付け、必要なときに `docker compose --profile debug up` を実行する
+- A. `adminer` に `restart: no` を書いて、自動で起動しないようにする
+- B. `adminer` を Compose から外し、毎回手で `docker run` する
+- C. `adminer` の `ports` を書かず、外から開けないようにする
+- D. `profiles` を付け、`--profile` を指定して起動する
 
 ### 6.5 開発中の自動反映: develop と watch
 
@@ -217,8 +217,8 @@ secrets:
 **問24** `Docker-6.0-024` ホストに swap はない。`compose.yaml` で、サービス `web` に `deploy.resources.limits.memory: 512M` を書いて `docker compose up -d` で起動した。`web` のアプリが 512 MB を超えてメモリを使おうとしたときの動きとして、正しいものはどれか。
 
 - A. 上限は Docker Swarm でだけ使われるので、何も起きない
-- B. コンテナはカーネルの OOM killer で強制終了され、`docker ps -a` では `Exited (137)` になる
-- C. 自動で `web` のコンテナの数が増える
+- B. OOM killer で強制終了され、`Exited (137)` になる
+- C. 自動で `web` のコンテナが増え、メモリの負荷が分けられる
 - D. 上限を超えた分は、ホストのディスクに自動で書き出され、遅くなるだけで止まらない
 
 
@@ -254,7 +254,7 @@ Compose は、プロジェクトの既定のネットワークを作り、全サ
 
 **テキスト**: 2. プロジェクトと既定のネットワーク
 
-プロジェクト名は、指定がなければディレクトリ名になり、既定のネットワークは `プロジェクト名_default` という名前で作られます。そのため `shop_default` です。`bridge` は Docker の既定の bridge で、Compose はそれを使いません。
+プロジェクト名は、指定がなければディレクトリ名になり、既定のネットワークは `プロジェクト名_default` という名前で作られます。そのため `shop_default` です。区切りはハイフンではなく、アンダースコアです。`bridge` は Docker の既定の bridge で、Compose はそれを使いません。
 
 ### 問5 `Docker-6.0-005`
 
@@ -329,13 +329,13 @@ Compose は、プロジェクトの既定のネットワークを作り、全サ
 
 **正解**: D
 
-`db` に healthcheck(例: `pg_isready`)を書き、`web` の `depends_on` で `condition: service_healthy` を指定すると、`db` が healthy になってから `web` を起動します。ポートの公開は起動の順番とは関係ありません。それでも、アプリにも接続の再試行を入れておくと堅牢です。
+`db` に healthcheck(例: `pg_isready`)を書き、`web` の `depends_on` で `condition: service_healthy` を指定すると、`db` が healthy になってから `web` を起動します。ポートの公開は起動の順番とは関係ありません。`depends_on` にサービス名を書くだけでは、接続を受け付けられる状態かは確かめません。それでも、アプリにも接続の再試行を入れておくと堅牢です。
 
 ### 問16 `Docker-6.0-016`
 
 **正解**: A
 
-`service_completed_successfully` は、依存先のサービスが終了コード 0 で終わってから起動します。マイグレーションなど、一回だけの処理の後に起動したいときに使います。`service_started` は起動しただけ、`service_healthy` は healthy になったら、です。`service_stopped` という条件はありません。
+`service_completed_successfully` は、依存先のサービスが終了コード 0 で終わってから起動します。マイグレーションなど、一回だけの処理の後に起動したいときに使います。`service_started` は起動しただけ、`service_healthy` は healthy になったら、です。`service_stopped` という条件はありません。`restart: true` と `required: true` は、依存先が終わるのを待つ指定ではありません。
 
 ### 問17 `Docker-6.0-017`
 
