@@ -305,7 +305,8 @@ CloudFormation の **ドリフト検出** は、スタックのリソースが�
 |---|---|
 | アクセスキーの漏えい | AWS Health の通知(`AWS_RISK_CREDENTIALS_EXPOSED`)や GuardDuty の検出を、EventBridge で受ける。キーを無効にして、CloudTrail で利用の履歴を確認する。長期のキーをやめて、ロールにする |
 | 公開された S3 バケット | S3 のパブリックアクセスのブロック(アカウント全体にも設定できる)、Config ルール、Access Analyzer |
-| 暗号化されていない S3 バケットやボリューム | 既定の暗号化、Config ルールと自動修復 |
+| 暗号化されていない EBS ボリューム | EBS の既定の暗号化(リージョンごとに有効にする)、Config ルールでの検出 |
+| 組織が決めた KMS のキーを使っていない S3 バケット | バケットの既定の暗号化で、そのキーを指定した SSE-KMS にする。Config ルール(`s3-default-encryption-kms` の `kmsKeyArns` に、許可するキーを書く)と自動修復(S3 の新しいオブジェクトは、何も設定しなくても SSE-S3 で暗号化される) |
 | 安全でない Web 通信(HTTP) | ALB や CloudFront で HTTPS にリダイレクト、S3 のバケットポリシーで `aws:SecureTransport` を必須にする |
 
 ### 3. アラートと分析
