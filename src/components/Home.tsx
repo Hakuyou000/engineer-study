@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { EXAM_SECONDS_CHOICES, loadExamSeconds, saveExamSeconds } from '../lib/exam'
+import { INTRO_EXAM } from '../lib/order'
 import { loadResume } from '../lib/resume'
 import { loadShufflePref, saveShufflePref } from '../lib/shuffle'
 import { LAMP_LABEL, lampOf } from '../lib/lamp'
@@ -20,7 +21,9 @@ interface Props {
   onStart: (o: StartOptions) => void
   /** 「すべての試験」を選んでいるとき、試験を選ぶための一覧。1 つの試験を選んでいれば null */
   examChoices: { key: string; label: string }[] | null
-  onPickExam: (exam: string) => void
+  /** まだ試験を選んでいない(初めて使うとき)。選ぶまで出題しない */
+  unpicked: boolean
+  onPickExam: (exam: string | null) => void
   /** 途中で離れた問題演習を、続きから解く */
   onResume: () => void
   /** 途中で離れた模擬試験。なければ null */
@@ -46,7 +49,7 @@ function loadScope(key: string, all: string[]): string[] {
   return all
 }
 
-export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPickExam, onResume, examSave, onResumeExam, onOpenCode }: Props) {
+export function Home({ scopeKey, stats, inputCount, onStart, examChoices, unpicked, onPickExam, onResume, examSave, onResumeExam, onOpenCode }: Props) {
   const [saved] = useState(loadResume)
   const resume = saved && { done: saved.results.length, total: saved.items.length, group: saved.group }
   const key = `${KEY}:${scopeKey}`
@@ -80,6 +83,35 @@ export function Home({ scopeKey, stats, inputCount, onStart, examChoices, onPick
     { kind: 'random', title: 'ランダム', desc: '復習の予定に関係なく、範囲から無作為に出す', count: null, disabled: none },
     { kind: 'exam', title: '模擬試験', desc: `1 問 ${examSeconds} 秒の制限時間で解き、最後にまとめて採点する(時間は下の設定で変えられる)`, count: null, disabled: none },
   ]
+
+  if (unpicked && examChoices) {
+    return (
+      <section className="page">
+        <div className="page-head">
+          <h2>問題演習</h2>
+        </div>
+        <div className="pick-exam">
+          <p>
+            <strong>まず、学ぶ試験を選んでください。</strong>IT の仕事が初めてなら、「{examLabel(INTRO_EXAM)}」から始めます。試験は、上の帯からいつでも変えられます。
+          </p>
+          <ul className="chips">
+            {examChoices.map((e) => (
+              <li key={e.key}>
+                <button className="chip" onClick={() => onPickExam(e.key)}>
+                  {e.label}
+                </button>
+              </li>
+            ))}
+            <li>
+              <button className="chip" onClick={() => onPickExam(null)}>
+                すべての試験
+              </button>
+            </li>
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section className="page">

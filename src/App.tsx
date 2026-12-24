@@ -16,7 +16,7 @@ import * as db from './lib/db'
 import { requestPersistOnce } from './lib/persist'
 import { buildStudySession, isCorrect, review, shuffle } from './lib/srs'
 import { applyKeyMap, loadShufflePref, originalKeys, shuffleChoices } from './lib/shuffle'
-import { examList, loadGroup, saveGroup } from './lib/groups'
+import { examList, hasPickedGroup, loadGroup, saveGroup } from './lib/groups'
 import { toInput } from './lib/input'
 import { computeStats, examLabel, groupByExam } from './lib/stats'
 import { TEXTS } from './lib/texts'
@@ -55,6 +55,8 @@ interface HistoryEntry {
   idx: number
   view: ViewEntry
   group: string | null
+  /** 試験を選んだ後の記録か。選ぶ前の記録に戻っても、選んだ試験はそのままにする */
+  picked: boolean
 }
 // 問題演習と模擬試験の問題は大きいので、履歴には入れず、ここに置く(履歴の位置 → 問題)
 const SESSIONS = new Map<number, { questions: Question[]; seconds?: number }>()
@@ -109,6 +111,7 @@ export function App() {
   const [notice, setNotice] = useState<string | null>(null)
   // 選択中の試験。null は「すべての試験」
   const [group, setGroup] = useState<string | null>(() => loadGroup(EXAMS))
+  const [picked, setPicked] = useState(hasPickedGroup)
   // 起動したときは、選んでいた試験に関係なく目次から始める
   const [view, setViewRaw] = useState<View>({ name: 'toc' })
   // ブラウザの履歴での位置。0 なら戻る先がない
@@ -123,13 +126,16 @@ export function App() {
   // 「自信なし」で格下げするために、直前の解答より前のカード状態を残す
   const prevCard = useRef<{ id: string; card: Card | undefined } | null>(null)
 
-  /** 画面を移る。ブラウザの履歴にも積むので、ブラウザの「戻る」やスワイプでも前の画面に戻れる */
-  const navigate = (next: View, nextGroup: string | null = group) => {
+  /**
+   * 画面を移る。ブラウザの履歴にも積むので、ブラウザの「戻る」やスワイプでも前の画面に戻れる。
+   * nextGroup を渡すと、試験(null は「すべての試験」)を選んだことになる。
+   */
+  const navigate = (next: View, nextGroup?: string | null) => {
     if (!mayLeave()) return
     bumpSeq()
     const idx = depth + 1
     if ('questions' in next) SESSIONS.set(idx, { questions: next.questions, seconds: next.seconds })
-    const entry: HistoryEntry = { sreDrill: true, idx, view: toEntry(next), group: nextGroup }
+    const entry: HistoryEntry = { sreDrill: true, idx, view: toEntry(next), group: nextGroup === undefined ? group : nextGroup, picked: picked || nextGroup !== undefined }
     setCurrent(entry)
     try {
       history.pushState(entry, '')
@@ -137,8 +143,9 @@ export function App() {
       // 履歴に積めなくても、画面は移る
     }
     setDepth(idx)
-    if (nextGroup !== group) {
+    if (nextGroup !== undefined) {
       setGroup(nextGroup)
+      setPicked(true)
       saveGroup(nextGroup)
     }
     setViewRaw(next)
@@ -149,7 +156,7 @@ export function App() {
 
   // 最初の画面を履歴に記録し、「戻る」で前の画面を出す
   useEffect(() => {
-    const first: HistoryEntry = { sreDrill: true, idx: 0, view: toEntry(view), group }
+    const first: HistoryEntry = { sreDrill: true, idx: 0, view: toEntry(view), group, picked }
     setCurrent(first)
     history.replaceState(first, '')
     const onPop = (e: PopStateEvent) => {
@@ -165,8 +172,10 @@ export function App() {
       // 問題演習から戻ったときに、復習待ちの数を今の時刻で数え直す
       setStore((s) => s && { ...s, now: Date.now() })
       setDepth(st.idx)
-      setGroup(st.group)
-      saveGroup(st.group)
+      if (st.picked) {
+        setGroup(st.group)
+        saveGroup(st.group)
+      }
       if (st.view.name === 'study' || st.view.name === 'exam') {
         const s = SESSIONS.get(st.idx)
         setViewRaw(s ? { name: st.view.name, ...s } : { name: 'home' })
@@ -191,6 +200,25 @@ export function App() {
   const fail = (e: unknown) => setNotice(message(e))
   const reload = () => fetchStore().then(setStore).catch(fail)
 
+  /**
+   * 保存されている試験の選択を画面に反映する。起動したときと、バックアップを読み込んだときに使う。
+   * 選んだ記録がなくても、解答の履歴や途中の演習がある人は、これまでどおり「すべての試験」を選んだものとする。
+   */
+  const adoptPicked = (hasHistory: boolean) => {
+    if (!hasPickedGroup()) {
+      if (!hasHistory && !loadResume() && !loadExamSave()) return
+      saveGroup(null)
+    }
+    const g = loadGroup(EXAMS)
+    setGroup(g)
+    setPicked(true)
+    if (guard.current) {
+      const entry: HistoryEntry = { ...guard.current, group: g, picked: true }
+      setCurrent(entry)
+      history.replaceState(entry, '')
+    }
+  }
+
   // 本文の用語から「用語集で開く」を押したとき
   useEffect(() => {
     const open = (e: Event) => navigate({ name: 'glossary', focus: (e as CustomEvent<string | null>).detail })
@@ -200,7 +228,10 @@ export function App() {
 
   useEffect(() => {
     fetchStore()
-      .then(setStore)
+      .then((s) => {
+        adoptPicked(s.attempts.length > 0)
+        setStore(s)
+      })
       .catch((e: unknown) => setError(message(e)))
   }, [])
 
@@ -241,6 +272,8 @@ export function App() {
   }
   if (!store) return <main>読み込み中</main>
   const session = 'questions' in view ? view : null
+  // 初めて使う人には、試験を選んでもらってから出題する
+  const unpicked = !picked
 
   const record = (entries: { q: Question; chosen: string[]; ms: number }[], mode: Attempt['mode']) => {
     const now = Date.now()
@@ -269,7 +302,7 @@ export function App() {
   const openWith = (
     ids: readonly string[],
     build: (qs: Question[]) => View,
-    nextGroup: string | null = group,
+    nextGroup?: string | null,
     onMissing?: () => void,
   ) => {
     if (ids.length === 0 || loading) return
@@ -315,6 +348,8 @@ export function App() {
     openWith(
       picked.map((q) => q.id),
       (qs) => ({ name: 'study', questions: prepare(qs) }),
+      // まだ試験を選んでいなければ、このテキストの試験を選んだことにする
+      unpicked ? exam : undefined,
     )
   }
 
@@ -439,6 +474,7 @@ export function App() {
           <ExamSwitch
             groups={allGroups}
             current={group}
+            unpicked={unpicked}
             locked={session !== null}
             onSelect={switchGroup}
             onToc={() => setView({ name: 'toc' })}
@@ -478,6 +514,7 @@ export function App() {
           groups={allGroups}
           textCount={(exam) => TEXTS.filter((t) => t.exam === exam).length}
           current={group}
+          unpicked={unpicked}
           onOpen={openGroup}
           onCert={(id) => setView({ name: 'cert', id })}
           onRoadmap={() => setView({ name: 'roadmap' })}
@@ -524,6 +561,7 @@ export function App() {
           })()}
           onResumeExam={resumeExam}
           examChoices={group === null ? allGroups.map((g) => ({ key: g.key, label: examLabel(g.key) })) : null}
+          unpicked={unpicked}
           onPickExam={(exam) => navigate({ name: 'home' }, exam)}
           onOpenCode={(code) => {
             const q = ALL_QUESTIONS.find((x) => x.code.toLowerCase() === code.trim().toLowerCase())
@@ -607,7 +645,7 @@ export function App() {
           key={group ?? '*'}
           exam={group}
           onPractice={practiceDomain}
-          onOpenHome={(exam) => openGroup(group === null ? null : exam, 'home')}
+          onOpenHome={(exam) => openGroup(group === null && !unpicked ? null : exam, 'home')}
         />
       )}
 
@@ -627,7 +665,10 @@ export function App() {
               .then(async (r) => {
                 // 戻した設定のうち、表示の明るさはすぐに反映する(ほかの設定は、その画面を開いたときに読む)
                 applyTheme(loadTheme())
-                await reload()
+                const next = await fetchStore()
+                // 試験をまだ選んでいなければ、戻した選択を使う
+                if (!picked) adoptPicked(next.attempts.length > 0)
+                setStore(next)
                 return r
               })
               .catch((e: unknown) => {

@@ -11,6 +11,8 @@ interface Props {
   groups: ExamStat[]
   textCount: (exam: string) => number
   current: string | null
+  /** まだ試験を選んでいない(初めて使うとき)。「すべての試験」に印を付けない */
+  unpicked: boolean
   onOpen: (exam: string | null, section: Section) => void
   onCert: (id: string) => void
   onRoadmap: () => void
@@ -20,7 +22,7 @@ interface Props {
 const pct = (v: number | null) => (v === null ? '—' : `${Math.round(v * 100)}%`)
 
 /** 目次。試験を選び、問題演習・計算ドリル・テキスト・成績のどれを開くかを決める。 */
-export function Toc({ groups, textCount, current, onOpen, onCert, onRoadmap, onGuide }: Props) {
+export function Toc({ groups, textCount, current, unpicked, onOpen, onCert, onRoadmap, onGuide }: Props) {
   // 選んでいる試験と、着手した試験を上に出す。まだ何も解いていなければ、元の並びのまま
   const intro = groups.find((g) => g.key === INTRO_EXAM)
   const others = groups.filter((g) => g.key !== INTRO_EXAM)
@@ -34,7 +36,7 @@ export function Toc({ groups, textCount, current, onOpen, onCert, onRoadmap, onG
     return (
       <div className="row-actions">
         {/* 塗りのボタンは 1 画面に 1 つ(DESIGN.md)。選んでいる試験だけ塗る */}
-        <button className={exam === current ? 'primary' : ''} onClick={() => onOpen(exam, 'home')}>
+        <button className={!unpicked && exam === current ? 'primary' : ''} onClick={() => onOpen(exam, 'home')}>
           問題演習
         </button>
         {/* 計算ドリルのない試験(ITパスポートなど)には出さない */}
@@ -147,10 +149,10 @@ export function Toc({ groups, textCount, current, onOpen, onCert, onRoadmap, onG
         {started.map(row)}
         {started.length > 0 && rest.length > 0 && <li className="exam-divider">ほかの試験</li>}
         {rest.map(row)}
-        <li className={current === null ? 'exam-row all cur' : 'exam-row all'}>
+        <li className={!unpicked && current === null ? 'exam-row all cur' : 'exam-row all'}>
           <div className="exam-row-head">
             <h3>すべての試験</h3>
-            {current === null && <span className="badge">選択中</span>}
+            {!unpicked && current === null && <span className="badge">選択中</span>}
           </div>
           <p className="lede">すべての試験から出題し、成績もまとめて表示します。</p>
           {actions(null)}

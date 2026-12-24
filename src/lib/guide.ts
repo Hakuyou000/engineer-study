@@ -2,7 +2,7 @@ import { DAY_START_HOUR, RETRY_MINUTES } from './srs'
 import { EXAM_SECONDS_PER_QUESTION } from './exam'
 
 /** 使い方の画面から開ける画面 */
-export type GuideLink = 'home' | 'drill' | 'glossary' | 'stats' | 'roadmap'
+export type GuideLink = 'home' | 'text' | 'drill' | 'glossary' | 'stats' | 'roadmap'
 
 export interface GuideStep {
   id: string
@@ -29,14 +29,15 @@ export const GUIDE_STEPS: GuideStep[] = [
     links: [{ to: 'home', label: '問題演習を開く' }],
   },
   {
-    id: 'questions-first',
-    title: '単元を読む前に、問題から解く',
+    id: 'read-or-solve',
+    title: '初めての範囲は読んでから解き、知っている範囲は問題から解く',
     body: [
-      'テキストを全部読んでから解くより、先に問題を解くほうが速く進みます。間違えた所だけ、テキストと参考書で確かめます。',
+      '初めて学ぶ範囲は、先にテキストか参考書を読みます。知らない言葉が並んだ問題を解いても、覚えにくいためです。全部を読み終えるまで待たず、1 つの章を読んだら、その章の問題を解きます。',
+      '仕事や前の勉強で知っている範囲は、問題から解きます。間違えた所だけ、テキストと参考書で確かめます。',
       `正解しても自信がなかったときは、「自信なし(早めに再出題)」を押します。初めて解いた問題なら、${RETRY_MINUTES} 分後にもう一度出ます。2 回目からは、次に出るまでの間隔が、自信を持って正解したときより短くなります。`,
       '当てずっぽうの正解を、覚えたものとして数えないためです。',
     ],
-    links: [],
+    links: [{ to: 'text', label: 'テキストを開く' }],
   },
   {
     id: 'mock-exam',

@@ -16,6 +16,11 @@ describe('使い方の画面', () => {
     expect(text).toContain('5. ときどき、履歴をエクスポートする')
   })
 
+  it('読む順番は、README と各試験の 0 章と同じく、初めての範囲を読んでから解く', () => {
+    expect(text).toContain('初めての範囲は読んでから解き、知っている範囲は問題から解く')
+    expect(text).not.toContain('読む前に')
+  })
+
   it('日付の切り替わりと、自信なしの再出題の時間は、実装と一致する', () => {
     expect(text).toContain('日付は午前 4 時に切り替わります')
     expect(text).toContain('10 分後にもう一度出ます')
